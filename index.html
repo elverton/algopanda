@@ -122,12 +122,28 @@
   }
   .armlabel{font-size:.78rem; opacity:.95; margin:.3rem 0 .1rem; font-weight:700;}
   .zone{
-    min-height:30px; border:2px dashed #ffffff7d; border-radius:7px;
-    margin:4px 0; padding:2px 5px; font-size:.72rem; color:#ffffffb8;
+    min-height:26px; border-radius:7px;
+    margin:2px 0; padding:1px 0; font-size:.72rem; color:#ffffffb8;
     display:flex; flex-direction:column; justify-content:center; cursor:pointer;
   }
-  .zone:empty::after{content:"";}
-  .zone .hintTxt{pointer-events:none; text-align:center; padding:2px 0;}
+  .addbar{
+    border:2px dashed #ffffff8a; border-radius:7px; margin:4px 0;
+    padding:3px 6px; font-size:.72rem; color:#ffffffd0; text-align:center;
+    cursor:pointer; font-weight:700; transition:background .12s;
+  }
+  .addbar:hover{background:#ffffff2e;}
+  .addbar.sel{
+    border-style:solid; border-color:#ffb300; background:#ffb30040; color:#fff;
+    animation:pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 #ffb30055} 50%{box-shadow:0 0 0 5px #ffb30000}}
+  #progRoot > .addbar{border-color:#a9c2ab; color:#71926f;}
+  #progRoot > .addbar:hover{background:#e7f1e5;}
+  #progRoot > .addbar.sel{border-color:#ffb300; background:#ffefc4; color:#8a6200;}
+  .pblk .hd{cursor:pointer; border-radius:5px;}
+  .pblk .hd:hover{background:#ffffff1f;}
+  .armlabel{cursor:pointer; border-radius:5px; padding:1px 3px;}
+  .armlabel:hover{background:#ffffff1f;}
   #progRoot{
     min-height:170px; border:2px dashed #b9ccba; border-radius:10px;
     padding:6px; background:#f6faf4; cursor:pointer;
@@ -330,7 +346,7 @@ const LEVELS = [
  { grid:["##########",
          "#S......G#",
          "##########"], dir:0, limit:3,
-   tip:"<b>Fase 6 — novo bloco:</b> <b>repetir até 🚩</b>. O caminho é longo e você só tem <b>3 blocos</b>… Coloque blocos <i>dentro</i> do repetir: toque na área <b>faça</b> para escolher onde inserir." },
+   tip:"<b>Fase 6 — novo bloco:</b> <b>repetir até 🚩</b>. O caminho é longo e você só tem <b>3 blocos</b>… Coloque blocos <i>dentro</i> do repetir: toque na faixa <b>✛</b> dentro dele (ou no próprio cabeçalho do bloco) para escolher onde inserir." },
 
  { grid:["#######",
          "#####G#",
@@ -476,7 +492,7 @@ const LEVELS = [
          "####.######G#",
          "####........#",
          "#############"], dir:0, limit:8,
-   tip:"<b>Fase 20 — 🏆 DESAFIO FINAL!</b> O labirinto supremo: retas longas, curvas para todo lado e 36 passos até a bandeira. Mostre que você domina sequência, repetição e condição!" },
+   tip:"<b>Fase 20 — 🏆 DESAFIO FINAL!</b> O labirinto supremo: retas longas, curvas para todo lado e 36 passos até a bandeira. Qualquer bom algoritmo de explorador resolve — monte o seu do jeito que preferir e mostre que você domina sequência, repetição e condição!" }
 ];
 
 /* palette unlock per level (index 0-based) */
@@ -604,33 +620,44 @@ function condSelect(b){
   if (running) s.disabled = true;
   return s;
 }
+function selectZone(ownerId, arm){
+  if (running) return;
+  selZone = { id:ownerId, arm };
+  renderProgram();
+}
+function addBar(ownerId, arm, empty){
+  const isSel = selZone.id === ownerId && selZone.arm === arm;
+  const bar = document.createElement("div");
+  bar.className = "addbar" + (isSel ? " sel" : "");
+  bar.textContent = isSel ? "✛ novos blocos entram aqui"
+                  : empty ? "✛ inserir aqui" : "✛";
+  bar.title = "Inserir blocos aqui";
+  bar.onclick = e => { e.stopPropagation(); selectZone(ownerId, arm); };
+  return bar;
+}
 function zoneEl(ownerId, arm, list){
   const z = document.createElement("div");
   z.className = "zone";
   if (selZone.id === ownerId && selZone.arm === arm) z.classList.add("sel");
-  z.onclick = e => {
-    e.stopPropagation();
-    if (running) return;
-    selZone = { id:ownerId, arm };
-    renderProgram();
-  };
-  if (list.length === 0){
-    const h = document.createElement("div");
-    h.className = "hintTxt";
-    h.textContent = "toque aqui e depois num bloco";
-    z.appendChild(h);
-  } else {
-    for (const child of list) z.appendChild(blockEl(child));
-  }
+  z.onclick = e => { e.stopPropagation(); selectZone(ownerId, arm); };
+  for (const child of list) z.appendChild(blockEl(child, ownerId, arm));
+  z.appendChild(addBar(ownerId, arm, list.length === 0));
   return z;
 }
-function blockEl(b){
+function blockEl(b, ownerId, arm){
   const d = document.createElement("div");
   d.className = "blk pblk " + b.t;
   d.dataset.bid = b.id;
-  d.onclick = e => e.stopPropagation();
+  // clicar num bloco simples seleciona a área onde ele está;
+  // clicar num bloco-recipiente seleciona o seu interior ("faça")
+  d.onclick = e => {
+    e.stopPropagation();
+    if (b.body) selectZone(b.id, "body");
+    else selectZone(ownerId, arm);
+  };
 
   const head = document.createElement("div");
+  head.className = "hd";
   if (b.t === "if" || b.t === "ifelse"){
     head.append("se caminho à ");
     head.appendChild(condSelect(b));
@@ -638,6 +665,7 @@ function blockEl(b){
   } else {
     head.innerHTML = blockLabel(b.t);
   }
+  if (b.body) head.title = "Toque para inserir blocos dentro do faça";
   d.appendChild(head);
 
   const rm = document.createElement("button");
@@ -660,6 +688,8 @@ function blockEl(b){
   if (b.elseBody){
     const lbl = document.createElement("div");
     lbl.className = "armlabel"; lbl.textContent = "senão faça";
+    lbl.title = "Toque para inserir blocos dentro do senão";
+    lbl.onclick = e => { e.stopPropagation(); selectZone(b.id, "else"); };
     d.appendChild(lbl);
     const arm2 = document.createElement("div");
     arm2.className = "arm";
@@ -683,8 +713,9 @@ function renderProgram(){
     h.textContent = "Seu algoritmo está vazio. Toque nos blocos ao lado para montá-lo!";
     root.appendChild(h);
   } else {
-    for (const b of program) root.appendChild(blockEl(b));
+    for (const b of program) root.appendChild(blockEl(b, null, null));
   }
+  root.appendChild(addBar(null, null, program.length === 0));
   const n = countBlocks(program), lim = LEVELS[levelIndex].limit;
   const c = $("#counter");
   c.textContent = `Blocos: ${n} / ${lim}`;
