@@ -659,7 +659,7 @@ function blockEl(b, ownerId, arm){
   const head = document.createElement("div");
   head.className = "hd";
   if (b.t === "if" || b.t === "ifelse"){
-    head.append("se caminho à ");
+    head.append("se existir caminho à ");
     head.appendChild(condSelect(b));
     head.append(" faça");
   } else {
