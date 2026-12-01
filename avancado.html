@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="./css/style.css">
+<title>Panda Programador — Aprenda Algoritmos</title>
+</head>
+<body>
+
+<header>
+  <h1>🐼 Panda Programador</h1>
+  <div class="pages">
+    <a href="/">Iniciante</a>
+    <a href="./intermediario.html">Intermediário</a>
+    <a href="./avancado.html" class="active">Avançado</a>
+  </div>
+</header>
+
+<main>
+  <div class="lvl-dots" id="dots"></div>
+  <div id="tip"></div>
+
+  <!-- palette -->
+  <section class="card" id="paletteCard">
+    <h2>Blocos</h2>
+    <div id="palette"></div>
+  </section>
+
+  <!-- program -->
+  <section class="card">
+    <h2>Meu algoritmo</h2>
+    <div id="counter"></div>
+    <div id="progRoot"></div>
+    <div class="controls">
+      <button class="act" id="btnRun">▶ Executar</button>
+      <button class="act" id="btnStop">■ Parar</button>
+      <button class="act" id="btnClear">🗑 Limpar</button>
+    </div>
+    <div class="speedbox">
+      <label for="speed">Velocidade</label>
+      <span aria-hidden="true">🐢</span>
+      <input type="range" id="speed" min="0" max="4" step="1" value="2">
+      <span aria-hidden="true">🐇</span>
+    </div>
+  </section>
+
+  <!-- board -->
+  <section class="card" id="boardCard">
+    <div class="lvlnav">
+      <button class="navb" id="btnPrev" title="Fase anterior">‹</button>
+      <h2 id="lvlTitle">Fase 1</h2>
+      <button class="navb" id="btnNext" title="Próxima fase">›</button>
+    </div>
+    <div id="boardWrap">
+      <div id="board"></div>
+    </div>
+  </section>
+</main>
+
+<div id="overlay">
+  <div id="modal">
+    <div class="emo" id="mEmo">🐼</div>
+    <h3 id="mTitle"></h3>
+    <p id="mMsg"></p>
+    <button id="mBtn"></button>
+  </div>
+</div>
+
+<script type="module" id="game" src="./js/script.js" data-level="advanced"></script>
+</body>
+</html>

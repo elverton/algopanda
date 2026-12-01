@@ -1,0 +1,74 @@
+{ 
+"levels": [
+ { 
+  "grid":[
+        "######", 
+        "#S..G#",
+        "######"
+        ], 
+  "dir":0, 
+  "limit":5,
+  "tip":"<b>Fase 1:</b> arraste o olhar até a bandeira 🚩. Toque no bloco <b>avançar</b> para adicioná-lo ao seu algoritmo e leve o panda até lá!",
+  "blocks": ["move"]
+},
+
+ { 
+  "grid":[
+         "#####",
+         "###G#",
+         "###.#",
+         "#S..#",
+         "#####"
+        ], 
+   "dir":0, 
+   "limit":7,
+   "tip":"<b>Fase 2 — novo bloco:</b> <b>vire à esquerda ↺</b>. Virar não move o panda, só muda a direção da setinha laranja.",
+   "blocks": ["move", "left"]
+},
+
+ { 
+  "grid":[
+         "#####",
+         "#S..#",
+         "###.#",
+         "###G#",
+         "#####"
+        ], 
+  "dir":0, 
+  "limit":7,
+  "tip":"<b>Fase 3 — novo bloco:</b> <b>vire à direita ↻</b>.", 
+  "blocks": ["move", "right"]
+},
+
+ { 
+  "grid":[
+         "#######",
+         "###..G#",
+         "###.###",
+         "#S..###",
+         "#######"
+        ], 
+  "dir":0, 
+  "limit":9,
+  "tip":"<b>Fase 4:</b> combine avançar, esquerda e direita para vencer o zigue-zague!", 
+  "blocks": ["move", "left","right"]
+},
+
+ { 
+  "grid":[
+         "#########",
+         "#....G###",
+         "###.#####",
+         "###...###",
+         "#.###.#.#",
+         "#.#.....#",
+         "#.#.#####",
+         "#S....###",
+         "#########"
+        ], 
+  "dir":0, 
+  "limit":22,
+  "tip":"<b>Fase 5 — ⭐ DESAFIO!</b> Este labirinto tem <b>caminhos falsos</b> que não levam a lugar nenhum. Planeje a rota completa até a bandeira <i>antes</i> de montar o algoritmo — entrar num beco sem saída gasta blocos demais!",
+  "blocks": ["move", "left", "right"]
+}
+]}
