@@ -289,6 +289,7 @@ function renderBoard(){
     const c = document.createElement("div");
     c.className = "cell " + (grid[y][x]==="#" ? "wall" : "path");
     if (grid[y][x]==="G"){ c.classList.add("goal"); c.textContent = "🚩"; }
+    if (grid[y][x]==="F"){ c.classList.add("fire"); c.textContent = "🔥";}
     board.appendChild(c);
   }
   const p = document.createElement("div");
@@ -325,7 +326,7 @@ async function del(ms){                  // espera sensível à velocidade e ao 
     await sleep(Math.min(80, r));
   }
 }
-const WIN="WIN", WALL="WALL", TIRED="TIRED", STOP="STOP";
+const WIN="WIN", WALL="WALL", TIRED="TIRED", STOP="STOP", BURNT="BURNT";
 let steps = 0;
 
 function clearHighlights(){
@@ -371,6 +372,9 @@ async function runBlock(b){
       }
       panda.x = n.x; panda.y = n.y;
       setPandaView();
+      if(grid[panda.y][panda.x] === "F") {
+        throw BURNT;
+      }
       await del(330);
       if (panda.x === goal.x && panda.y === goal.y) throw WIN;
       break;
@@ -425,7 +429,7 @@ async function execute(){
   try {
     await runSeq(program);
   } catch(e){
-    if (e===WIN || e===WALL || e===TIRED || e===STOP) result = e;
+    if (e===WIN || e===WALL || e===TIRED || e===STOP || e===BURNT) result = e;
     else { running=false; setRunningUI(false); throw e; }
   }
   clearHighlights();
@@ -451,6 +455,10 @@ async function execute(){
   } else if (result === TIRED){
     showModal("😵","O panda cansou!",
       "O algoritmo executou passos demais sem chegar à bandeira. Verifique o que está dentro do repetir.",
+      "Reiniciar fase", ()=>{ hideModal(); resetPanda(); });
+  } else if (result === BURNT) {
+    showModal("🥺","O panda se queimou!",
+      "O panda passou por um foco de incêndio. Tente desviar das chamas para que o panda chege em segurança.",
       "Reiniciar fase", ()=>{ hideModal(); resetPanda(); });
   } else if (result === STOP){
     resetPanda();

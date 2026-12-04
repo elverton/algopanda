@@ -70,5 +70,19 @@
   "limit":22,
   "tip":"<b>Fase 5 — ⭐ DESAFIO!</b> Este labirinto tem <b>caminhos falsos</b> que não levam a lugar nenhum. Planeje a rota completa até a bandeira <i>antes</i> de montar o algoritmo — entrar num beco sem saída gasta blocos demais!",
   "blocks": ["move", "left", "right"]
+},
+{
+  "grid": [
+      "#######",
+      "#S....#",
+      "#.F####",
+      "#.....#",
+      "#F#G#F#",
+      "########"
+  ],
+  "dir":1,
+  "limit": 12,
+  "tip": "<b>Fase 6 — 🔥 CUIDADO!</b> Há fogo no caminho. Desvie do fogo para não se queimar!",
+  "blocks": ["move", "left", "right"]
 }
 ]}

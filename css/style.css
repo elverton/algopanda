@@ -214,6 +214,8 @@
   }
   .cell.goal{display:flex;align-items:center;justify-content:center;
     font-size:calc(var(--cell)*.62);}
+  .cell.fire{display:flex;align-items: center;justify-content: center;
+    font-size:calc(var(--cell)*.62);}
   #panda{
     position:absolute; width:var(--cell); height:var(--cell);
     display:flex; align-items:center; justify-content:center;
