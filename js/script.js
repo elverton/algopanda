@@ -29,6 +29,28 @@ function paletteFor(i){
 
 const DIRS = [[1,0],[0,1],[-1,0],[0,-1]];        // right, down, left, up
 const CONDS = { front:"frente", left:"esquerda", right:"direita" };
+const LOGIC_CONDS = [
+  {
+    pathFront: "existir caminho à frente",
+    noPathFront: "não existir caminho à frente",
+    pathRight: "existir caminho à direita",
+    noPathRight: "não existir caminho à direita",
+    pathLeft: "existir caminho à esquerda",
+    noPathLeft: "não existir caminho à esquerda"
+  },
+  {
+    fireFront: "existir fogo à frente",
+    noFireFront: "não existir fogo à frente",
+    fireRight: "existir fogo à direita",
+    noFireRight: "não existir fogo à direita",
+    fireLeft: "existir fogo à esquerda",
+    noFireLeft: "não existir fogo à esquerda"
+  }
+];
+const LOGIC_BLOCKS = {
+  ifelseand:   { op: "AND", neg: false },
+  ifelsenotor: { op: "OR",  neg: true  },
+};
 
 /* =====================================================================
    STATE
@@ -50,6 +72,7 @@ function newBlock(type){
   if (type === "repeat") b.body = [];
   if (type === "if"){ b.cond = "front"; b.body = []; }
   if (type === "ifelse"){ b.cond = "front"; b.body = []; b.elseBody = []; }
+  if (LOGIC_BLOCKS[type]) { b.cond1 = "pathFront"; b.cond2 = "noFireFront"; b.body = []; b.elseBody = []; }
   return b;
 }
 function countBlocks(list){
@@ -94,6 +117,8 @@ function blockLabel(type, condSel){
     case "repeat": return "repetir até <span style='font-size:1rem'>🚩</span>";
     case "if":     return "se existir caminho à " + condSel + " faça";
     case "ifelse": return "se existir caminho à " + condSel + " faça";
+    case "ifelseand": return 'se <span class="tag">condição</span> E <span class="tag">condição</span>' + " faça";
+    case "ifelsenotor": return 'se NÃO (<span class="tag">condição</span> OU <span class="tag">condição</span>)' + " faça";
   }
 }
 function renderPalette(){
@@ -105,7 +130,7 @@ function renderPalette(){
     const d = document.createElement("div");
     d.className = "blk " + t;
     d.innerHTML = blockLabel(t, '<span class="tag">frente ▾</span>') +
-      (t==="ifelse" ? '<div class="armlabel" style="margin:.15rem 0 0">…senão faça</div>' : "");
+      ((t==="ifelse" || LOGIC_BLOCKS[t]) ? '<div class="armlabel" style="margin:.15rem 0 0">…senão faça</div>' : "");
     d.title = "Toque para adicionar";
     d.onclick = () => addBlock(t);
     el.appendChild(d);
@@ -139,6 +164,28 @@ function condSelect(b){
   }
   s.onchange = e => { b.cond = e.target.value; };
   s.onclick  = e => e.stopPropagation();
+  if (running) s.disabled = true;
+  return s;
+}
+function logicConditionSelect(b, field){
+  const s = document.createElement("select");
+  s.className = "cond";
+
+  for (const grupo of LOGIC_CONDS){
+    const og = document.createElement("optgroup");
+    og.label = grupo === LOGIC_CONDS[0] ? "Caminho" : "Fogo";
+    for (const [key, label] of Object.entries(grupo)){
+      const o = document.createElement("option");
+      o.value = key;
+      o.textContent = label;
+      o.selected = b[field] === key;
+      og.appendChild(o);
+    }
+    s.appendChild(og);
+  }
+
+  s.onchange = e => { b[field] = e.target.value; };
+  s.onclick = e => e.stopPropagation();
   if (running) s.disabled = true;
   return s;
 }
@@ -184,7 +231,14 @@ function blockEl(b, ownerId, arm){
     head.append("se existir caminho à ");
     head.appendChild(condSelect(b));
     head.append(" faça");
-  } else {
+  } else if(LOGIC_BLOCKS[b.t]){
+    const cfg = LOGIC_BLOCKS[b.t];
+    head.append(cfg.neg ? "se NÃO (" : "se ");
+    head.appendChild(logicConditionSelect(b, "cond1"));
+    head.append(` ${cfg.op === "AND" ? "E" : "OU"} `);
+    head.appendChild(logicConditionSelect(b, "cond2"));
+    head.append(cfg.neg ? ") faça" : " faça");
+  }else {
     head.innerHTML = blockLabel(b.t);
   }
   if (b.body) head.title = "Toque para inserir blocos dentro do faça";
@@ -195,6 +249,7 @@ function blockEl(b, ownerId, arm){
   rm.onclick = e => {
     e.stopPropagation();
     if (running) return;
+    console.log(e.target);
     removeBlock(program, b.id);
     if (selZone.id !== null && !findBlock(program, selZone.id)) selZone = {id:null,arm:null};
     renderProgram();
@@ -341,6 +396,23 @@ async function flash(id, ms){
 function ahead(d){
   return { x: panda.x + DIRS[d][0], y: panda.y + DIRS[d][1] };
 }
+function evaluateLogicCondition(key){
+  const m = key.match(/^(no)?(path|fire)(front|right|left)$/i);
+  const [, neg, kind, side] = m;
+  const dir = (panda.d + { front: 0, right: 1, left: 3 }[side.toLowerCase()]) % 4;
+  const n = ahead(dir);
+  const v = kind.toLowerCase() === "path"
+    ? isPath(n.x, n.y)
+    : grid[n.y]?.[n.x] === "F";
+  return neg ? !v : v;
+}
+function evalLogic(b){
+  const cfg = LOGIC_BLOCKS[b.t];
+  const c1 = evaluateLogicCondition(b.cond1);
+  const c2 = evaluateLogicCondition(b.cond2);
+  const r = cfg.op === "AND" ? (c1 && c2) : (c1 || c2);
+  return cfg.neg ? !r : r;
+}
 function condOpen(cond){
   let d = panda.d;
   if (cond === "left")  d = (d+3)%4;
@@ -409,6 +481,14 @@ async function runBlock(b){
       tick();
       await flash(b.id, 220);
       if (condOpen(b.cond)) await runSeq(b.body);
+      else await runSeq(b.elseBody);
+      break;
+    }
+    case "ifelseand":
+    case "ifelsenotor": {
+      tick();
+      await flash(b.id, 220);
+      if (evalLogic(b)) await runSeq(b.body);
       else await runSeq(b.elseBody);
       break;
     }

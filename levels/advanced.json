@@ -15,51 +15,34 @@
    "blocks": ["move", "left", "right", "repeat", "if", "ifelse"]
   },
 
- { "grid":["#############",
-         "#############",
-         "#############",
-         "#############",
-         "#############",
-         "########..G##",
-         "######...####",
-         "####...#.####",
-         "##...#.#.####",
-         "#S.#.#.######",
-         "##.#.########",
-         "##.##########",
-         "#############"], 
+ { "grid":[
+         "############",
+         "########..G#",
+         "######...###",
+         "####...#.###",
+         "##...#.#.###",
+         "#S.#.#.#####",
+         "##.#.#######",
+         "##.#########",
+         "############"], 
     "dir":0, 
     "limit":9,
    "tip":"<b>Fase 16:</b> faça um movimento de <b>preparo</b> e só então use o <b>repetir</b> com um padrão fixo de subida em escada (por exemplo: <i>vire, avance, vire, avance, avance</i>). Quem tenta só avançar cai no degrau errado!",
     "blocks": ["move", "left", "right", "repeat", "if", "ifelse"]
   },
 
- { "grid":["#########",
-         "#S......#",
-         "#.#####.#",
-         "#.#####G#",
-         "#.#####.#",
-         "#.......#",
-         "#########"], 
-    "dir":0, 
-    "limit":9,
-   "tip":"<b>Fase 17 — o anel:</b> dá para chegar à bandeira por <b>dois lados</b> — um curto e um longo. Ache a rota mais curta e gaste menos blocos. Por qual caminho você vai? 🔀",
-  "blocks": ["move", "left", "right", "repeat", "if", "ifelse"]
-  },
-
- { "grid":["#############",
-         "#############",
-         "#############",
-         "######..G####",
-         "######.######",
-         "####...######",
-         "####.#.######",
-         "##...#.######",
-         "##.#.########",
-         "#S.#.########",
-         "##.##########",
-         "##.##########",
-         "#############"], 
+ { "grid":[
+         "##########",
+         "######..G#",
+         "######.###",
+         "####...###",
+         "####.#.###",
+         "##...#.###",
+         "##.#.#####",
+         "#S.#.#####",
+         "##.#######",
+         "##.#######",
+         "##########"], 
     "dir":0, 
     "limit":10,
    "tip":"<b>Fase 18:</b> os degraus agora são <b>maiores</b> (dois passos cada). Faça o preparo e repita o padrão grandão: <i>vire, avance, avance, vire, avance, avance</i>. Padrões maiores também se repetem! 🪜",
@@ -80,6 +63,20 @@
    "tip":"<b>Fase 19 — ⭐ DESAFIO!</b> Um labirinto de verdade, cheio de bifurcações. <b>Vários algoritmos diferentes</b> resolvem: verificar a frente antes de andar, ou seguir sempre uma parede. Escolha a estratégia que você mais gostou! 🗺️",
     "blocks": ["move", "left", "right", "repeat", "if", "ifelse"]
   },
+   { "grid":["#########",
+         "#S#.....#",
+         "#.###.###",
+         "#...#...#",
+         "###.#.#.#",
+         "#.#.FG#.#",
+         "#.#..##.#",
+         "#..F....#",
+         "#########"], 
+    "dir":0, 
+    "limit":8,
+   "tip":"<b>Fase 19 — ⭐ DESAFIO!</b> Um labirinto de verdade, cheio de bifurcações. <b>Vários algoritmos diferentes</b> resolvem: verificar a frente antes de andar, ou seguir sempre uma parede. Escolha a estratégia que você mais gostou! 🗺️",
+    "blocks": ["move", "left", "right", "repeat", "if", "ifelse", "ifelseand"]
+  },
 
  { "grid":["###########",
          "#S....#...#",
@@ -96,6 +93,64 @@
     "limit":8,
    "tip":"<b>Fase 20 — 🏆 DESAFIO FINAL!</b> O labirinto supremo: 36 passos até a bandeira e bifurcações para todo lado. Quem só avança se perde — use um seguidor de parede ou verifique os lados antes de andar. Mostre que você domina sequência, repetição e condição! 🐼🎉",
    "blocks": ["move", "left", "right", "repeat", "if", "ifelse"]
-  }
+  },
+{
+  "grid": [
+    "###########",
+    "#S.F..#####",
+    "#.###.#####",
+    "#.#.......#",
+    "#.#.###.#.#",
+    "#...###F..#",
+    "#########G#"
+  ],
+  "dir": 0,
+  "limit": 12,
+  "tip": "<b>Dois focos de fogo!</b> O atalho de cima está em chamas e o corredor do meio tem outro incêndio. Encontre o caminho que contorna os dois. 🔥",
+  "blocks": ["move", "left", "right", "repeat", "if", "ifelse", "ifelseand"]
+},
+{
+  "grid": [
+    "#########",
+    "#S...F..#",
+    "####....#",
+    "#######G#",
+    "#########"
+  ],
+  "dir": 0,
+  "limit": 10,
+  "tip": "<b>Atalho bloqueado!</b> O fogo está bem no meio do corredor. Desvie por baixo dele e desça até a bandeira. 🔥",
+  "blocks": ["move", "left", "right", "repeat", "if", "ifelse", "ifelsenotor"]
+},
+{
+  "grid": [
+    "#########",
+    "#S#.....#",
+    "#.#.###.#",
+    "#.#.#F#.#",
+    "#...#.#.#",
+    "###.#.#.#",
+    "#.....#.#",
+    "#######G#",
+    "#########"
+  ],
+  "dir": 0,
+  "limit": 14,
+  "tip": "<b>Labirinto com becos!</b> Há caminhos sem saída e um foco de fogo escondido. Não siga qualquer corredor, teste antes de avançar! 🗺️",
+  "blocks": ["move", "left", "right", "repeat", "if", "ifelse", "ifelseand"]
+},
+{
+  "grid": [
+    "###########",
+    "#S....F...#",
+    "#####...#.#",
+    "#########G#",
+    "###########"
+  ],
+  "dir": 0,
+  "limit": 10,
+  "tip": "<b>Fogo no corredor de cima!</b> Desvie por baixo, suba de novo e siga até a bandeira. Cuidado para não queimar o panda! 🔥",
+  "blocks": ["move", "left", "right", "repeat", "if", "ifelse", "ifelseand"]
+}
   ]
 }

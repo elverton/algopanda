@@ -53,7 +53,45 @@
   "tip":"<b>Fase 4:</b> combine avançar, esquerda e direita para vencer o zigue-zague!", 
   "blocks": ["move", "left","right"]
 },
-
+ { "grid":["#########",
+         "#S......#",
+         "#.#####.#",
+         "#.#####G#",
+         "#.#####.#",
+         "#.......#",
+         "#########"], 
+    "dir":1, 
+    "limit":10,
+   "tip":"<b>Fase 5 — o anel:</b> dá para chegar à bandeira por <b>dois lados</b> — um curto e um longo. Ache a rota mais curta e gaste menos blocos. Por qual caminho você vai? 🔀",
+  "blocks": ["move", "left", "right"]
+  },
+{
+  "grid": [
+      "#########",
+      "###...###",
+      "#S..F..G#",
+      "#########"
+  ],
+  "dir":0,
+  "limit": 14,
+  "tip": "<b>Fase 6 — 🔥 CUIDADO!</b> Há fogo no caminho. Desvie para não se queimar!",
+  "blocks": ["move", "left", "right"]
+},
+{
+  "grid": [
+      "#######",
+      "#S#####",
+      "#.#####",
+      "#..F.G#",
+      "##..#.#",
+      "###...#",
+      "#######"
+  ],
+  "dir":1,
+  "limit": 18,
+  "tip": "<b>Fase 7:</b> chegue na bandeira em segurança.",
+  "blocks": ["move", "left", "right"]
+},
  { 
   "grid":[
          "#########",
@@ -68,21 +106,7 @@
         ], 
   "dir":0, 
   "limit":22,
-  "tip":"<b>Fase 5 — ⭐ DESAFIO!</b> Este labirinto tem <b>caminhos falsos</b> que não levam a lugar nenhum. Planeje a rota completa até a bandeira <i>antes</i> de montar o algoritmo — entrar num beco sem saída gasta blocos demais!",
-  "blocks": ["move", "left", "right"]
-},
-{
-  "grid": [
-      "#######",
-      "#S....#",
-      "#.F####",
-      "#.....#",
-      "#F#G#F#",
-      "########"
-  ],
-  "dir":1,
-  "limit": 12,
-  "tip": "<b>Fase 6 — 🔥 CUIDADO!</b> Há fogo no caminho. Desvie do fogo para não se queimar!",
+  "tip":"<b>Fase 8 — ⭐ DESAFIO!</b> Este labirinto tem <b>caminhos falsos</b> que não levam a lugar nenhum. Planeje a rota completa até a bandeira <i>antes</i> de montar o algoritmo — entrar num beco sem saída gasta blocos demais!",
   "blocks": ["move", "left", "right"]
 }
 ]}
