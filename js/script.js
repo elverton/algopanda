@@ -245,15 +245,40 @@ function blockEl(b, ownerId, arm){
   d.appendChild(head);
 
   const rm = document.createElement("button");
-  rm.className = "rm"; rm.textContent = "×"; rm.title = "Remover bloco";
-  rm.onclick = e => {
+  rm.className = "rm";
+  rm.textContent = "×";
+  rm.title = "Remover bloco";
+
+rm.addEventListener("pointerdown", e => {
+  const rect = rm.getBoundingClientRect();
+
+  console.log({
+    clique: { x: e.clientX, y: e.clientY },
+    botao: {
+      left: rect.left,
+      right: rect.right,
+      top: rect.top,
+      bottom: rect.bottom
+    },
+    elemento: document.elementFromPoint(e.clientX, e.clientY)
+  });
+});
+
+  rm.addEventListener("click", e => {
+    e.preventDefault();
     e.stopPropagation();
+
     if (running) return;
-    console.log(e.target);
+
     removeBlock(program, b.id);
-    if (selZone.id !== null && !findBlock(program, selZone.id)) selZone = {id:null,arm:null};
+
+    if (selZone.id !== null && !findBlock(program, selZone.id)) {
+      selZone = {id:null, arm:null};
+    }
+
     renderProgram();
-  };
+  });
+
   d.appendChild(rm);
 
   if (b.body){
@@ -548,6 +573,7 @@ async function execute(){
       "Reiniciar fase", ()=>{ hideModal(); resetPanda(); });
   }
 }
+
 function setRunningUI(on){
   $("#btnRun").disabled = on;
   $("#btnClear").disabled = on;

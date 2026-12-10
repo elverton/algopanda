@@ -265,3 +265,8 @@
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important; animation:none !important;}
   }
+
+  
+.pblk:has(.rm:active) {
+  transform: none !important;
+}
