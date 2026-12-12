@@ -70,7 +70,7 @@ let goalLocked, key, hasKey = false;
    ===================================================================== */
 function newBlock(type){
   const b = { id: nextId++, t:type };
-  if (type === "repeat") b.body = [];
+  if (type === "repeat" || type === "repeatKey") b.body = [];
   if (type === "if"){ b.cond = "front"; b.body = []; }
   if (type === "ifelse"){ b.cond = "front"; b.body = []; b.elseBody = []; }
   if (LOGIC_BLOCKS[type]) { b.cond1 = "pathFront"; b.cond2 = "noFireFront"; b.body = []; b.elseBody = []; }
@@ -116,6 +116,7 @@ function blockLabel(type, condSel){
     case "left":   return 'vire à <span class="tag">esquerda ↺</span>';
     case "right":  return 'vire à <span class="tag">direita ↻</span>';
     case "repeat": return "repetir até <span style='font-size:1rem'>🚩</span>";
+    case "repeatKey": return "repetir até <span style='font-size:1rem'>🔑</span>";
     case "if":     return "se existir caminho à " + condSel + " faça";
     case "ifelse": return "se existir caminho à " + condSel + " faça";
     case "ifelseand": return 'se <span class="tag">condição</span> E <span class="tag">condição</span>' + " faça";
@@ -373,7 +374,8 @@ function renderBoard(){
     const c = document.createElement("div");
     c.className = "cell " + (grid[y][x]==="#" ? "wall" : "path");
     if (grid[y][x]==="G"){ c.classList.add("goal"); c.textContent = "🚩"; }
-    if (grid[y][x]==="L"){ c.classList.add("goal"); c.textContent = "🔒"; }
+    if (grid[y][x]==="L"){ c.classList.add("key"); c.textContent = "🔒"; }
+    if (grid[y][x]==="K"){ c.classList.add("key"); c.textContent = "🔑";}
     if (grid[y][x]==="F"){ c.classList.add("fire"); c.textContent = "🔥";}
     board.appendChild(c);
   }
@@ -488,10 +490,10 @@ async function runBlock(b){
         throw BURNT;
       }
       await del(330);
-      if (key && panda.x === key.x && panda.y === key.y){
-        hasKey = true;
-        updateGoal();
-      }
+      // if (key && panda.x === key.x && panda.y === key.y){
+      //   hasKey = true;
+      //   updateGoal();
+      // }
       if (panda.x === goal.x && panda.y === goal.y) throw WIN;
       break;
     }
@@ -514,10 +516,11 @@ async function runBlock(b){
         await runSeq(b.body);
         if (steps === before) throw TIRED;   // corpo vazio / sem ação
       }
-      goal = goalLocked;
-
+      hasKey = true;
+      updateGoal();
       break;
     }
+
     case "repeat": {
       let guard = 0;
       while (!(panda.x === goal.x && panda.y === goal.y)){

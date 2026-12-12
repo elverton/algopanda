@@ -162,7 +162,7 @@
   "dir": 0,
   "limit": 10,
   "tip": "<b>Fogo no corredor de cima!</b> Desvie por baixo, suba de novo e siga até a bandeira. Cuidado para não queimar o panda! 🔥",
-  "blocks": ["move", "left", "right", "repeat", "if", "ifelse", "ifelseand"]
+  "blocks": ["move", "left", "right", "repeat", "repeatKey", "if", "ifelse", "ifelseand"]
 }
   ]
 }
