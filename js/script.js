@@ -63,6 +63,7 @@ let running = false, abortFlag = false;
 const completed = new Set();   // fases vencidas (para os pontinhos)
 
 let grid, rows, cols, start, goal, panda, cellPx;
+let goalLocked, key, hasKey = false;
 
 /* =====================================================================
    HELPERS — block tree
@@ -329,11 +330,14 @@ function renderProgram(){
    ===================================================================== */
 function loadLevel(i){
   levelIndex = i;
+  goalLocked = key = null;
   const L = LEVELS[i];
   grid = L.grid; rows = grid.length; cols = grid[0].length;
   for (let y=0;y<rows;y++) for (let x=0;x<cols;x++){
     if (grid[y][x] === "S") start = {x,y};
     if (grid[y][x] === "G") goal  = {x,y};
+    if (grid[y][x] === "L") goalLocked = {x,y};
+    if (grid[y][x] === "K") key = {x,y};
   }
   program = []; selZone = {id:null,arm:null};
   $("#tip").innerHTML = L.tip;
@@ -369,9 +373,11 @@ function renderBoard(){
     const c = document.createElement("div");
     c.className = "cell " + (grid[y][x]==="#" ? "wall" : "path");
     if (grid[y][x]==="G"){ c.classList.add("goal"); c.textContent = "🚩"; }
+    if (grid[y][x]==="L"){ c.classList.add("goal"); c.textContent = "🔒"; }
     if (grid[y][x]==="F"){ c.classList.add("fire"); c.textContent = "🔥";}
     board.appendChild(c);
   }
+  updateGoal();
   const p = document.createElement("div");
   p.id = "panda";
   p.innerHTML = "🐼<div id='pArrow'></div>";
@@ -389,6 +395,15 @@ function resetPanda(){
   panda = { x:start.x, y:start.y, d:LEVELS[levelIndex].dir };
   clearHighlights();
   setPandaView();
+  hasKey = false;
+  updateGoal();
+}
+function updateGoal(){
+  if (!goalLocked) return;          // fase sem chave
+  goal = hasKey ? goalLocked : { x:-1, y:-1 };
+  const cells = $("#board").children;
+  cells[goalLocked.y*cols + goalLocked.x].textContent = hasKey ? "🚩" : "🔒";
+  cells[key.y*cols + key.x].textContent = hasKey ? "" : "🔑";
 }
 
 /* =====================================================================
@@ -473,6 +488,10 @@ async function runBlock(b){
         throw BURNT;
       }
       await del(330);
+      if (key && panda.x === key.x && panda.y === key.y){
+        hasKey = true;
+        updateGoal();
+      }
       if (panda.x === goal.x && panda.y === goal.y) throw WIN;
       break;
     }
@@ -482,6 +501,21 @@ async function runBlock(b){
       panda.d = b.t === "left" ? (panda.d+3)%4 : (panda.d+1)%4;
       setPandaView();
       await del(300);
+      break;
+    }
+
+    case "repeatKey": {
+      let guard = 0;
+      while (!(panda.x === key.x && panda.y === key.y)){
+        if (abortFlag) throw STOP;
+        if (++guard > 120) throw TIRED;
+        await flash(b.id, 140);
+        const before = steps;
+        await runSeq(b.body);
+        if (steps === before) throw TIRED;   // corpo vazio / sem ação
+      }
+      goal = goalLocked;
+
       break;
     }
     case "repeat": {
@@ -574,7 +608,7 @@ async function execute(){
   }
 }
 
-function setRunningUI(on){
+  function setRunningUI(on){
   $("#btnRun").disabled = on;
   $("#btnClear").disabled = on;
   $("#btnStop").style.display = on ? "inline-block":"none";
