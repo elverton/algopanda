@@ -1,15 +1,14 @@
 "use strict";
 
 import beginner from "../levels/beginner.json" with {type: "json"};
-import intermediate from "../levels/intermediate.json" with {type: "json"}
-import advanced from "../levels/advanced.json" with {type: "json"}
+import intermediate from "../levels/intermediate.json" with {type: "json"};
+import advanced from "../levels/advanced.json" with {type: "json"};
 
 /* =====================================================================
    LEVELS  — '#' parede, '.' caminho, 'S' início, 'G' chegada
    dir: 0=direita 1=baixo 2=esquerda 3=cima
    ===================================================================== */
 
-//let level = document.getElementById("game").dataset.level;
 let LEVEL_SETS = {
   beginner: beginner.levels,
   intermediate: intermediate.levels,
@@ -18,77 +17,65 @@ let LEVEL_SETS = {
 let currentDifficulty = "beginner";
 let LEVELS = LEVEL_SETS[currentDifficulty];
 
-function setDifficulty(name) {
-  if(running || !LEVEL_SETS[name] || name === currentDifficulty) return;
+function setDifficulty(name){
+  if (running || !LEVEL_SETS[name] || name === currentDifficulty) return;
 
   currentDifficulty = name;
   LEVELS = LEVEL_SETS[name];
 
   completed.clear();
   program = [];
-  selZone = {id: null, arm: null};
+  selZone = { id:null, arm:null };
+  selBlock = null;
   hasKey = false;
   steps = 0;
   hideModal();
 
   loadLevel(0);
-  renderDifficulty(0);
+  renderDifficulty();
 }
 
 function renderDifficulty(){
   document.querySelectorAll("#difficulty button").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.level === currentDifficulty);
     btn.disabled = running;
-  })
+  });
 }
 
 document.querySelectorAll("#difficulty button").forEach(btn => {
   btn.onclick = () => setDifficulty(btn.dataset.level);
-})
-
-/* palette unlock per level (index 0-based) */
-function paletteFor(i){
-  const p = ["move"];
-  if (i >= 1) p.push("left");
-  if (i >= 2) p.push("right");
-  if (i >= 5) p.push("repeat");
-  if (i >= 10) p.push("if");
-  if (i >= 12) p.push("ifelse");
-  return p;
-}
+});
 
 const DIRS = [[1,0],[0,1],[-1,0],[0,-1]];        // right, down, left, up
 const CONDS = { front:"frente", left:"esquerda", right:"direita" };
 const LOGIC_CONDS = [
   {
     pathFront: "existir caminho à frente",
-    noPathFront: "não existir caminho à frente",
     pathRight: "existir caminho à direita",
-    noPathRight: "não existir caminho à direita",
-    pathLeft: "existir caminho à esquerda",
-    noPathLeft: "não existir caminho à esquerda"
+    pathLeft: "existir caminho à esquerda"
   },
   {
     fireFront: "existir fogo à frente",
-    noFireFront: "não existir fogo à frente",
     fireRight: "existir fogo à direita",
-    noFireRight: "não existir fogo à direita",
     fireLeft: "existir fogo à esquerda",
-    noFireLeft: "não existir fogo à esquerda"
   }
 ];
-const LOGIC_BLOCKS = {
-  ifelseand:   { op: "AND", neg: false },
-  ifelsenotor: { op: "OR",  neg: true  },
+const EXPR_TOKENS = ["cond", "and", "or", "not"];
+const EXPR_LABEL = {
+  cond: '<span class="tag">condição</span>',
+  and: "E",
+  or: "OU",
+  not: "NÃO",
 };
 
 /* =====================================================================
    STATE
    ===================================================================== */
 let levelIndex = 0;
-let program = [];          // tree of blocks
+let program = [];          // árvore de blocos
 let nextId  = 1;
-let selZone = { id:null, arm:null };   // null id = root
+let selZone = { id:null, arm:null };   // id null = raiz
+let selBlock = null;       // bloco "se" que está recebendo peças da expressão
 let running = false, abortFlag = false;
 const completed = new Set();   // fases vencidas (para os pontinhos)
 
@@ -96,43 +83,90 @@ let grid, rows, cols, start, goal, panda, cellPx;
 let goalLocked, key, hasKey = false;
 
 /* =====================================================================
-   HELPERS — block tree
+   HELPERS — árvore de blocos
    ===================================================================== */
 function newBlock(type){
   const b = { id: nextId++, t:type };
   if (type === "repeat" || type === "repeatKey") b.body = [];
   if (type === "if"){ b.cond = "front"; b.body = []; }
   if (type === "ifelse"){ b.cond = "front"; b.body = []; b.elseBody = []; }
-  if (LOGIC_BLOCKS[type]) { b.cond1 = "pathFront"; b.cond2 = "noFireFront"; b.body = []; b.elseBody = []; }
+  if (type === "ifexpr"){ b.expr = null; b.body = []; b.elseBody = []; }
   return b;
 }
 function countBlocks(list){
-  return list.reduce((a,b)=> a + 1 +
-      (b.body ? countBlocks(b.body) : 0) +
-      (b.elseBody ? countBlocks(b.elseBody) : 0), 0);
+  return list.reduce((a, b) => a + 1 +
+    (b.body ? countBlocks(b.body) : 0) +
+    (b.elseBody ? countBlocks(b.elseBody) : 0) +
+    (b.expr ? countExpr(b.expr) : 0), 0);
 }
 function findBlock(list, id){
   for (const b of list){
     if (b.id === id) return b;
-    const r = (b.body && findBlock(b.body,id)) ||
-              (b.elseBody && findBlock(b.elseBody,id));
+    const r = (b.body && findBlock(b.body, id)) ||
+              (b.elseBody && findBlock(b.elseBody, id));
     if (r) return r;
   }
   return null;
 }
 function removeBlock(list, id){
-  for (let i=0;i<list.length;i++){
-    if (list[i].id === id){ list.splice(i,1); return true; }
-    if (list[i].body && removeBlock(list[i].body,id)) return true;
-    if (list[i].elseBody && removeBlock(list[i].elseBody,id)) return true;
+  for (let i = 0; i < list.length; i++){
+    if (list[i].id === id){ list.splice(i, 1); return true; }
+    if (list[i].body && removeBlock(list[i].body, id)) return true;
+    if (list[i].elseBody && removeBlock(list[i].elseBody, id)) return true;
   }
   return false;
 }
 function targetList(){
   if (selZone.id === null) return program;
   const b = findBlock(program, selZone.id);
-  if (!b){ selZone = {id:null,arm:null}; return program; }
+  if (!b){ selZone = { id:null, arm:null }; return program; }
   return selZone.arm === "else" ? b.elseBody : b.body;
+}
+
+/* =====================================================================
+   HELPERS — expressões
+   ===================================================================== */
+// primeiro espaço vazio dentro de uma expressão, da esquerda para a direita
+function findEmpty(node){
+  if (!node || node.t === "cond") return null;
+  for (const k of ["a", "b"]){
+    if (!(k in node)) continue;
+    if (!node[k]) return { parent: node, key: k };
+    const s = findEmpty(node[k]);
+    if (s) return s;
+  }
+  return null;
+}
+// próximo espaço a preencher no bloco "se"
+function firstEmptySlot(block){
+  if (!block.expr) return { parent: block, key: "expr" };
+  return findEmpty(block.expr);
+}
+function countExpr(n){
+  if (!n) return 0;
+  return 1 + countExpr(n.a) + countExpr(n.b);
+}
+function evalExpr(n){
+  if (!n) return false;
+  switch (n.t){
+    case "cond": return evaluateLogicCondition(n.key);
+    case "not":  return !evalExpr(n.a);
+    case "and":  return evalExpr(n.a) && evalExpr(n.b);
+    case "or":   return evalExpr(n.a) || evalExpr(n.b);
+  }
+  return false;
+}
+function exprComplete(n){
+  if (!n) return false;
+  if (n.t === "cond") return true;
+  if (n.t === "not") return exprComplete(n.a);
+  return exprComplete(n.a) && exprComplete(n.b);
+}
+function programComplete(list){
+  return list.every(b =>
+    (b.t !== "ifexpr" || exprComplete(b.expr)) &&
+    programComplete(b.body || []) &&
+    programComplete(b.elseBody || []));
 }
 
 /* =====================================================================
@@ -141,30 +175,36 @@ function targetList(){
 const $ = s => document.querySelector(s);
 
 function blockLabel(type, condSel){
-  switch(type){
-    case "move":   return "avançar";
-    case "left":   return 'vire à <span class="tag">esquerda ↺</span>';
-    case "right":  return 'vire à <span class="tag">direita ↻</span>';
-    case "repeat": return "repetir até <span style='font-size:1rem'>🚩</span>";
+  switch (type){
+    case "move":      return "avançar";
+    case "left":      return 'vire à <span class="tag">esquerda ↺</span>';
+    case "right":     return 'vire à <span class="tag">direita ↻</span>';
+    case "repeat":    return "repetir até <span style='font-size:1rem'>🚩</span>";
     case "repeatKey": return "repetir até <span style='font-size:1rem'>🔑</span>";
-    case "if":     return "se existir caminho à " + condSel + " faça";
-    case "ifelse": return "se existir caminho à " + condSel + " faça";
-    case "ifelseand": return 'se <span class="tag">condição</span> E <span class="tag">condição</span>' + " faça";
-    case "ifelsenotor": return 'se NÃO (<span class="tag">condição</span> OU <span class="tag">condição</span>)' + " faça";
+    case "if":        return "se existir caminho à " + condSel + " faça";
+    case "ifelse":    return "se existir caminho à " + condSel + " faça";
+    case "ifexpr":    return 'se <span class="slot">▢</span> faça';
   }
 }
 function renderPalette(){
-  //const pal = paletteFor(levelIndex);
   const pal = LEVELS[levelIndex].blocks;
   const el = $("#palette");
   el.innerHTML = "";
   for (const t of pal){
     const d = document.createElement("div");
-    d.className = "blk " + t;
-    d.innerHTML = blockLabel(t, '<span class="tag">frente ▾</span>') +
-      ((t==="ifelse" || LOGIC_BLOCKS[t]) ? '<div class="armlabel" style="margin:.15rem 0 0">…senão faça</div>' : "");
-    d.title = "Toque para adicionar";
-    d.onclick = () => addBlock(t);
+    if (EXPR_TOKENS.includes(t)){
+      d.className = "blk tok e-" + t;
+      d.innerHTML = EXPR_LABEL[t];
+      d.title = "Toque e depois toque num ▢ para colocar";
+      d.onclick = () => addExpr(t);
+    } else {
+      d.className = "blk " + t;
+      d.innerHTML = blockLabel(t, '<span class="tag">frente ▾</span>') +
+        (t === "ifelse" || t === "ifexpr"
+          ? '<div class="armlabel" style="margin:.15rem 0 0">…senão faça</div>' : "");
+      d.title = "Toque para adicionar";
+      d.onclick = () => addBlock(t);
+    }
     el.appendChild(d);
   }
 }
@@ -178,12 +218,48 @@ function addBlock(type){
   }
   const b = newBlock(type);
   targetList().push(b);
-  if (b.body) selZone = { id:b.id, arm:"body" };   // auto-select inside containers
+  if (b.t === "ifexpr"){
+    selBlock = b;
+    selZone = { id:b.id, arm:"body" };
+  } else if (b.body){
+    selZone = { id:b.id, arm:"body" };
+  }
+  renderProgram();
+}
+function addExpr(t){
+  if (running) return;
+  if (!selBlock){
+    showModal("👆", "Escolha um bloco se",
+      "Toque no cabeçalho de um bloco se (ou num ▢ dele) antes de colocar peças.",
+      "Ok", hideModal);
+    return;
+  }
+  const slot = firstEmptySlot(selBlock);
+  if (!slot){
+    showModal("✅", "Expressão completa",
+      "Não há mais espaços vazios neste bloco. Use × numa peça para trocá-la.",
+      "Ok", hideModal);
+    return;
+  }
+
+  const lim = LEVELS[levelIndex].limit;
+  if (countBlocks(program) >= lim){
+    const c = $("#counter");
+    c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
+    return;
+  }
+
+  let node;
+  if (t === "cond") node = { t, key: "pathFront" };
+  else if (t === "not") node = { t, a: null };
+  else node = { t, a: null, b: null };
+
+  slot.parent[slot.key] = node;
   renderProgram();
 }
 
 /* =====================================================================
-   RENDER — program area
+   RENDER — área do programa
    ===================================================================== */
 function condSelect(b){
   const s = document.createElement("select");
@@ -206,11 +282,11 @@ function logicConditionSelect(b, field){
   for (const grupo of LOGIC_CONDS){
     const og = document.createElement("optgroup");
     og.label = grupo === LOGIC_CONDS[0] ? "Caminho" : "Fogo";
-    for (const [key, label] of Object.entries(grupo)){
+    for (const [k, label] of Object.entries(grupo)){
       const o = document.createElement("option");
-      o.value = key;
+      o.value = k;
       o.textContent = label;
-      o.selected = b[field] === key;
+      o.selected = b[field] === k;
       og.appendChild(o);
     }
     s.appendChild(og);
@@ -220,6 +296,55 @@ function logicConditionSelect(b, field){
   s.onclick = e => e.stopPropagation();
   if (running) s.disabled = true;
   return s;
+}
+function renderExpr(node, parent, key, block){
+  const next = selBlock === block ? firstEmptySlot(block) : null;
+
+  if (!node){
+    const s = document.createElement("span");
+    const isNext = !!next && next.parent === parent && next.key === key;
+    s.className = "slot" + (isNext ? " sel" : "");
+    s.textContent = isNext ? "▢ ◀" : "▢";
+    s.title = "Toque para preencher este espaço";
+    s.onclick = e => {
+      e.stopPropagation();
+      if (running) return;
+      selBlock = block;
+      renderProgram();
+    };
+    return s;
+  }
+
+  const wrap = document.createElement("span");
+  wrap.className = "expr e-" + node.t;
+
+  if (node.t === "cond"){
+    wrap.appendChild(logicConditionSelect(node, "key"));
+  } else if (node.t === "not"){
+    wrap.append("NÃO (");
+    wrap.appendChild(renderExpr(node.a, node, "a", block));
+    wrap.append(")");
+  } else {
+    wrap.append("(");
+    wrap.appendChild(renderExpr(node.a, node, "a", block));
+    wrap.append(node.t === "and" ? " E " : " OU ");
+    wrap.appendChild(renderExpr(node.b, node, "b", block));
+    wrap.append(")");
+  }
+
+  const x = document.createElement("button");
+  x.className = "xslot";
+  x.textContent = "×";
+  x.title = "Remover esta peça";
+  x.onclick = e => {
+    e.stopPropagation();
+    if (running) return;
+    parent[key] = null;
+    selBlock = block;
+    renderProgram();
+  };
+  wrap.appendChild(x);
+  return wrap;
 }
 function selectZone(ownerId, arm){
   if (running) return;
@@ -249,10 +374,11 @@ function blockEl(b, ownerId, arm){
   const d = document.createElement("div");
   d.className = "blk pblk " + b.t;
   d.dataset.bid = b.id;
-  // clicar num bloco simples seleciona a área onde ele está;
-  // clicar num bloco-recipiente seleciona o seu interior ("faça")
+  // bloco simples seleciona a área onde está;
+  // bloco-recipiente seleciona o seu interior ("faça")
   d.onclick = e => {
     e.stopPropagation();
+    if (b.t === "ifexpr") selBlock = b;
     if (b.body) selectZone(b.id, "body");
     else selectZone(ownerId, arm);
   };
@@ -263,14 +389,24 @@ function blockEl(b, ownerId, arm){
     head.append("se existir caminho à ");
     head.appendChild(condSelect(b));
     head.append(" faça");
-  } else if(LOGIC_BLOCKS[b.t]){
-    const cfg = LOGIC_BLOCKS[b.t];
-    head.append(cfg.neg ? "se NÃO (" : "se ");
-    head.appendChild(logicConditionSelect(b, "cond1"));
-    head.append(` ${cfg.op === "AND" ? "E" : "OU"} `);
-    head.appendChild(logicConditionSelect(b, "cond2"));
-    head.append(cfg.neg ? ") faça" : " faça");
-  }else {
+  } else if (b.t === "ifexpr"){
+    head.append("se ");
+    head.appendChild(renderExpr(b.expr, b, "expr", b));
+    head.append(" faça");
+
+    const clr = document.createElement("button");
+    clr.className = "xslot";
+    clr.textContent = "↺";
+    clr.title = "Limpar a condição";
+    clr.onclick = e => {
+      e.stopPropagation();
+      if (running) return;
+      b.expr = null;
+      selBlock = b;
+      renderProgram();
+    };
+    head.appendChild(clr);
+  } else {
     head.innerHTML = blockLabel(b.t);
   }
   if (b.body) head.title = "Toque para inserir blocos dentro do faça";
@@ -280,37 +416,18 @@ function blockEl(b, ownerId, arm){
   rm.className = "rm";
   rm.textContent = "×";
   rm.title = "Remover bloco";
-
-rm.addEventListener("pointerdown", e => {
-  const rect = rm.getBoundingClientRect();
-
-  console.log({
-    clique: { x: e.clientX, y: e.clientY },
-    botao: {
-      left: rect.left,
-      right: rect.right,
-      top: rect.top,
-      bottom: rect.bottom
-    },
-    elemento: document.elementFromPoint(e.clientX, e.clientY)
-  });
-});
-
   rm.addEventListener("click", e => {
     e.preventDefault();
     e.stopPropagation();
-
     if (running) return;
 
     removeBlock(program, b.id);
-
+    if (selBlock && !findBlock(program, selBlock.id)) selBlock = null;
     if (selZone.id !== null && !findBlock(program, selZone.id)) {
-      selZone = {id:null, arm:null};
+      selZone = { id:null, arm:null };
     }
-
     renderProgram();
   });
-
   d.appendChild(rm);
 
   if (b.body){
@@ -321,7 +438,8 @@ rm.addEventListener("pointerdown", e => {
   }
   if (b.elseBody){
     const lbl = document.createElement("div");
-    lbl.className = "armlabel"; lbl.textContent = "senão faça";
+    lbl.className = "armlabel";
+    lbl.textContent = "senão faça";
     lbl.title = "Toque para inserir blocos dentro do senão";
     lbl.onclick = e => { e.stopPropagation(); selectZone(b.id, "else"); };
     d.appendChild(lbl);
@@ -339,6 +457,7 @@ function renderProgram(){
   root.onclick = () => {
     if (running) return;
     selZone = { id:null, arm:null };
+    selBlock = null;
     renderProgram();
   };
   if (program.length === 0){
@@ -357,20 +476,22 @@ function renderProgram(){
 }
 
 /* =====================================================================
-   RENDER — board
+   RENDER — tabuleiro
    ===================================================================== */
 function loadLevel(i){
   levelIndex = i;
   goalLocked = key = null;
   const L = LEVELS[i];
   grid = L.grid; rows = grid.length; cols = grid[0].length;
-  for (let y=0;y<rows;y++) for (let x=0;x<cols;x++){
-    if (grid[y][x] === "S") start = {x,y};
-    if (grid[y][x] === "G") goal  = {x,y};
-    if (grid[y][x] === "L") goalLocked = {x,y};
-    if (grid[y][x] === "K") key = {x,y};
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++){
+    if (grid[y][x] === "S") start = {x, y};
+    if (grid[y][x] === "G") goal  = {x, y};
+    if (grid[y][x] === "L") goalLocked = {x, y};
+    if (grid[y][x] === "K") key = {x, y};
   }
-  program = []; selZone = {id:null,arm:null};
+  program = [];
+  selZone = { id:null, arm:null };
+  selBlock = null;
   $("#tip").innerHTML = L.tip;
   $("#lvlTitle").textContent = `Fase ${i+1} de ${LEVELS.length}`;
   renderDots(); renderPalette(); renderBoard(); renderProgram();
@@ -380,16 +501,16 @@ function loadLevel(i){
 }
 function renderDots(){
   const el = $("#dots"); el.innerHTML = "";
-  for (let i=0;i<LEVELS.length;i++){
+  for (let i = 0; i < LEVELS.length; i++){
     const d = document.createElement("div");
-    d.className = "dot" + (completed.has(i) ? " done":"") + (i === levelIndex ? " cur":"");
+    d.className = "dot" + (completed.has(i) ? " done" : "") + (i === levelIndex ? " cur" : "");
     d.textContent = i+1;
     d.title = "Ir para a fase " + (i+1);
     d.onclick = () => { if (!running) loadLevel(i); };
     el.appendChild(d);
   }
 }
-function isPath(x,y){
+function isPath(x, y){
   return y>=0 && y<rows && x>=0 && x<cols && grid[y][x] !== "#";
 }
 function renderBoard(){
@@ -400,13 +521,13 @@ function renderBoard(){
   document.documentElement.style.setProperty("--cell", cellPx+"px");
   board.style.gridTemplateColumns = `repeat(${cols}, ${cellPx}px)`;
   board.innerHTML = "";
-  for (let y=0;y<rows;y++) for (let x=0;x<cols;x++){
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++){
     const c = document.createElement("div");
-    c.className = "cell " + (grid[y][x]==="#" ? "wall" : "path");
-    if (grid[y][x]==="G"){ c.classList.add("goal"); c.textContent = "🚩"; }
-    if (grid[y][x]==="L"){ c.classList.add("key"); c.textContent = "🔒"; }
-    if (grid[y][x]==="K"){ c.classList.add("key"); c.textContent = "🔑";}
-    if (grid[y][x]==="F"){ c.classList.add("fire"); c.textContent = "🔥";}
+    c.className = "cell " + (grid[y][x] === "#" ? "wall" : "path");
+    if (grid[y][x] === "G"){ c.classList.add("goal"); c.textContent = "🚩"; }
+    if (grid[y][x] === "L"){ c.classList.add("key"); c.textContent = "🔒"; }
+    if (grid[y][x] === "K"){ c.classList.add("key"); c.textContent = "🔑"; }
+    if (grid[y][x] === "F"){ c.classList.add("fire"); c.textContent = "🔥"; }
     board.appendChild(c);
   }
   updateGoal();
@@ -439,14 +560,14 @@ function updateGoal(){
 }
 
 /* =====================================================================
-   EXECUTION
+   EXECUÇÃO
    ===================================================================== */
-const sleep = ms => new Promise(r=>setTimeout(r,ms));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 const SPEEDS = [6, 3, 1, 0.6, 0.35];     // 🐢 … 🐇 (multiplicador dos atrasos)
 const speedF = () => SPEEDS[+document.querySelector("#speed").value];
 async function del(ms){                  // espera sensível à velocidade e ao Parar
   const end = Date.now() + ms*speedF();
-  for(;;){
+  for (;;){
     if (abortFlag) throw STOP;
     const r = end - Date.now();
     if (r <= 0) return;
@@ -457,7 +578,7 @@ const WIN="WIN", WALL="WALL", TIRED="TIRED", STOP="STOP", BURNT="BURNT";
 let steps = 0;
 
 function clearHighlights(){
-  document.querySelectorAll(".pblk.exec").forEach(e=>e.classList.remove("exec"));
+  document.querySelectorAll(".pblk.exec").forEach(e => e.classList.remove("exec"));
 }
 async function flash(id, ms){
   clearHighlights();
@@ -468,8 +589,8 @@ async function flash(id, ms){
 function ahead(d){
   return { x: panda.x + DIRS[d][0], y: panda.y + DIRS[d][1] };
 }
-function evaluateLogicCondition(key){
-  const m = key.match(/^(no)?(path|fire)(front|right|left)$/i);
+function evaluateLogicCondition(condKey){
+  const m = condKey.match(/^(no)?(path|fire)(front|right|left)$/i);
   const [, neg, kind, side] = m;
   const dir = (panda.d + { front: 0, right: 1, left: 3 }[side.toLowerCase()]) % 4;
   const n = ahead(dir);
@@ -477,13 +598,6 @@ function evaluateLogicCondition(key){
     ? isPath(n.x, n.y)
     : grid[n.y]?.[n.x] === "F";
   return neg ? !v : v;
-}
-function evalLogic(b){
-  const cfg = LOGIC_BLOCKS[b.t];
-  const c1 = evaluateLogicCondition(b.cond1);
-  const c2 = evaluateLogicCondition(b.cond2);
-  const r = cfg.op === "AND" ? (c1 && c2) : (c1 || c2);
-  return cfg.neg ? !r : r;
 }
 function condOpen(cond){
   let d = panda.d;
@@ -509,21 +623,14 @@ async function runBlock(b){
       await flash(b.id, 120);
       const n = ahead(panda.d);
       if (!isPath(n.x, n.y)){
-        const p = $("#panda");
-        p.classList.add("bump");
+        $("#panda").classList.add("bump");
         await del(320);
         throw WALL;
       }
       panda.x = n.x; panda.y = n.y;
       setPandaView();
-      if(grid[panda.y][panda.x] === "F") {
-        throw BURNT;
-      }
+      if (grid[panda.y][panda.x] === "F") throw BURNT;
       await del(330);
-      // if (key && panda.x === key.x && panda.y === key.y){
-      //   hasKey = true;
-      //   updateGoal();
-      // }
       if (panda.x === goal.x && panda.y === goal.y) throw WIN;
       break;
     }
@@ -535,7 +642,6 @@ async function runBlock(b){
       await del(300);
       break;
     }
-
     case "repeatKey": {
       let guard = 0;
       while (!(panda.x === key.x && panda.y === key.y)){
@@ -550,7 +656,6 @@ async function runBlock(b){
       updateGoal();
       break;
     }
-
     case "repeat": {
       let guard = 0;
       while (!(panda.x === goal.x && panda.y === goal.y)){
@@ -576,11 +681,10 @@ async function runBlock(b){
       else await runSeq(b.elseBody);
       break;
     }
-    case "ifelseand":
-    case "ifelsenotor": {
+    case "ifexpr": {
       tick();
       await flash(b.id, 220);
-      if (evalLogic(b)) await runSeq(b.body);
+      if (evalExpr(b.expr)) await runSeq(b.body);
       else await runSeq(b.elseBody);
       break;
     }
@@ -591,6 +695,12 @@ async function execute(){
   if (running) return;
   if (program.length === 0){
     showModal("🤔","Algoritmo vazio","Adicione blocos antes de executar!","Ok", hideModal);
+    return;
+  }
+  if (!programComplete(program)){
+    showModal("🧩","Condição incompleta",
+      "Preencha todos os ▢ dos blocos se antes de executar.",
+      "Ok", hideModal);
     return;
   }
   running = true; abortFlag = false; steps = 0;
@@ -630,18 +740,18 @@ async function execute(){
       "Reiniciar fase", ()=>{ hideModal(); resetPanda(); });
   } else if (result === BURNT) {
     showModal("🥺","O panda se queimou!",
-      "O panda passou por um foco de incêndio. Tente desviar das chamas para que o panda chege em segurança.",
+      "O panda passou por um foco de incêndio. Tente desviar das chamas para que o panda chegue em segurança.",
       "Reiniciar fase", ()=>{ hideModal(); resetPanda(); });
   } else if (result === STOP){
     resetPanda();
-  } else { // ended without reaching goal
+  } else {
     showModal("😕","Quase lá…",
       "O algoritmo terminou, mas o panda não chegou à bandeira. Faltam alguns passos!",
       "Reiniciar fase", ()=>{ hideModal(); resetPanda(); });
   }
 }
 
-  function setRunningUI(on){
+function setRunningUI(on){
   $("#btnRun").disabled = on;
   $("#btnClear").disabled = on;
   $("#btnStop").style.display = on ? "inline-block":"none";
@@ -668,7 +778,7 @@ $("#btnRun").onclick = execute;
 $("#btnStop").onclick = ()=>{ abortFlag = true; };
 $("#btnClear").onclick = ()=>{
   if (running) return;
-  program = []; selZone = {id:null,arm:null};
+  program = [];selZone = { id:null, arm:null };selBlock = null;
   renderProgram(); resetPanda();
 };
 

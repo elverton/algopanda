@@ -16,6 +16,7 @@
     --c-if-dark:#476886;
     --c-iflogic: #ff3434;            /* se com expressão lógica */
     --c-iflogic-dark: #ad5008;
+    --c-logic: #000;
     --slot:#00000014;
     --radius:10px;
     font-size:16px;
@@ -124,7 +125,8 @@
   .blk.repeat, .blk.repeatKey{background:var(--c-loop);}
   .blk.if,.blk.ifelse{background:var(--c-if);}
   .blk.iflogic{background: var(--c-iflogic);}
-  .blk.ifelseand, .blk.ifelsenotor{background: var(--c-iflogic);}
+  .blk.ifexpr{background: var(--c-iflogic);}
+  .blk.and,.blk.or,.blk.cond,.blk.not {background: var(--c-logic)} 
   .blk .tag{
     background:#ffffffd9; color:#333; border-radius:5px;
     padding:0 .35rem; font-size:.8rem; font-weight:700;
@@ -177,6 +179,81 @@
     border:none; border-radius:5px; padding:1px 2px; font-weight:700;
     font-size:.8rem; background:#ffffffd9; color:#333; cursor:pointer;
   }
+  /* peças na paleta */
+.blk.pblk { max-width: 100%; box-sizing: border-box; }
+.hd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+.blk.tok {
+  display: inline-flex;
+  align-items: center;
+  margin: 4px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  box-shadow: 0 2px 0 rgba(0,0,0,.25);
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+.blk.tok:active { transform: translateY(2px); box-shadow: 0 0 0 rgba(0,0,0,.25); }
+
+/* cores por tipo, compartilhadas pela paleta e pelo cabeçalho */
+.e-cond { --c: #4a90e2; }
+.e-and  { --c: #8e5cd9; }
+.e-or   { --c: #f0a020; }
+.e-not  { --c: #e0575a; }
+
+.blk.tok, .expr { background: var(--c); color: #fff; }
+.blk.tok.e-or, .expr.e-or { color: #2b2b2b; }
+
+/* peça aninhada dentro do cabeçalho */
+.expr {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+}
+.expr select.cond {
+  background: rgba(255,255,255,.92);
+  border: 0;
+  border-radius: 6px;
+  padding: 2px 4px;
+}
+
+/* botão de remover a peça */
+.xslot {
+  width: 20px; height: 20px;
+  border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.35);
+  color: inherit;
+  font-size: 12px; line-height: 1;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* espaço vazio: parece um encaixe */
+.slot {
+  display: inline-block;
+  min-width: 28px;
+  padding: 2px 8px;
+  border: 2px dashed #9aa;
+  border-radius: 8px;
+  background: rgba(255,255,255,.7);
+  color: #557;
+  cursor: pointer;
+}
+.slot.sel {
+  border-style: solid;
+  border-color: #2a7;
+  background: #e8fbef;
+  box-shadow: 0 0 0 3px rgba(42,170,119,.25);
+}
   /* ---------- counter + buttons ---------- */
   #counter{
     font-size:.85rem; font-weight:700; color:#456b4d;

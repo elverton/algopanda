@@ -105,9 +105,9 @@
     "#########G#"
   ],
   "dir": 0,
-  "limit": 12,
+  "limit": 18,
   "tip": "<b>Dois focos de fogo!</b> O atalho de cima está em chamas e o corredor do meio tem outro incêndio. Encontre o caminho que contorna os dois. 🔥",
-  "blocks": ["move", "left", "right", "repeat", "if", "ifelse", "ifelseand"]
+  "blocks": ["move", "left", "right", "repeat", "if", "ifelse", "ifexpr", "cond", "and", "or", "not"]
 },
 {
   "grid": [
