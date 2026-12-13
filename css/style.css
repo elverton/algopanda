@@ -37,12 +37,12 @@
     display:flex; align-items:center; gap:7px; margin-top:12px;
     font-size:.78rem; font-weight:700; color:#456b4d;
   }
-  .pages {
+  .difficulty {
     display: flex;
     align-items: center;
     gap: 1rem;
   }
-  .pages a {
+  .difficulty button {
     text-decoration: none;
     padding: 5px 15px;
     border-radius: 5px;
@@ -52,10 +52,10 @@
     cursor:pointer; 
     transition:transform .1s;
   }
-  .pages a:hover {
+  .difficulty button:hover {
     transform:scale(1.10);
   }
-  .pages a.active {
+  .difficulty button.active {
     border-color: #ffd84d;
     color: #fff0b9;
     font-weight: bold;

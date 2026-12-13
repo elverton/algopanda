@@ -9,12 +9,42 @@ import advanced from "../levels/advanced.json" with {type: "json"}
    dir: 0=direita 1=baixo 2=esquerda 3=cima
    ===================================================================== */
 
-let level = document.getElementById("game").dataset.level;
-const LEVELS = {
+//let level = document.getElementById("game").dataset.level;
+let LEVEL_SETS = {
   beginner: beginner.levels,
   intermediate: intermediate.levels,
   advanced: advanced.levels,
-}[level];
+};
+let currentDifficulty = "beginner";
+let LEVELS = LEVEL_SETS[currentDifficulty];
+
+function setDifficulty(name) {
+  if(running || !LEVEL_SETS[name] || name === currentDifficulty) return;
+
+  currentDifficulty = name;
+  LEVELS = LEVEL_SETS[name];
+
+  completed.clear();
+  program = [];
+  selZone = {id: null, arm: null};
+  hasKey = false;
+  steps = 0;
+  hideModal();
+
+  loadLevel(0);
+  renderDifficulty(0);
+}
+
+function renderDifficulty(){
+  document.querySelectorAll("#difficulty button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.level === currentDifficulty);
+    btn.disabled = running;
+  })
+}
+
+document.querySelectorAll("#difficulty button").forEach(btn => {
+  btn.onclick = () => setDifficulty(btn.dataset.level);
+})
 
 /* palette unlock per level (index 0-based) */
 function paletteFor(i){
@@ -615,6 +645,7 @@ async function execute(){
   $("#btnRun").disabled = on;
   $("#btnClear").disabled = on;
   $("#btnStop").style.display = on ? "inline-block":"none";
+  renderDifficulty();
   renderProgram();
 }
 
@@ -643,4 +674,5 @@ $("#btnClear").onclick = ()=>{
 
 window.addEventListener("resize", ()=>{ renderBoard(); setPandaView(); });
 
+renderDifficulty();
 loadLevel(0);
