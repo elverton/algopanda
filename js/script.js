@@ -735,6 +735,13 @@ function updateGoal(){
   cells[goalLocked.y*cols + goalLocked.x].textContent = hasKey ? "🚩" : "🔒";
   cells[key.y*cols + key.x].textContent = hasKey ? "" : "🔑";
 }
+async function fallInHole(){
+  const p = $("#panda");
+  p.style.animationDuration = (0.6 * speedF()) + "s";
+  p.classList.add("fall");
+  await del(600);
+  throw FELL;
+}
 
 /* =====================================================================
    EXECUÇÃO
@@ -767,6 +774,7 @@ function ahead(d, dist = 1){
   return { x: panda.x + DIRS[d][0]*dist, y: panda.y + DIRS[d][1]*dist };
 }
 function cellAt(p){ return grid[p.y]?.[p.x] ?? "#"; }
+
 function evaluateLogicCondition(condKey){
   const [, neg, kind, side] = condKey.match(/^(no)?(path|fire|hole|land)(front|right|left)$/i);
   const dir = (panda.d + { front: 0, right: 1, left: 3 }[side.toLowerCase()]) % 4;
@@ -812,7 +820,7 @@ async function runBlock(b){
       if (cellAt(n) === "B"){
         panda.x = n.x; panda.y = n.y; setPandaView();
         await del(330);
-        throw FELL;
+        await fallInHole();
       }
       if (!isPath(n.x, n.y)){
         $("#panda").classList.add("bump");
@@ -933,7 +941,7 @@ async function runBlock(b){
       }
       panda.x = end.x; panda.y = end.y; setPandaView();
       await del(330);
-      if (cellAt(end) === "B") throw FELL;
+      if (cellAt(end) === "B") await fallInHole();
       if (cellAt(end) === "F") throw BURNT;
       arrive();
       break;

@@ -331,6 +331,12 @@
     pointer-events:none;
   }
   #panda.bump{animation:bump .3s;}
+
+  #panda.fall{animation:fall ease-in forwards;}
+  @keyframes fall{
+    to{transform:scale(0) rotate(360deg); opacity:0;}
+  }
+
   @keyframes bump{0%,100%{transform:scale(1)}50%{transform:scale(.82) rotate(-8deg)}}
   #pArrow{
     position:absolute; left:50%; top:50%; width:0; height:0;
