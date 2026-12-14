@@ -87,7 +87,9 @@ let goalLocked, key, hasKey = false;
    ===================================================================== */
 function newBlock(type){
   const b = { id: nextId++, t:type };
-  if (type === "repeat" || type === "repeatKey") b.body = [];
+  if (type === "repeat" || type === "repeatKey" || type === "repeatFor") b.body = [];
+  if (type === "repeatFor") b.times = 3;
+  if (type === "while"){ b.expr = null; b.body = []; }
   if (type === "if"){ b.cond = "front"; b.body = []; }
   if (type === "ifelse"){ b.cond = "front"; b.body = []; b.elseBody = []; }
   if (type === "ifexpr"){ b.expr = null; b.body = []; b.elseBody = []; }
@@ -164,7 +166,7 @@ function exprComplete(n){
 }
 function programComplete(list){
   return list.every(b =>
-    (b.t !== "ifexpr" || exprComplete(b.expr)) &&
+    (!("expr" in b) || exprComplete(b.expr)) &&
     programComplete(b.body || []) &&
     programComplete(b.elseBody || []));
 }
@@ -181,6 +183,8 @@ function blockLabel(type, condSel){
     case "right":     return 'vire à <span class="tag">direita ↻</span>';
     case "repeat":    return "repetir até <span style='font-size:1rem'>🚩</span>";
     case "repeatKey": return "repetir até <span style='font-size:1rem'>🔑</span>";
+    case "repeatFor": return 'repetir <span class="tag">x</span> vezes';
+    case "while": return 'enquanto <span class="slot">▢</span> faça';
     case "if":        return "se existir caminho à " + condSel + " faça";
     case "ifelse":    return "se existir caminho à " + condSel + " faça";
     case "ifexpr":    return 'se <span class="slot">▢</span> faça';
@@ -218,14 +222,15 @@ function addBlock(type){
   }
   const b = newBlock(type);
   targetList().push(b);
-  if (b.t === "ifexpr"){
+  if (b.t === "ifexpr" || b.t === "while"){
     selBlock = b;
     selZone = { id:b.id, arm:"body" };
   } else if (b.body){
     selZone = { id:b.id, arm:"body" };
-  }
+  } 
   renderProgram();
 }
+
 function addExpr(t){
   if (running) return;
   if (!selBlock){
@@ -261,6 +266,23 @@ function addExpr(t){
 /* =====================================================================
    RENDER — área do programa
    ===================================================================== */
+
+function timesInput(b){
+  const s = document.createElement("input");
+  s.type = "number";
+  s.className = "cond";
+  s.min = 1;
+  s.max = 20;
+  s.value = b.times;
+  s.style.width = "3.5em";
+  s.onchange = () => {
+    b.times = Math.min(20, Math.max(1, parseInt(s.value, 10) || 1));
+    s.value = b.times;
+  };
+  s.onclick = e => e.stopPropagation();
+  s.disabled = running;
+  return s;
+}
 function condSelect(b){
   const s = document.createElement("select");
   s.className = "cond";
@@ -370,6 +392,7 @@ function zoneEl(ownerId, arm, list){
   z.appendChild(addBar(ownerId, arm, list.length === 0));
   return z;
 }
+
 function blockEl(b, ownerId, arm){
   const d = document.createElement("div");
   d.className = "blk pblk " + b.t;
@@ -378,7 +401,7 @@ function blockEl(b, ownerId, arm){
   // bloco-recipiente seleciona o seu interior ("faça")
   d.onclick = e => {
     e.stopPropagation();
-    if (b.t === "ifexpr") selBlock = b;
+    if (b.t === "ifexpr" || b.t === "while") selBlock = b;
     if (b.body) selectZone(b.id, "body");
     else selectZone(ownerId, arm);
   };
@@ -389,10 +412,10 @@ function blockEl(b, ownerId, arm){
     head.append("se existir caminho à ");
     head.appendChild(condSelect(b));
     head.append(" faça");
-  } else if (b.t === "ifexpr"){
-    head.append("se ");
-    head.appendChild(renderExpr(b.expr, b, "expr", b));
-    head.append(" faça");
+  } else if (b.t === "ifexpr" || b.t === "while"){
+    head.append(b.t === "while" ? "enquanto " : "se ");
+    head.appendChild(renderExpr(b.expr, b, "expr", b));   
+    head.append(" faça");                                 
 
     const clr = document.createElement("button");
     clr.className = "xslot";
@@ -406,7 +429,13 @@ function blockEl(b, ownerId, arm){
       renderProgram();
     };
     head.appendChild(clr);
-  } else {
+
+  } else if (b.t === "repeatFor"){
+    head.append("repetir ");
+    head.appendChild(timesInput(b));
+    head.append(" vezes");
+  }
+   else {
     head.innerHTML = blockLabel(b.t);
   }
   if (b.body) head.title = "Toque para inserir blocos dentro do faça";
@@ -631,6 +660,10 @@ async function runBlock(b){
       setPandaView();
       if (grid[panda.y][panda.x] === "F") throw BURNT;
       await del(330);
+      if (key && panda.x === key.x && panda.y === key.y){
+        hasKey = true;
+        updateGoal();
+      }
       if (panda.x === goal.x && panda.y === goal.y) throw WIN;
       break;
     }
@@ -668,6 +701,29 @@ async function runBlock(b){
       }
       break;
     }
+    
+    case "repeatFor": {
+      for (let i = 0; i < b.times; i++){
+        if (abortFlag) throw STOP;
+        await flash(b.id, 140);
+        const before = steps;
+        await runSeq(b.body);
+        if (steps === before) throw TIRED;
+      }
+      break;
+    }
+
+    case "while": {
+      let guard = 0;
+      while (evalExpr(b.expr)){
+        if (++guard > 120) throw TIRED;
+        tick();
+        await flash(b.id, 140);
+        await runSeq(b.body);
+      }
+      break;
+    }
+
     case "if": {
       tick();
       await flash(b.id, 220);

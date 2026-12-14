@@ -122,7 +122,7 @@
   .blk.move{background:var(--c-move);}
   .blk.left,.blk.right{background:var(--c-turn); color:#22305e;}
   .blk.repeat{background:var(--c-loop);}
-  .blk.repeat, .blk.repeatKey{background:var(--c-loop);}
+  .blk.repeat, .blk.repeatKey, .blk.repeatFor, .blk.while{background:var(--c-loop);}
   .blk.if,.blk.ifelse{background:var(--c-if);}
   .blk.iflogic{background: var(--c-iflogic);}
   .blk.ifexpr{background: var(--c-iflogic);}
