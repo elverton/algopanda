@@ -206,6 +206,20 @@
       "limit": 6,
       "tip": "<b>🔥 Vento do Panda:</b> não dá para desviar nem pular! Se houver <b>fogo à frente</b>, gire <b>4 vezes</b> para o mesmo lado para apagar a chama.",
       "blocks": ["move", "right", "repeat", "repeatFor", "ifexpr", "cond"]
+    },
+    {
+      "grid": [
+          "######",
+          "#S####",
+          "#.####",
+          "#...F#",
+          "###FG#",
+          "######"
+      ],
+      "dir":1,
+      "limit": 18,
+      "tip": "<b>Fase 8 — Oh não!</b> O fogo cercou a bandeira, o panda precisa apagá-lo. Chegue perto do fogo (sem pisar) e dê um giro em 360º para apagar o fogo. DICA: para girar use 4 blocos de vire a esquerda ou vire a direita consecutivos.",
+      "blocks": ["move", "left", "right"]
     }
   ]
 }

@@ -92,18 +92,18 @@
       "tip": "<b>Fase 7:</b> chegue na bandeira em segurança.",
       "blocks": ["move", "left", "right"]
     },
-     { 
+    { 
       "grid":[
-             "#########",
-             "#....G###",
-             "###.#####",
-             "###...###",
-             "#.###.#.#",
-             "#.#.....#",
-             "#.#.#####",
-             "#S....###",
-             "#########"
-            ], 
+        "#########",
+        "#....G###",
+        "###.#####",
+        "###...###",
+        "#.###.#.#",
+        "#.#.....#",
+        "#.#.#####",
+        "#S....###",
+        "#########"
+      ], 
       "dir":0, 
       "limit":22,
       "tip":"<b>Fase 8 — ⭐ DESAFIO!</b> Este labirinto tem <b>caminhos falsos</b> que não levam a lugar nenhum. Planeje a rota completa até a bandeira <i>antes</i> de montar o algoritmo — entrar num beco sem saída gasta blocos demais!",
@@ -111,67 +111,32 @@
     },
     {
       "grid": [
-        "##########",
-        "#S......G#",
-        "##########"
+          "#########",
+          "#S.....L#",
+          "####K####",
+          "#########"
       ],
-      "dir": 0,
-      "limit": 2,
-      "tip": "<b>Fase 9 — novo bloco:</b> <b>repetir até 🚩</b>. O corredor é longo e você só tem 2 blocos!",
-      "blocks": ["move", "repeat"]
+      "dir":0,
+      "limit": 14,
+      "tip": "<b>Fase 9 — o cadeado 🔐:</b> A bandeira está trancada atrás de um cadeado, pegue a chave para conseguir desbloquear o cadeado.",
+      "blocks": ["move", "left", "right"]
     },
-    {
-      "grid": [
-        "######",
-        "####G#",
-        "###..#",
-        "##..##",
-        "#S.###",
-        "######"
-      ],
-      "dir": 0,
-      "limit": 5,
-      "tip": "<b>Fase 10:</b> uma escada! Descubra como subir <b>um degrau</b> e mande repetir.",
-      "blocks": ["move", "left", "right", "repeat"]
-    },
-    {
-      "grid": [
-        "######",
-        "#S...#",
-        "####.#",
-        "####.#",
-        "#G...#",
-        "######"
-      ],
-      "dir": 0,
-      "limit": 5,
-      "tip": "<b>Fase 11:</b> os três lados têm o mesmo tamanho. Qual é o padrão que se repete?",
-      "blocks": ["move", "left", "right", "repeat"]
-    },
-    {
-      "grid": [
+    { 
+      "grid":[
         "#########",
-        "#S..F..G#",
-        "#.......#",
+        "#....S###",
+        "###.#####",
+        "###...###",
+        "#.###.#K#",
+        "#.#.....#",
+        "#.#.#####",
+        "#L....###",
         "#########"
-      ],
-      "dir": 0,
-      "limit": 7,
-      "tip": "<b>Fase 12 — Desvio rápido:</b> use o <b>repetir até 🚩</b> ou combine movimentos curtos para contornar o fogo sem gastar blocos.",
-      "blocks": ["move", "left", "right", "repeat"]
-    },
-    {
-      "grid": [
-        "#########",
-        "#S..#..G#",
-        "#.#.#.#.#",
-        "#...#...#",
-        "#########"
-      ],
-      "dir": 0,
-      "limit": 6,
-      "tip": "<b>Fase 13 — Onda:</b> o padrão sobe e desce duas vezes seguidas. Descubra o ciclo completo e repita!",
-      "blocks": ["move", "left", "right", "repeat"]
+      ], 
+      "dir":2, 
+      "limit":32,
+      "tip":"<b>Fase 10 — Labirinto ✌!</b> O panda está de volta ao labirinto, dessa vez precisará percorrer o caminho inverso. Não se esqueça de buscar a <b>chave</b> para pode sair!",
+      "blocks": ["move", "left", "right"]
     }
   ]
 }
