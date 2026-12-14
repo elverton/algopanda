@@ -381,3 +381,12 @@
 .pblk:has(.xslot:active) {
   transform: none !important;
 }
+
+.palgroup + .palgroup{
+  margin-top:12px; padding-top:8px;
+  border-top:2px solid #e4f0e2;
+}
+.palgroup h3{
+  margin:0 0 .5rem; font-size:.72rem; text-transform:uppercase;
+  letter-spacing:1px; color:#5a7a60;
+}

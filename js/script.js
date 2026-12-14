@@ -79,6 +79,16 @@ const EXPR_LABEL = {
   not: "NÃO",
 };
 
+
+const CATEGORIES = [
+  { title: "Movimentos", types: ["move", "left", "right", "jump"] },
+  { title: "Repetições", types: ["repeat", "repeatKey", "repeatFor", "while"] },
+  { title: "Condições",  types: ["if", "ifelse", "ifexpr", "else"] },
+  { title: "Lógica",     types: EXPR_TOKENS },
+];
+
+
+
 /* =====================================================================
    STATE
    ===================================================================== */
@@ -240,25 +250,42 @@ function blockLabel(type, condSel){
     case "jump":      return "pular ⤴";
   }
 }
+
+function paletteBlock(t){
+  const d = document.createElement("div");
+  if (EXPR_TOKENS.includes(t)){
+    d.className = "blk tok e-" + t;
+    d.innerHTML = EXPR_LABEL[t];
+    d.title = "Toque e depois toque num ▢ para colocar";
+    d.onclick = () => addExpr(t);
+  } else {
+    d.className = "blk " + t;
+    d.innerHTML = blockLabel(t, '<span class="tag">frente ▾</span>') +
+      (t === "ifelse" || t === "ifexpr"
+        ? '<div class="armlabel" style="margin:.15rem 0 0">…senão faça</div>' : "");
+    d.onclick = () => addBlock(t);
+  }
+  return d;
+}
+
 function renderPalette(){
   const pal = LEVELS[levelIndex].blocks;
   const el = $("#palette");
   el.innerHTML = "";
-  for (const t of pal){
-    const d = document.createElement("div");
-    if (EXPR_TOKENS.includes(t)){
-      d.className = "blk tok e-" + t;
-      d.innerHTML = EXPR_LABEL[t];
-      d.title = "Toque e depois toque num ▢ para colocar";
-      d.onclick = () => addExpr(t);
-    } else {
-      d.className = "blk " + t;
-      d.innerHTML = blockLabel(t, '<span class="tag">frente ▾</span>') +
-        (t === "ifelse" || t === "ifexpr"
-          ? '<div class="armlabel" style="margin:.15rem 0 0">…senão faça</div>' : "");
-      d.onclick = () => addBlock(t);
-    }
-    el.appendChild(d);
+
+  for (const { title, types } of CATEGORIES){
+    const available = types.filter(t => pal.includes(t));
+    if (available.length === 0) continue;
+
+    const group = document.createElement("section");
+    group.className = "palgroup";
+
+    const h = document.createElement("h3");
+    h.textContent = title;
+    group.appendChild(h);
+
+    for (const t of available) group.appendChild(paletteBlock(t));
+    el.appendChild(group);
   }
 }
 function addBlock(type){
