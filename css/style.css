@@ -404,3 +404,12 @@
   font-size:.72rem; font-weight:700; font-family:inherit; cursor:pointer;
 }
 .addelse:hover{background:#ffffff2e;}
+
+
+#btnReset{
+  position:fixed; left:12px;
+  bottom:calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index:20; background:#e35d5d; color:#fff;
+  font-size:.8rem; padding:.45rem .8rem;
+}
+body{ padding-bottom:60px; }   /* o botão não cobre o conteúdo */

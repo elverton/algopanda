@@ -32,7 +32,8 @@ function setDifficulty(name){
   steps = 0;
   hideModal();
 
-  loadLevel(0);
+  // loadLevel(0);
+  restoreProgress();
   renderDifficulty();
 }
 
@@ -100,6 +101,29 @@ let selBlock = null;       // bloco "se" que está recebendo peças da expressã
 let selSlot = null;
 let running = false, abortFlag = false;
 const completed = new Set();   // fases vencidas (para os pontinhos)
+
+const SAVE_KEY = "panda-progresso";
+
+function readProgress(){
+  try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; }
+  catch { return {}; }
+}
+
+function saveProgress(){
+  const data = readProgress();
+  data.difficulty = currentDifficulty;
+  data.levels ??= {};
+  data.levels[currentDifficulty] = { current: levelIndex, done: [...completed] };
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); }
+  catch { /* armazenamento bloqueado: o jogo segue sem salvar */ }
+}
+
+function restoreProgress(){
+  const saved = readProgress().levels?.[currentDifficulty];
+  completed.clear();
+  (saved?.done ?? []).forEach(i => completed.add(i));
+  loadLevel(Math.min(saved?.current ?? 0, LEVELS.length - 1));
+}
 
 let grid, rows, cols, start, goal, panda, cellPx;
 let goalLocked, key, hasKey = false;
@@ -683,6 +707,7 @@ function loadLevel(i){
   $("#btnPrev").disabled = (i === 0);
   $("#btnNext").disabled = (i === LEVELS.length-1);
   resetPanda();
+  saveProgress();
 }
 function renderDots(){
   const el = $("#dots"); el.innerHTML = "";
@@ -1026,6 +1051,11 @@ async function execute(){
         `Você completou a fase ${levelIndex+1} usando ${countBlocks(program)} bloco(s)!`,
         "Próxima fase »", ()=>{ hideModal(); loadLevel(levelIndex+1); });
     }
+
+    completed.add(levelIndex);
+    saveProgress();
+    renderDots();
+
   } else if (result === WALL){
     showModal("💥","Ai! Bateu na parede…",
       "O panda não conseguiu chegar à bandeira. Revise seu algoritmo e tente outra vez.",
@@ -1084,5 +1114,31 @@ $("#btnClear").onclick = ()=>{
 
 window.addEventListener("resize", ()=>{ renderBoard(); setPandaView(); });
 
+
+
+const btnReset = document.createElement("button");
+btnReset.id = "btnReset";
+btnReset.className = "act";
+btnReset.textContent = "🗑️ Apagar progresso";
+btnReset.onclick = () => {
+  if (running) return;
+  if (!confirm("Apagar todo o progresso? Isso não pode ser desfeito.")) return;
+
+  try { localStorage.removeItem(SAVE_KEY); }
+  catch { /* armazenamento bloqueado */ }
+
+  completed.clear();
+  hideModal();
+  loadLevel(0);
+};
+document.body.appendChild(btnReset);
+
+const savedDifficulty = readProgress().difficulty;
+
+if (LEVEL_SETS[savedDifficulty]){
+  currentDifficulty = savedDifficulty;
+  LEVELS = LEVEL_SETS[savedDifficulty];
+}
+
 renderDifficulty();
-loadLevel(0);
+restoreProgress();
