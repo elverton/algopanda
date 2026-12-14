@@ -52,6 +52,7 @@ let spinCount = 0;
 
 const DIRS = [[1,0],[0,1],[-1,0],[0,-1]];        // right, down, left, up
 const CONDS = { front:"frente", left:"esquerda", right:"direita" };
+const ELSE_PARENTS = ["ifexpr"];
 const LOGIC_CONDS = [
   {
     pathFront: "existir caminho à frente",
@@ -103,7 +104,7 @@ function newBlock(type){
   if (type === "while"){ b.expr = null; b.body = []; }
   if (type === "if"){ b.cond = "front"; b.body = []; }
   if (type === "ifelse"){ b.cond = "front"; b.body = []; b.elseBody = []; }
-  if (type === "ifexpr"){ b.expr = null; b.body = []; b.elseBody = []; }
+  if (type === "ifexpr"){ b.expr = null; b.body = []; b.elseBody = []; b.hasElse = true; }
   return b;
 }
 function countBlocks(list){
@@ -121,9 +122,27 @@ function findBlock(list, id){
   }
   return null;
 }
+// localiza um bloco e a lista em que ele está
+function locate(id, list = program){
+  for (let i = 0; i < list.length; i++){
+    if (list[i].id === id) return { list, index: i };
+    for (const k of ["body", "elseBody"]){
+      if (list[i][k]){
+        const r = locate(id, list[i][k]);
+        if (r) return r;
+      }
+    }
+  }
+  return null;
+}
 function removeBlock(list, id){
   for (let i = 0; i < list.length; i++){
-    if (list[i].id === id){ list.splice(i, 1); return true; }
+    if (list[i].id === id){
+      const next = list[i + 1];
+      const pairs = ELSE_PARENTS.includes(list[i].t) && next && next.t === "else";
+      list.splice(i, pairs ? 2 : 1);
+      return true;
+    }
     if (list[i].body && removeBlock(list[i].body, id)) return true;
     if (list[i].elseBody && removeBlock(list[i].elseBody, id)) return true;
   }
@@ -134,6 +153,19 @@ function targetList(){
   const b = findBlock(program, selZone.id);
   if (!b){ selZone = { id:null, arm:null }; return program; }
   return selZone.arm === "else" ? b.elseBody : b.body;
+}
+function canInsertElse(list, index){
+  const prev = list[index - 1];
+  const next = list[index];
+  return !!prev && ELSE_PARENTS.includes(prev.t) &&
+         !(next && next.t === "else");
+}
+function clearResults(list){
+  for (const b of list){
+    delete b.lastResult;
+    if (b.body) clearResults(b.body);
+    if (b.elseBody) clearResults(b.elseBody);
+  }
 }
 
 /* =====================================================================
@@ -201,11 +233,11 @@ function blockLabel(type, condSel){
     case "repeat":    return "repetir até <span style='font-size:1rem'>🚩</span>";
     case "repeatKey": return "repetir até <span style='font-size:1rem'>🔑</span>";
     case "repeatFor": return 'repetir <span class="tag">x</span> vezes';
-    case "while": return 'enquanto <span class="slot">▢</span> faça';
+    case "while":     return 'enquanto <span class="slot">▢</span> faça';
     case "if":        return "se existir caminho à " + condSel + " faça";
     case "ifelse":    return "se existir caminho à " + condSel + " faça";
     case "ifexpr":    return 'se <span class="slot">▢</span> faça';
-    case "jump": return "pular ⤴";
+    case "jump":      return "pular ⤴";
   }
 }
 function renderPalette(){
@@ -224,7 +256,6 @@ function renderPalette(){
       d.innerHTML = blockLabel(t, '<span class="tag">frente ▾</span>') +
         (t === "ifelse" || t === "ifexpr"
           ? '<div class="armlabel" style="margin:.15rem 0 0">…senão faça</div>' : "");
-      d.title = "Toque para adicionar";
       d.onclick = () => addBlock(t);
     }
     el.appendChild(d);
@@ -233,20 +264,53 @@ function renderPalette(){
 function addBlock(type){
   if (running) return;
   const lim = LEVELS[levelIndex].limit;
-  if (countBlocks(program) >= lim){
+
+  if (type === "else"){
+    let list = targetList();
+    let index = list.length;
+    if (selZone.id !== null){
+      const owner = findBlock(program, selZone.id);
+      if (owner && owner.t === "ifexpr"){
+        const loc = locate(owner.id);
+        list = loc.list;
+        index = loc.index + 1;
+      }
+    }
+    if (!canInsertElse(list, index)){
+      showModal("↩️", "Senão sem se",
+        "O bloco senão precisa vir logo depois de um bloco se com condição.",
+        "Ok", hideModal);
+      return;
+    }
+    if (countBlocks(program) >= lim){
+      const c = $("#counter");
+      c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
+      return;
+    }
+    list.splice(index, 0, newBlock("else"));
+    renderProgram();
+    return;
+  }
+
+  if (countBlocks(program) > lim){
     const c = $("#counter");
     c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
     return;
   }
+
   const b = newBlock(type);
   targetList().push(b);
-  if (b.t === "ifexpr" || b.t === "while"){
+  if (type === "ifexpr"){
+    selSlot = null;
+    selBlock = b;
+    selZone = { id:b.id, arm:"body" };
+  } else if (type === "while"){
     selSlot = null;
     selBlock = b;
     selZone = { id:b.id, arm:"body" };
   } else if (b.body){
     selZone = { id:b.id, arm:"body" };
-  } 
+  }
   renderProgram();
 }
 
@@ -410,11 +474,13 @@ function zoneEl(ownerId, arm, list){
   z.className = "zone";
   if (selZone.id === ownerId && selZone.arm === arm) z.classList.add("sel");
   z.onclick = e => { e.stopPropagation(); selectZone(ownerId, arm); };
-  for (const child of list) z.appendChild(blockEl(child, ownerId, arm));
+  renderChildren(list, ownerId, arm, z);
   z.appendChild(addBar(ownerId, arm, list.length === 0));
   return z;
 }
-
+function renderChildren(list, ownerId, arm, container){
+  for(const b of list) container.appendChild(blockEl(b, ownerId, arm));
+}
 function blockEl(b, ownerId, arm){
   const d = document.createElement("div");
   d.className = "blk pblk " + b.t;
@@ -423,11 +489,11 @@ function blockEl(b, ownerId, arm){
   // bloco-recipiente seleciona o seu interior ("faça")
   d.onclick = e => {
     e.stopPropagation();
-    if(b.t === "ifexpr" || b.t === "while") {
-      if(selBlock !== b) selSlot = null;
+    if (b.t === "ifexpr" || b.t === "while"){
+      if (selBlock !== b) selSlot = null;
       selBlock = b;
     }
-    if(b.body) selectZone(b.id, "body");
+    if (b.body) selectZone(b.id, "body");
     else selectZone(ownerId, arm);
   };
 
@@ -439,8 +505,8 @@ function blockEl(b, ownerId, arm){
     head.append(" faça");
   } else if (b.t === "ifexpr" || b.t === "while"){
     head.append(b.t === "while" ? "enquanto " : "se ");
-    head.appendChild(renderExpr(b.expr, b, "expr", b));   
-    head.append(" faça");                                 
+    head.appendChild(renderExpr(b.expr, b, "expr", b));
+    head.append(" faça");
 
     const clr = document.createElement("button");
     clr.className = "xslot";
@@ -460,8 +526,7 @@ function blockEl(b, ownerId, arm){
     head.append("repetir ");
     head.appendChild(timesInput(b));
     head.append(" vezes");
-  }
-   else {
+  } else {
     head.innerHTML = blockLabel(b.t);
   }
   if (b.body) head.title = "Toque para inserir blocos dentro do faça";
@@ -478,7 +543,7 @@ function blockEl(b, ownerId, arm){
 
     removeBlock(program, b.id);
     if (selBlock && !findBlock(program, selBlock.id)) selBlock = null;
-    if (selZone.id !== null && !findBlock(program, selZone.id)) {
+    if (selZone.id !== null && !findBlock(program, selZone.id)){
       selZone = { id:null, arm:null };
     }
     selSlot = null;
@@ -492,18 +557,39 @@ function blockEl(b, ownerId, arm){
     arm.appendChild(zoneEl(b.id, "body", b.body));
     d.appendChild(arm);
   }
-  if (b.elseBody){
+
+  if (b.t === "ifelse" || (b.t === "ifexpr" && b.hasElse)){
     const lbl = document.createElement("div");
     lbl.className = "armlabel";
     lbl.textContent = "senão faça";
     lbl.title = "Toque para inserir blocos dentro do senão";
     lbl.onclick = e => { e.stopPropagation(); selectZone(b.id, "else"); };
+
+    if (b.t === "ifexpr"){
+      const xElse = document.createElement("button");
+      xElse.className = "rm";
+      xElse.textContent = "×";
+      xElse.title = "Remover o senão";
+      xElse.onclick = e => {
+        e.stopPropagation();
+        if (running) return;
+        b.hasElse = false;
+        b.elseBody = [];
+        if (selZone.id === b.id && selZone.arm === "else"){
+          selZone = { id:b.id, arm:"body" };
+        }
+        renderProgram();
+      };
+      lbl.appendChild(xElse);
+    }
     d.appendChild(lbl);
+
     const arm2 = document.createElement("div");
     arm2.className = "arm";
     arm2.appendChild(zoneEl(b.id, "else", b.elseBody));
     d.appendChild(arm2);
   }
+
   return d;
 }
 function renderProgram(){
@@ -523,7 +609,7 @@ function renderProgram(){
     h.textContent = "Seu algoritmo está vazio. Toque nos blocos ao lado para montá-lo!";
     root.appendChild(h);
   } else {
-    for (const b of program) root.appendChild(blockEl(b, null, null));
+    renderChildren(program, null, null, root);
   }
   root.appendChild(addBar(null, null, program.length === 0));
   const n = countBlocks(program), lim = LEVELS[levelIndex].limit;
@@ -539,10 +625,8 @@ function loadLevel(i){
   levelIndex = i;
   goalLocked = key = null;
   const L = LEVELS[i];
-  grid = [...L.grid]; 
+  grid = [...L.grid];
   rows = grid.length; cols = grid[0].length;
-  goalLocked = key = null;
-  // grid = L.grid; rows = grid.length; cols = grid[0].length;
   for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++){
     if (grid[y][x] === "S") start = {x, y};
     if (grid[y][x] === "G") goal  = {x, y};
@@ -612,7 +696,7 @@ function resetPanda(){
   spinCount = 0;
   panda = { x:start.x, y:start.y, d:LEVELS[levelIndex].dir };
   clearHighlights();
-  renderBoard(); 
+  renderBoard();
   setPandaView();
   hasKey = false;
   updateGoal();
@@ -644,7 +728,7 @@ const WIN="WIN", WALL="WALL", TIRED="TIRED", STOP="STOP", BURNT="BURNT", FELL="F
 let steps = 0;
 
 function clearHighlights(){
-  document.querySelectorAll(".pblk.exec").forEach(e => e.classList.remove("exec"));
+  document.querySelectorAll(".pblk.exec, .armlabel.exec").forEach(e => e.classList.remove("exec"));
 }
 async function flash(id, ms){
   clearHighlights();
@@ -712,7 +796,7 @@ async function runBlock(b){
       setPandaView();
       if (grid[panda.y][panda.x] === "F") throw BURNT;
       await del(330);
-      arrive()
+      arrive();
       break;
     }
 
@@ -740,14 +824,12 @@ async function runBlock(b){
           const cells = $("#board").children;
           const cellEl = cells[front.y * cols + front.x];
           cellEl.classList.remove("fire");
- 
           cellEl.classList.add("wind");
           cellEl.style.animationDuration = (0.6 * speedF()) + "s";
           cellEl.textContent = "💨";
           await del(600);
           cellEl.classList.remove("wind");
           cellEl.textContent = "";
- 
         }
       }
 
@@ -846,8 +928,11 @@ async function runBlock(b){
     case "ifexpr": {
       tick();
       await flash(b.id, 220);
-      if (evalExpr(b.expr)) await runSeq(b.body);
-      else await runSeq(b.elseBody);
+      if(evalExpr(b.expr)) {
+        await runSeq(b.body);
+      } else if(b.hasElse) {
+        await runSeq(b.elseBody)
+      }
       break;
     }
   }
@@ -866,6 +951,7 @@ async function execute(){
     return;
   }
   running = true; abortFlag = false; steps = 0;
+  clearResults(program);
   setRunningUI(true);
   resetPanda();
   await sleep(350);
@@ -908,8 +994,8 @@ async function execute(){
     resetPanda();
   } else if (result === FELL){
     showModal("🕳️","O panda caiu no buraco!",
-    "Verifique se há chão do outro lado antes de pular.",
-    "Reiniciar fase", ()=>{ hideModal(); resetPanda(); });
+      "Verifique se há chão do outro lado antes de pular.",
+      "Reiniciar fase", ()=>{ hideModal(); resetPanda(); });
   } else {
     showModal("😕","Quase lá…",
       "O algoritmo terminou, mas o panda não chegou à bandeira. Faltam alguns passos!",
