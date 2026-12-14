@@ -171,6 +171,41 @@
       "limit": 6,
       "tip": "<b>🏆 Desafio final:</b> um labirinto grande e cheio de becos. Um bom algoritmo não precisa decorar o caminho.",
       "blocks": ["move", "left", "right", "repeat", "if", "ifelse"]
+    },
+    {
+      "grid": [
+        "#########",
+        "#S..F...#",
+        "###...#.#",
+        "#...F.#G#",
+        "#########"
+      ],
+      "dir": 0,
+      "limit": 7,
+      "tip": "<b>Aquecimento Avançado — Fogo no caminho:</b> o bloco <b>se</b> antigo só olha paredes. Use o novo bloco <b>se [condição]</b> para detectar o fogo!",
+      "blocks": ["move", "left", "right", "repeat", "ifexpr", "cond"]
+    },
+    {
+      "grid": [
+        "#########",
+        "#S.B.B.G#",
+        "#########"
+      ],
+      "dir": 0,
+      "limit": 5,
+      "tip": "<b>Aquecimento Avançado — Saltos:</b> chegou o bloco <b>pular ⤴</b>! Verifique se existe buraco à frente antes de saltar.",
+      "blocks": ["move", "jump", "repeat", "ifexpr", "cond"]
+    },
+    {
+      "grid": [
+        "#########",
+        "#S..F..G#",
+        "#########"
+      ],
+      "dir": 0,
+      "limit": 6,
+      "tip": "<b>🔥 Vento do Panda:</b> não dá para desviar nem pular! Se houver <b>fogo à frente</b>, gire <b>4 vezes</b> para o mesmo lado para apagar a chama.",
+      "blocks": ["move", "right", "repeat", "repeatFor", "ifexpr", "cond"]
     }
   ]
 }

@@ -1,151 +1,177 @@
 { 
-"levels": [
- { 
-  "grid":[
-        "######", 
-        "#S..G#",
+  "levels": [
+     { 
+      "grid":[
+            "######", 
+            "#S..G#",
+            "######"
+            ], 
+      "dir":0, 
+      "limit":5,
+      "tip":"<b>Fase 1:</b> arraste o olhar até a bandeira 🚩. Toque no bloco <b>avançar</b> para adicioná-lo ao seu algoritmo e leve o panda até lá!",
+      "blocks": ["move"]
+    },
+
+     { 
+      "grid":[
+             "#####",
+             "###G#",
+             "###.#",
+             "#S..#",
+             "#####"
+            ], 
+       "dir":0, 
+       "limit":7,
+       "tip":"<b>Fase 2 — novo bloco:</b> <b>vire à esquerda ↺</b>. Virar não move o panda, só muda a direção da setinha laranja.",
+       "blocks": ["move", "left"]
+    },
+
+     { 
+      "grid":[
+             "#####",
+             "#S..#",
+             "###.#",
+             "###G#",
+             "#####"
+            ], 
+      "dir":0, 
+      "limit":7,
+      "tip":"<b>Fase 3 — novo bloco:</b> <b>vire à direita ↻</b>.", 
+      "blocks": ["move", "right"]
+    },
+
+     { 
+      "grid":[
+             "#######",
+             "###..G#",
+             "###.###",
+             "#S..###",
+             "#######"
+            ], 
+      "dir":0, 
+      "limit":9,
+      "tip":"<b>Fase 4:</b> combine avançar, esquerda e direita para vencer o zigue-zague!", 
+      "blocks": ["move", "left","right"]
+    },
+     { "grid":["#########",
+             "#S......#",
+             "#.#####.#",
+             "#.#####G#",
+             "#.#####.#",
+             "#.......#",
+             "#########"], 
+        "dir":1, 
+        "limit":10,
+       "tip":"<b>Fase 5 — o anel:</b> dá para chegar à bandeira por <b>dois lados</b> — um curto e um longo. Ache a rota mais curta e gaste menos blocos. Por qual caminho você vai? 🔀",
+      "blocks": ["move", "left", "right"]
+      },
+    {
+      "grid": [
+          "#########",
+          "###...###",
+          "#S..F..G#",
+          "#########"
+      ],
+      "dir":0,
+      "limit": 14,
+      "tip": "<b>Fase 6 — 🔥 CUIDADO!</b> Há fogo no caminho. Desvie para não se queimar!",
+      "blocks": ["move", "left", "right"]
+    },
+    {
+      "grid": [
+          "#######",
+          "#S#####",
+          "#.#####",
+          "#..F.G#",
+          "##..#.#",
+          "###...#",
+          "#######"
+      ],
+      "dir":1,
+      "limit": 18,
+      "tip": "<b>Fase 7:</b> chegue na bandeira em segurança.",
+      "blocks": ["move", "left", "right"]
+    },
+     { 
+      "grid":[
+             "#########",
+             "#....G###",
+             "###.#####",
+             "###...###",
+             "#.###.#.#",
+             "#.#.....#",
+             "#.#.#####",
+             "#S....###",
+             "#########"
+            ], 
+      "dir":0, 
+      "limit":22,
+      "tip":"<b>Fase 8 — ⭐ DESAFIO!</b> Este labirinto tem <b>caminhos falsos</b> que não levam a lugar nenhum. Planeje a rota completa até a bandeira <i>antes</i> de montar o algoritmo — entrar num beco sem saída gasta blocos demais!",
+      "blocks": ["move", "left", "right"]
+    },
+    {
+      "grid": [
+        "##########",
+        "#S......G#",
+        "##########"
+      ],
+      "dir": 0,
+      "limit": 2,
+      "tip": "<b>Fase 9 — novo bloco:</b> <b>repetir até 🚩</b>. O corredor é longo e você só tem 2 blocos!",
+      "blocks": ["move", "repeat"]
+    },
+    {
+      "grid": [
+        "######",
+        "####G#",
+        "###..#",
+        "##..##",
+        "#S.###",
         "######"
-        ], 
-  "dir":0, 
-  "limit":5,
-  "tip":"<b>Fase 1:</b> arraste o olhar até a bandeira 🚩. Toque no bloco <b>avançar</b> para adicioná-lo ao seu algoritmo e leve o panda até lá!",
-  "blocks": ["move"]
-},
-
- { 
-  "grid":[
-         "#####",
-         "###G#",
-         "###.#",
-         "#S..#",
-         "#####"
-        ], 
-   "dir":0, 
-   "limit":7,
-   "tip":"<b>Fase 2 — novo bloco:</b> <b>vire à esquerda ↺</b>. Virar não move o panda, só muda a direção da setinha laranja.",
-   "blocks": ["move", "left"]
-},
-
- { 
-  "grid":[
-         "#####",
-         "#S..#",
-         "###.#",
-         "###G#",
-         "#####"
-        ], 
-  "dir":0, 
-  "limit":7,
-  "tip":"<b>Fase 3 — novo bloco:</b> <b>vire à direita ↻</b>.", 
-  "blocks": ["move", "right"]
-},
-
- { 
-  "grid":[
-         "#######",
-         "###..G#",
-         "###.###",
-         "#S..###",
-         "#######"
-        ], 
-  "dir":0, 
-  "limit":9,
-  "tip":"<b>Fase 4:</b> combine avançar, esquerda e direita para vencer o zigue-zague!", 
-  "blocks": ["move", "left","right"]
-},
- { "grid":["#########",
-         "#S......#",
-         "#.#####.#",
-         "#.#####G#",
-         "#.#####.#",
-         "#.......#",
-         "#########"], 
-    "dir":1, 
-    "limit":10,
-   "tip":"<b>Fase 5 — o anel:</b> dá para chegar à bandeira por <b>dois lados</b> — um curto e um longo. Ache a rota mais curta e gaste menos blocos. Por qual caminho você vai? 🔀",
-  "blocks": ["move", "left", "right"]
-  },
-{
-  "grid": [
-      "#########",
-      "###...###",
-      "#S..F..G#",
-      "#########"
-  ],
-  "dir":0,
-  "limit": 14,
-  "tip": "<b>Fase 6 — 🔥 CUIDADO!</b> Há fogo no caminho. Desvie para não se queimar!",
-  "blocks": ["move", "left", "right"]
-},
-{
-  "grid": [
-      "#######",
-      "#S#####",
-      "#.#####",
-      "#..F.G#",
-      "##..#.#",
-      "###...#",
-      "#######"
-  ],
-  "dir":1,
-  "limit": 18,
-  "tip": "<b>Fase 7:</b> chegue na bandeira em segurança.",
-  "blocks": ["move", "left", "right"]
-},
- { 
-  "grid":[
-         "#########",
-         "#....G###",
-         "###.#####",
-         "###...###",
-         "#.###.#.#",
-         "#.#.....#",
-         "#.#.#####",
-         "#S....###",
-         "#########"
-        ], 
-  "dir":0, 
-  "limit":22,
-  "tip":"<b>Fase 8 — ⭐ DESAFIO!</b> Este labirinto tem <b>caminhos falsos</b> que não levam a lugar nenhum. Planeje a rota completa até a bandeira <i>antes</i> de montar o algoritmo — entrar num beco sem saída gasta blocos demais!",
-  "blocks": ["move", "left", "right"]
-},
-{
-  "grid": [
-    "##########",
-    "#S......G#",
-    "##########"
-  ],
-  "dir": 0,
-  "limit": 2,
-  "tip": "<b>Fase 9 — novo bloco:</b> <b>repetir até 🚩</b>. O corredor é longo e você só tem 2 blocos!",
-  "blocks": ["move", "repeat"]
-},
-{
-  "grid": [
-    "######",
-    "####G#",
-    "###..#",
-    "##..##",
-    "#S.###",
-    "######"
-  ],
-  "dir": 0,
-  "limit": 5,
-  "tip": "<b>Fase 10:</b> uma escada! Descubra como subir <b>um degrau</b> e mande repetir.",
-  "blocks": ["move", "left", "right", "repeat"]
-},
-{
-  "grid": [
-    "######",
-    "#S...#",
-    "####.#",
-    "####.#",
-    "#G...#",
-    "######"
-  ],
-  "dir": 0,
-  "limit": 5,
-  "tip": "<b>Fase 11:</b> os três lados têm o mesmo tamanho. Qual é o padrão que se repete?",
-  "blocks": ["move", "left", "right", "repeat"]
+      ],
+      "dir": 0,
+      "limit": 5,
+      "tip": "<b>Fase 10:</b> uma escada! Descubra como subir <b>um degrau</b> e mande repetir.",
+      "blocks": ["move", "left", "right", "repeat"]
+    },
+    {
+      "grid": [
+        "######",
+        "#S...#",
+        "####.#",
+        "####.#",
+        "#G...#",
+        "######"
+      ],
+      "dir": 0,
+      "limit": 5,
+      "tip": "<b>Fase 11:</b> os três lados têm o mesmo tamanho. Qual é o padrão que se repete?",
+      "blocks": ["move", "left", "right", "repeat"]
+    },
+    {
+      "grid": [
+        "#########",
+        "#S..F..G#",
+        "#.......#",
+        "#########"
+      ],
+      "dir": 0,
+      "limit": 7,
+      "tip": "<b>Fase 12 — Desvio rápido:</b> use o <b>repetir até 🚩</b> ou combine movimentos curtos para contornar o fogo sem gastar blocos.",
+      "blocks": ["move", "left", "right", "repeat"]
+    },
+    {
+      "grid": [
+        "#########",
+        "#S..#..G#",
+        "#.#.#.#.#",
+        "#...#...#",
+        "#########"
+      ],
+      "dir": 0,
+      "limit": 6,
+      "tip": "<b>Fase 13 — Onda:</b> o padrão sobe e desce duas vezes seguidas. Descubra o ciclo completo e repita!",
+      "blocks": ["move", "left", "right", "repeat"]
+    }
+  ]
 }
-]}

@@ -47,6 +47,9 @@ document.querySelectorAll("#difficulty button").forEach(btn => {
   btn.onclick = () => setDifficulty(btn.dataset.level);
 });
 
+let spinDir = null;
+let spinCount = 0;
+
 const DIRS = [[1,0],[0,1],[-1,0],[0,-1]];        // right, down, left, up
 const CONDS = { front:"frente", left:"esquerda", right:"direita" };
 const LOGIC_CONDS = [
@@ -59,6 +62,12 @@ const LOGIC_CONDS = [
     fireFront: "existir fogo à frente",
     fireRight: "existir fogo à direita",
     fireLeft: "existir fogo à esquerda",
+  },
+  {
+    holeFront: "existir buraco à frente",
+    holeRight: "existir buraco à direita",
+    holeLeft: "existir buraco à esquerda",
+    landFront: "existir chão depois do buraco",
   }
 ];
 const EXPR_TOKENS = ["cond", "and", "or", "not"];
@@ -90,7 +99,7 @@ let goalLocked, key, hasKey = false;
 function newBlock(type){
   const b = { id: nextId++, t:type };
   if (type === "repeat" || type === "repeatKey" || type === "repeatFor") b.body = [];
-  if (type === "repeatFor") b.times = 3;
+  if (type === "repeatFor") b.times = 4;
   if (type === "while"){ b.expr = null; b.body = []; }
   if (type === "if"){ b.cond = "front"; b.body = []; }
   if (type === "ifelse"){ b.cond = "front"; b.body = []; b.elseBody = []; }
@@ -196,6 +205,7 @@ function blockLabel(type, condSel){
     case "if":        return "se existir caminho à " + condSel + " faça";
     case "ifelse":    return "se existir caminho à " + condSel + " faça";
     case "ifexpr":    return 'se <span class="slot">▢</span> faça';
+    case "jump": return "pular ⤴";
   }
 }
 function renderPalette(){
@@ -313,7 +323,7 @@ function logicConditionSelect(b, field){
 
   for (const grupo of LOGIC_CONDS){
     const og = document.createElement("optgroup");
-    og.label = grupo === LOGIC_CONDS[0] ? "Caminho" : "Fogo";
+    og.label = ["Caminho", "Fogo", "Buraco"][LOGIC_CONDS.indexOf(grupo)];
     for (const [k, label] of Object.entries(grupo)){
       const o = document.createElement("option");
       o.value = k;
@@ -529,7 +539,10 @@ function loadLevel(i){
   levelIndex = i;
   goalLocked = key = null;
   const L = LEVELS[i];
-  grid = L.grid; rows = grid.length; cols = grid[0].length;
+  grid = [...L.grid]; 
+  rows = grid.length; cols = grid[0].length;
+  goalLocked = key = null;
+  // grid = L.grid; rows = grid.length; cols = grid[0].length;
   for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++){
     if (grid[y][x] === "S") start = {x, y};
     if (grid[y][x] === "G") goal  = {x, y};
@@ -559,7 +572,7 @@ function renderDots(){
   }
 }
 function isPath(x, y){
-  return y>=0 && y<rows && x>=0 && x<cols && grid[y][x] !== "#";
+  return y>=0 && y<rows && x>=0 && x<cols && grid[y][x] !== "#" && grid[y][x] !== "B";
 }
 function renderBoard(){
   const board = $("#board");
@@ -576,6 +589,7 @@ function renderBoard(){
     if (grid[y][x] === "L"){ c.classList.add("key"); c.textContent = "🔒"; }
     if (grid[y][x] === "K"){ c.classList.add("key"); c.textContent = "🔑"; }
     if (grid[y][x] === "F"){ c.classList.add("fire"); c.textContent = "🔥"; }
+    if (grid[y][x] === "B"){ c.classList.add("hole"); c.textContent = "🕳️"; }
     board.appendChild(c);
   }
   updateGoal();
@@ -593,8 +607,12 @@ function setPandaView(){
     `rotate(${panda.d*90}deg) translate(${cellPx*0.30}px,-6px)`;
 }
 function resetPanda(){
+  grid = [...LEVELS[levelIndex].grid];
+  spinDir = null;
+  spinCount = 0;
   panda = { x:start.x, y:start.y, d:LEVELS[levelIndex].dir };
   clearHighlights();
+  renderBoard(); 
   setPandaView();
   hasKey = false;
   updateGoal();
@@ -622,7 +640,7 @@ async function del(ms){                  // espera sensível à velocidade e ao 
     await sleep(Math.min(80, r));
   }
 }
-const WIN="WIN", WALL="WALL", TIRED="TIRED", STOP="STOP", BURNT="BURNT";
+const WIN="WIN", WALL="WALL", TIRED="TIRED", STOP="STOP", BURNT="BURNT", FELL="FELL";
 let steps = 0;
 
 function clearHighlights(){
@@ -634,17 +652,18 @@ async function flash(id, ms){
   if (el) el.classList.add("exec");
   await del(ms);
 }
-function ahead(d){
-  return { x: panda.x + DIRS[d][0], y: panda.y + DIRS[d][1] };
+function ahead(d, dist = 1){
+  return { x: panda.x + DIRS[d][0]*dist, y: panda.y + DIRS[d][1]*dist };
 }
+function cellAt(p){ return grid[p.y]?.[p.x] ?? "#"; }
 function evaluateLogicCondition(condKey){
-  const m = condKey.match(/^(no)?(path|fire)(front|right|left)$/i);
-  const [, neg, kind, side] = m;
+  const [, neg, kind, side] = condKey.match(/^(no)?(path|fire|hole|land)(front|right|left)$/i);
   const dir = (panda.d + { front: 0, right: 1, left: 3 }[side.toLowerCase()]) % 4;
-  const n = ahead(dir);
-  const v = kind.toLowerCase() === "path"
+  const k = kind.toLowerCase();
+  const n = ahead(dir, k === "land" ? 2 : 1);
+  const v = (k === "path" || k === "land")
     ? isPath(n.x, n.y)
-    : grid[n.y]?.[n.x] === "F";
+    : cellAt(n) === (k === "fire" ? "F" : "B");
   return neg ? !v : v;
 }
 function condOpen(cond){
@@ -664,12 +683,26 @@ async function runSeq(list){
     await runBlock(b);
   }
 }
+function arrive(){
+  if (key && panda.x === key.x && panda.y === key.y){
+    hasKey = true;
+    updateGoal();
+  }
+  if (panda.x === goal.x && panda.y === goal.y) throw WIN;
+}
 async function runBlock(b){
   switch (b.t){
     case "move": {
+      spinDir = null;
+      spinCount = 0;
       tick();
       await flash(b.id, 120);
       const n = ahead(panda.d);
+      if (cellAt(n) === "B"){
+        panda.x = n.x; panda.y = n.y; setPandaView();
+        await del(330);
+        throw FELL;
+      }
       if (!isPath(n.x, n.y)){
         $("#panda").classList.add("bump");
         await del(320);
@@ -679,21 +712,49 @@ async function runBlock(b){
       setPandaView();
       if (grid[panda.y][panda.x] === "F") throw BURNT;
       await del(330);
-      if (key && panda.x === key.x && panda.y === key.y){
-        hasKey = true;
-        updateGoal();
-      }
-      if (panda.x === goal.x && panda.y === goal.y) throw WIN;
+      arrive()
       break;
     }
+
     case "left": case "right": {
       tick();
       await flash(b.id, 120);
       panda.d = b.t === "left" ? (panda.d+3)%4 : (panda.d+1)%4;
       setPandaView();
+
+      if (spinDir === b.t) {
+        spinCount++;
+      } else {
+        spinDir = b.t;
+        spinCount = 1;
+      }
+
+      if (spinCount === 4) {
+        spinCount = 0;
+        const front = ahead(panda.d);
+        if (cellAt(front) === "F") {
+          const row = grid[front.y].split("");
+          row[front.x] = ".";
+          grid[front.y] = row.join("");
+
+          const cells = $("#board").children;
+          const cellEl = cells[front.y * cols + front.x];
+          cellEl.classList.remove("fire");
+ 
+          cellEl.classList.add("wind");
+          cellEl.style.animationDuration = (0.6 * speedF()) + "s";
+          cellEl.textContent = "💨";
+          await del(600);
+          cellEl.classList.remove("wind");
+          cellEl.textContent = "";
+ 
+        }
+      }
+
       await del(300);
       break;
     }
+
     case "repeatKey": {
       let guard = 0;
       while (!(panda.x === key.x && panda.y === key.y)){
@@ -743,6 +804,32 @@ async function runBlock(b){
       break;
     }
 
+    case "jump": {
+      tick();
+      await flash(b.id, 120);
+      const mid = ahead(panda.d), end = ahead(panda.d, 2);
+      if (cellAt(mid) === "#" || cellAt(end) === "#"){
+        $("#panda").classList.add("bump");
+        await del(320);
+        throw WALL;
+      }
+      
+      if (cellAt(mid) === "F") {
+        const row = grid[mid.y].split("");
+        row[mid.x] = ".";
+        grid[mid.y] = row.join("");
+        const cells = $("#board").children;
+        cells[mid.y * cols + mid.x].classList.remove("fire");
+        cells[mid.y * cols + mid.x].textContent = "";
+      }
+      panda.x = end.x; panda.y = end.y; setPandaView();
+      await del(330);
+      if (cellAt(end) === "B") throw FELL;
+      if (cellAt(end) === "F") throw BURNT;
+      arrive();
+      break;
+    }
+
     case "if": {
       tick();
       await flash(b.id, 220);
@@ -786,7 +873,7 @@ async function execute(){
   try {
     await runSeq(program);
   } catch(e){
-    if (e===WIN || e===WALL || e===TIRED || e===STOP || e===BURNT) result = e;
+    if (e===WIN || e===WALL || e===TIRED || e===STOP || e===BURNT || e===FELL) result = e;
     else { running=false; setRunningUI(false); throw e; }
   }
   clearHighlights();
@@ -819,6 +906,10 @@ async function execute(){
       "Reiniciar fase", ()=>{ hideModal(); resetPanda(); });
   } else if (result === STOP){
     resetPanda();
+  } else if (result === FELL){
+    showModal("🕳️","O panda caiu no buraco!",
+    "Verifique se há chão do outro lado antes de pular.",
+    "Reiniciar fase", ()=>{ hideModal(); resetPanda(); });
   } else {
     showModal("😕","Quase lá…",
       "O algoritmo terminou, mas o panda não chegou à bandeira. Faltam alguns passos!",
