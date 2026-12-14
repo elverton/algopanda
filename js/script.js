@@ -109,11 +109,14 @@ function readProgress(){
   catch { return {}; }
 }
 
-function saveProgress(){
+function saveProgress(solved = false){
   const data = readProgress();
   data.difficulty = currentDifficulty;
   data.levels ??= {};
-  data.levels[currentDifficulty] = { current: levelIndex, done: [...completed] };
+  const lv = data.levels[currentDifficulty] ??= {};
+  lv.current = levelIndex;
+  lv.done = [...completed];
+  if (solved) (lv.solutions ??= {})[levelIndex] = program;
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); }
   catch { /* armazenamento bloqueado: o jogo segue sem salvar */ }
 }
@@ -685,6 +688,7 @@ function renderProgram(){
 /* =====================================================================
    RENDER — tabuleiro
    ===================================================================== */
+ 
 function loadLevel(i){
   levelIndex = i;
   goalLocked = key = null;
@@ -697,7 +701,9 @@ function loadLevel(i){
     if (grid[y][x] === "L") goalLocked = {x, y};
     if (grid[y][x] === "K") key = {x, y};
   }
-  program = [];
+  // program = [];
+  program = readProgress().levels?.[currentDifficulty]?.solutions?.[i] ?? [];
+  nextId = Math.max(nextId, maxId(program) + 1);  
   selZone = { id:null, arm:null };
   selBlock = null;
   selSlot = null;
@@ -846,6 +852,10 @@ function arrive(){
     updateGoal();
   }
   if (panda.x === goal.x && panda.y === goal.y) throw WIN;
+}
+function maxId(list){
+  return list.reduce((m, b) =>
+    Math.max(m, b.id, maxId(b.body ?? []), maxId(b.elseBody ?? [])), 0);
 }
 async function runBlock(b){
   switch (b.t){
@@ -1053,7 +1063,7 @@ async function execute(){
     }
 
     completed.add(levelIndex);
-    saveProgress();
+    saveProgress(true);
     renderDots();
 
   } else if (result === WALL){
