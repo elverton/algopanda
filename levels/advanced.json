@@ -194,15 +194,15 @@
         "###########",
         "#S...F....#",
         "#.#######.#",
-        "#.#..B..#.#",
-        "#.#.###.#.#",
-        "#...#G#...#",
+        "#...B...#.#",
+        "#.#####.#.#",
+        "#...#...G.#",
         "###########"
       ],
       "dir": 0,
-      "limit": 11,
-      "tip": "<b>Fase 13 — Enquanto composto:</b> use <b>enquanto</b> com <b>E</b> e <b>NÃO</b> para correr pelos corredores até encontrar uma parede, fogo ou buraco.",
-      "blocks": ["move", "right", "repeat", "while", "ifexpr", "cond", "and", "not"]
+      "limit": 12,
+      "tip": "<b>Fase 13 — Enquanto composto:</b> use <b>enquanto</b> com <b>E</b> e <b>NÃO</b> para avançar pelos corredores sem bater na parede, entrar no fogo ou cair no buraco.",
+      "blocks": ["move", "left", "right", "repeat", "while", "ifexpr", "cond", "and", "not"]
     },
     {
       "grid": [

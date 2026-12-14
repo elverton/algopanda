@@ -331,6 +331,12 @@
     pointer-events:none;
   }
   #panda.bump{animation:bump .3s;}
+
+  #panda.fall{animation:fall ease-in forwards;}
+  @keyframes fall{
+    to{transform:scale(0) rotate(360deg); opacity:0;}
+  }
+
   @keyframes bump{0%,100%{transform:scale(1)}50%{transform:scale(.82) rotate(-8deg)}}
   #pArrow{
     position:absolute; left:50%; top:50%; width:0; height:0;
@@ -381,3 +387,30 @@
 .pblk:has(.xslot:active) {
   transform: none !important;
 }
+
+.palgroup + .palgroup{
+  margin-top:12px; padding-top:8px;
+  border-top:2px solid #e4f0e2;
+}
+.palgroup h3{
+  margin:0 0 .5rem; font-size:.72rem; text-transform:uppercase;
+  letter-spacing:1px; color:#5a7a60;
+}
+
+.addelse{
+  display:block; margin:4px 0 0 auto; padding:2px 8px;
+  border:2px dashed #ffffff8a; border-radius:7px;
+  background:transparent; color:#fff;
+  font-size:.72rem; font-weight:700; font-family:inherit; cursor:pointer;
+}
+.addelse:hover{background:#ffffff2e;}
+
+
+#btnReset{
+  position:fixed; left:12px;
+  bottom:calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index:20; background:#e35d5d; color:#fff;
+  font-size:.8rem; padding:.45rem .8rem;
+}
+
+body{ padding-bottom:60px; }   /* o botão não cobre o conteúdo */

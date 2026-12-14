@@ -32,7 +32,8 @@ function setDifficulty(name){
   steps = 0;
   hideModal();
 
-  loadLevel(0);
+  // loadLevel(0);
+  restoreProgress();
   renderDifficulty();
 }
 
@@ -79,6 +80,16 @@ const EXPR_LABEL = {
   not: "NÃO",
 };
 
+
+const CATEGORIES = [
+  { title: "Movimentos", types: ["move", "left", "right", "jump"] },
+  { title: "Repetições", types: ["repeat", "repeatKey", "repeatFor", "while"] },
+  { title: "Condições",  types: ["if", "ifelse", "ifexpr", "else"] },
+  { title: "Lógica",     types: EXPR_TOKENS },
+];
+
+
+
 /* =====================================================================
    STATE
    ===================================================================== */
@@ -90,6 +101,32 @@ let selBlock = null;       // bloco "se" que está recebendo peças da expressã
 let selSlot = null;
 let running = false, abortFlag = false;
 const completed = new Set();   // fases vencidas (para os pontinhos)
+
+const SAVE_KEY = "panda-progresso";
+
+function readProgress(){
+  try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; }
+  catch { return {}; }
+}
+
+function saveProgress(solved = false){
+  const data = readProgress();
+  data.difficulty = currentDifficulty;
+  data.levels ??= {};
+  const lv = data.levels[currentDifficulty] ??= {};
+  lv.current = levelIndex;
+  lv.done = [...completed];
+  if (solved) (lv.solutions ??= {})[levelIndex] = program;
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(data)); }
+  catch { /* armazenamento bloqueado: o jogo segue sem salvar */ }
+}
+
+function restoreProgress(){
+  const saved = readProgress().levels?.[currentDifficulty];
+  completed.clear();
+  (saved?.done ?? []).forEach(i => completed.add(i));
+  loadLevel(Math.min(saved?.current ?? 0, LEVELS.length - 1));
+}
 
 let grid, rows, cols, start, goal, panda, cellPx;
 let goalLocked, key, hasKey = false;
@@ -104,7 +141,7 @@ function newBlock(type){
   if (type === "while"){ b.expr = null; b.body = []; }
   if (type === "if"){ b.cond = "front"; b.body = []; }
   if (type === "ifelse"){ b.cond = "front"; b.body = []; b.elseBody = []; }
-  if (type === "ifexpr"){ b.expr = null; b.body = []; b.elseBody = []; b.hasElse = true; }
+  if (type === "ifexpr"){ b.expr = null; b.body = []; b.elseBody = []; b.hasElse = false; }
   return b;
 }
 function countBlocks(list){
@@ -240,25 +277,42 @@ function blockLabel(type, condSel){
     case "jump":      return "pular ⤴";
   }
 }
+
+function paletteBlock(t){
+  const d = document.createElement("div");
+  if (EXPR_TOKENS.includes(t)){
+    d.className = "blk tok e-" + t;
+    d.innerHTML = EXPR_LABEL[t];
+    d.title = "Toque e depois toque num ▢ para colocar";
+    d.onclick = () => addExpr(t);
+  } else {
+    d.className = "blk " + t;
+    d.innerHTML = blockLabel(t, '<span class="tag">frente ▾</span>') +
+      (t === "ifelse"
+        ? '<div class="armlabel" style="margin:.15rem 0 0">…senão faça</div>' : "");
+    d.onclick = () => addBlock(t);
+  }
+  return d;
+}
+
 function renderPalette(){
   const pal = LEVELS[levelIndex].blocks;
   const el = $("#palette");
   el.innerHTML = "";
-  for (const t of pal){
-    const d = document.createElement("div");
-    if (EXPR_TOKENS.includes(t)){
-      d.className = "blk tok e-" + t;
-      d.innerHTML = EXPR_LABEL[t];
-      d.title = "Toque e depois toque num ▢ para colocar";
-      d.onclick = () => addExpr(t);
-    } else {
-      d.className = "blk " + t;
-      d.innerHTML = blockLabel(t, '<span class="tag">frente ▾</span>') +
-        (t === "ifelse" || t === "ifexpr"
-          ? '<div class="armlabel" style="margin:.15rem 0 0">…senão faça</div>' : "");
-      d.onclick = () => addBlock(t);
-    }
-    el.appendChild(d);
+
+  for (const { title, types } of CATEGORIES){
+    const available = types.filter(t => pal.includes(t));
+    if (available.length === 0) continue;
+
+    const group = document.createElement("section");
+    group.className = "palgroup";
+
+    const h = document.createElement("h3");
+    h.textContent = title;
+    group.appendChild(h);
+
+    for (const t of available) group.appendChild(paletteBlock(t));
+    el.appendChild(group);
   }
 }
 function addBlock(type){
@@ -558,38 +612,51 @@ function blockEl(b, ownerId, arm){
     d.appendChild(arm);
   }
 
-  if (b.t === "ifelse" || (b.t === "ifexpr" && b.hasElse)){
-    const lbl = document.createElement("div");
-    lbl.className = "armlabel";
-    lbl.textContent = "senão faça";
-    lbl.title = "Toque para inserir blocos dentro do senão";
-    lbl.onclick = e => { e.stopPropagation(); selectZone(b.id, "else"); };
+    if (b.t === "ifelse" || (b.t === "ifexpr" && b.hasElse)){
+      const lbl = document.createElement("div");
+      lbl.className = "armlabel";
+      lbl.textContent = "senão faça";
+      lbl.title = "Toque para inserir blocos dentro do senão";
+      lbl.onclick = e => { e.stopPropagation(); selectZone(b.id, "else"); };
 
-    if (b.t === "ifexpr"){
-      const xElse = document.createElement("button");
-      xElse.className = "rm";
-      xElse.textContent = "×";
-      xElse.title = "Remover o senão";
-      xElse.onclick = e => {
-        e.stopPropagation();
-        if (running) return;
-        b.hasElse = false;
-        b.elseBody = [];
-        if (selZone.id === b.id && selZone.arm === "else"){
-          selZone = { id:b.id, arm:"body" };
-        }
-        renderProgram();
-      };
-      lbl.appendChild(xElse);
-    }
-    d.appendChild(lbl);
+      if (b.t === "ifexpr"){
+        const xElse = document.createElement("button");
+        xElse.className = "rm";
+        xElse.textContent = "×";
+        xElse.title = "Remover o senão";
+        xElse.onclick = e => {
+          e.stopPropagation();
+          if (running) return;
+          b.hasElse = false;
+          b.elseBody = [];
+          if (selZone.id === b.id && selZone.arm === "else"){
+            selZone = { id:b.id, arm:"body" };
+          }
+          renderProgram();
+        };
+        lbl.appendChild(xElse);
+      }
+      d.appendChild(lbl);
 
-    const arm2 = document.createElement("div");
-    arm2.className = "arm";
-    arm2.appendChild(zoneEl(b.id, "else", b.elseBody));
-    d.appendChild(arm2);
+      const arm2 = document.createElement("div");
+      arm2.className = "arm";
+      arm2.appendChild(zoneEl(b.id, "else", b.elseBody));
+      d.appendChild(arm2);
   }
 
+    if (b.t === "ifexpr" && !b.hasElse){
+      const add = document.createElement("button");
+      add.className = "addelse";
+      add.textContent = "+ senão";
+      add.onclick = e => {
+        e.stopPropagation();
+        if (running) return;
+        b.hasElse = true;
+        selZone = { id:b.id, arm:"else" }; 
+        renderProgram();
+      };
+      d.appendChild(add);
+    }
   return d;
 }
 function renderProgram(){
@@ -621,6 +688,7 @@ function renderProgram(){
 /* =====================================================================
    RENDER — tabuleiro
    ===================================================================== */
+ 
 function loadLevel(i){
   levelIndex = i;
   goalLocked = key = null;
@@ -633,7 +701,9 @@ function loadLevel(i){
     if (grid[y][x] === "L") goalLocked = {x, y};
     if (grid[y][x] === "K") key = {x, y};
   }
-  program = [];
+  // program = [];
+  program = readProgress().levels?.[currentDifficulty]?.solutions?.[i] ?? [];
+  nextId = Math.max(nextId, maxId(program) + 1);  
   selZone = { id:null, arm:null };
   selBlock = null;
   selSlot = null;
@@ -643,6 +713,7 @@ function loadLevel(i){
   $("#btnPrev").disabled = (i === 0);
   $("#btnNext").disabled = (i === LEVELS.length-1);
   resetPanda();
+  saveProgress();
 }
 function renderDots(){
   const el = $("#dots"); el.innerHTML = "";
@@ -708,6 +779,13 @@ function updateGoal(){
   cells[goalLocked.y*cols + goalLocked.x].textContent = hasKey ? "🚩" : "🔒";
   cells[key.y*cols + key.x].textContent = hasKey ? "" : "🔑";
 }
+async function fallInHole(){
+  const p = $("#panda");
+  p.style.animationDuration = (0.6 * speedF()) + "s";
+  p.classList.add("fall");
+  await del(600);
+  throw FELL;
+}
 
 /* =====================================================================
    EXECUÇÃO
@@ -740,6 +818,7 @@ function ahead(d, dist = 1){
   return { x: panda.x + DIRS[d][0]*dist, y: panda.y + DIRS[d][1]*dist };
 }
 function cellAt(p){ return grid[p.y]?.[p.x] ?? "#"; }
+
 function evaluateLogicCondition(condKey){
   const [, neg, kind, side] = condKey.match(/^(no)?(path|fire|hole|land)(front|right|left)$/i);
   const dir = (panda.d + { front: 0, right: 1, left: 3 }[side.toLowerCase()]) % 4;
@@ -774,6 +853,10 @@ function arrive(){
   }
   if (panda.x === goal.x && panda.y === goal.y) throw WIN;
 }
+function maxId(list){
+  return list.reduce((m, b) =>
+    Math.max(m, b.id, maxId(b.body ?? []), maxId(b.elseBody ?? [])), 0);
+}
 async function runBlock(b){
   switch (b.t){
     case "move": {
@@ -785,7 +868,7 @@ async function runBlock(b){
       if (cellAt(n) === "B"){
         panda.x = n.x; panda.y = n.y; setPandaView();
         await del(330);
-        throw FELL;
+        await fallInHole();
       }
       if (!isPath(n.x, n.y)){
         $("#panda").classList.add("bump");
@@ -906,7 +989,7 @@ async function runBlock(b){
       }
       panda.x = end.x; panda.y = end.y; setPandaView();
       await del(330);
-      if (cellAt(end) === "B") throw FELL;
+      if (cellAt(end) === "B") await fallInHole();
       if (cellAt(end) === "F") throw BURNT;
       arrive();
       break;
@@ -978,6 +1061,11 @@ async function execute(){
         `Você completou a fase ${levelIndex+1} usando ${countBlocks(program)} bloco(s)!`,
         "Próxima fase »", ()=>{ hideModal(); loadLevel(levelIndex+1); });
     }
+
+    completed.add(levelIndex);
+    saveProgress(true);
+    renderDots();
+
   } else if (result === WALL){
     showModal("💥","Ai! Bateu na parede…",
       "O panda não conseguiu chegar à bandeira. Revise seu algoritmo e tente outra vez.",
@@ -1036,5 +1124,31 @@ $("#btnClear").onclick = ()=>{
 
 window.addEventListener("resize", ()=>{ renderBoard(); setPandaView(); });
 
+
+
+const btnReset = document.createElement("button");
+btnReset.id = "btnReset";
+btnReset.className = "act";
+btnReset.textContent = "🗑️ Apagar progresso";
+btnReset.onclick = () => {
+  if (running) return;
+  if (!confirm("Apagar todo o progresso? Isso não pode ser desfeito.")) return;
+
+  try { localStorage.removeItem(SAVE_KEY); }
+  catch { /* armazenamento bloqueado */ }
+
+  completed.clear();
+  hideModal();
+  loadLevel(0);
+};
+document.body.appendChild(btnReset);
+
+const savedDifficulty = readProgress().difficulty;
+
+if (LEVEL_SETS[savedDifficulty]){
+  currentDifficulty = savedDifficulty;
+  LEVELS = LEVEL_SETS[savedDifficulty];
+}
+
 renderDifficulty();
-loadLevel(0);
+restoreProgress();
