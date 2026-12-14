@@ -369,3 +369,6 @@
 .pblk:has(.rm:active) {
   transform: none !important;
 }
+.pblk:has(.xslot:active) {
+  transform: none !important;
+}

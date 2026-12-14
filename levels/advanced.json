@@ -221,7 +221,7 @@
       "dir": 0,
       "limit": 12,
       "tip": "<b>Fase 14 — Labirinto da Chave:</b> pegue a chave no fundo do labirinto e continue seguindo a parede até destrancar a porta.",
-      "blocks": ["move", "left", "right", "repeat", "repeatKey", "if", "ifelse"]
+      "blocks": ["move", "left", "right", "repeat", "jump", "repeatKey", "if", "ifelse"]
     },
     {
       "grid": [
