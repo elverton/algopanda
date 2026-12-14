@@ -27,6 +27,7 @@ function setDifficulty(name){
   program = [];
   selZone = { id:null, arm:null };
   selBlock = null;
+  selSlot = null;
   hasKey = false;
   steps = 0;
   hideModal();
@@ -76,6 +77,7 @@ let program = [];          // árvore de blocos
 let nextId  = 1;
 let selZone = { id:null, arm:null };   // id null = raiz
 let selBlock = null;       // bloco "se" que está recebendo peças da expressão
+let selSlot = null;
 let running = false, abortFlag = false;
 const completed = new Set();   // fases vencidas (para os pontinhos)
 
@@ -140,6 +142,12 @@ function findEmpty(node){
   return null;
 }
 // próximo espaço a preencher no bloco "se"
+function currentTarget(block){
+  if (selSlot && selSlot.block === block && !selSlot.parent[selSlot.key]) {
+    return selSlot;
+  }
+  return firstEmptySlot(block);
+}
 function firstEmptySlot(block){
   if (!block.expr) return { parent: block, key: "expr" };
   return findEmpty(block.expr);
@@ -223,6 +231,7 @@ function addBlock(type){
   const b = newBlock(type);
   targetList().push(b);
   if (b.t === "ifexpr" || b.t === "while"){
+    selSlot = null;
     selBlock = b;
     selZone = { id:b.id, arm:"body" };
   } else if (b.body){
@@ -239,7 +248,7 @@ function addExpr(t){
       "Ok", hideModal);
     return;
   }
-  const slot = firstEmptySlot(selBlock);
+  const slot = currentTarget(selBlock);
   if (!slot){
     showModal("✅", "Expressão completa",
       "Não há mais espaços vazios neste bloco. Use × numa peça para trocá-la.",
@@ -260,6 +269,7 @@ function addExpr(t){
   else node = { t, a: null, b: null };
 
   slot.parent[slot.key] = node;
+  selSlot = null;
   renderProgram();
 }
 
@@ -320,7 +330,7 @@ function logicConditionSelect(b, field){
   return s;
 }
 function renderExpr(node, parent, key, block){
-  const next = selBlock === block ? firstEmptySlot(block) : null;
+  const next = selBlock === block ? currentTarget(block) : null;
 
   if (!node){
     const s = document.createElement("span");
@@ -331,7 +341,9 @@ function renderExpr(node, parent, key, block){
     s.onclick = e => {
       e.stopPropagation();
       if (running) return;
+      const same = selSlot && selSlot.parent === parent && selSlot.key === key;
       selBlock = block;
+      selSlot = same ? null : {block, parent, key};
       renderProgram();
     };
     return s;
@@ -401,8 +413,11 @@ function blockEl(b, ownerId, arm){
   // bloco-recipiente seleciona o seu interior ("faça")
   d.onclick = e => {
     e.stopPropagation();
-    if (b.t === "ifexpr" || b.t === "while") selBlock = b;
-    if (b.body) selectZone(b.id, "body");
+    if(b.t === "ifexpr" || b.t === "while") {
+      if(selBlock !== b) selSlot = null;
+      selBlock = b;
+    }
+    if(b.body) selectZone(b.id, "body");
     else selectZone(ownerId, arm);
   };
 
@@ -426,6 +441,7 @@ function blockEl(b, ownerId, arm){
       if (running) return;
       b.expr = null;
       selBlock = b;
+      selSlot = null;
       renderProgram();
     };
     head.appendChild(clr);
@@ -455,6 +471,7 @@ function blockEl(b, ownerId, arm){
     if (selZone.id !== null && !findBlock(program, selZone.id)) {
       selZone = { id:null, arm:null };
     }
+    selSlot = null;
     renderProgram();
   });
   d.appendChild(rm);
@@ -487,6 +504,7 @@ function renderProgram(){
     if (running) return;
     selZone = { id:null, arm:null };
     selBlock = null;
+    selSlot = null;
     renderProgram();
   };
   if (program.length === 0){
@@ -521,6 +539,7 @@ function loadLevel(i){
   program = [];
   selZone = { id:null, arm:null };
   selBlock = null;
+  selSlot = null;
   $("#tip").innerHTML = L.tip;
   $("#lvlTitle").textContent = `Fase ${i+1} de ${LEVELS.length}`;
   renderDots(); renderPalette(); renderBoard(); renderProgram();
@@ -834,7 +853,7 @@ $("#btnRun").onclick = execute;
 $("#btnStop").onclick = ()=>{ abortFlag = true; };
 $("#btnClear").onclick = ()=>{
   if (running) return;
-  program = [];selZone = { id:null, arm:null };selBlock = null;
+  program = [];selZone = { id:null, arm:null };selBlock = null;selSlot = null;
   renderProgram(); resetPanda();
 };
 

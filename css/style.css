@@ -17,6 +17,10 @@
     --c-iflogic: #ff3434;            /* se com expressão lógica */
     --c-iflogic-dark: #ad5008;
     --c-logic: #000;
+    --c-cond: #4a90e2;
+    --c-and: #8e5cd9;
+    --c-or: #f0a020;
+    --c-not: #e0575a;
     --slot:#00000014;
     --radius:10px;
     font-size:16px;
@@ -218,6 +222,9 @@
   align-items: center;
   gap: 4px;
   max-width: 100%;
+  padding: 5px;
+  border-radius: 5px;
+  border: solid 1px #ddd5;
 }
 .expr select.cond {
   background: rgba(255,255,255,.92);
