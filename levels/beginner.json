@@ -108,5 +108,44 @@
   "limit":22,
   "tip":"<b>Fase 8 — ⭐ DESAFIO!</b> Este labirinto tem <b>caminhos falsos</b> que não levam a lugar nenhum. Planeje a rota completa até a bandeira <i>antes</i> de montar o algoritmo — entrar num beco sem saída gasta blocos demais!",
   "blocks": ["move", "left", "right"]
+},
+{
+  "grid": [
+    "##########",
+    "#S......G#",
+    "##########"
+  ],
+  "dir": 0,
+  "limit": 2,
+  "tip": "<b>Fase 9 — novo bloco:</b> <b>repetir até 🚩</b>. O corredor é longo e você só tem 2 blocos!",
+  "blocks": ["move", "repeat"]
+},
+{
+  "grid": [
+    "######",
+    "####G#",
+    "###..#",
+    "##..##",
+    "#S.###",
+    "######"
+  ],
+  "dir": 0,
+  "limit": 5,
+  "tip": "<b>Fase 10:</b> uma escada! Descubra como subir <b>um degrau</b> e mande repetir.",
+  "blocks": ["move", "left", "right", "repeat"]
+},
+{
+  "grid": [
+    "######",
+    "#S...#",
+    "####.#",
+    "####.#",
+    "#G...#",
+    "######"
+  ],
+  "dir": 0,
+  "limit": 5,
+  "tip": "<b>Fase 11:</b> os três lados têm o mesmo tamanho. Qual é o padrão que se repete?",
+  "blocks": ["move", "left", "right", "repeat"]
 }
 ]}
