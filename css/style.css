@@ -396,3 +396,11 @@
   margin:0 0 .5rem; font-size:.72rem; text-transform:uppercase;
   letter-spacing:1px; color:#5a7a60;
 }
+
+.addelse{
+  display:block; margin:4px 0 0 auto; padding:2px 8px;
+  border:2px dashed #ffffff8a; border-radius:7px;
+  background:transparent; color:#fff;
+  font-size:.72rem; font-weight:700; font-family:inherit; cursor:pointer;
+}
+.addelse:hover{background:#ffffff2e;}

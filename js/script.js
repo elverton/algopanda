@@ -114,7 +114,7 @@ function newBlock(type){
   if (type === "while"){ b.expr = null; b.body = []; }
   if (type === "if"){ b.cond = "front"; b.body = []; }
   if (type === "ifelse"){ b.cond = "front"; b.body = []; b.elseBody = []; }
-  if (type === "ifexpr"){ b.expr = null; b.body = []; b.elseBody = []; b.hasElse = true; }
+  if (type === "ifexpr"){ b.expr = null; b.body = []; b.elseBody = []; b.hasElse = false; }
   return b;
 }
 function countBlocks(list){
@@ -261,7 +261,7 @@ function paletteBlock(t){
   } else {
     d.className = "blk " + t;
     d.innerHTML = blockLabel(t, '<span class="tag">frente ▾</span>') +
-      (t === "ifelse" || t === "ifexpr"
+      (t === "ifelse"
         ? '<div class="armlabel" style="margin:.15rem 0 0">…senão faça</div>' : "");
     d.onclick = () => addBlock(t);
   }
@@ -585,38 +585,51 @@ function blockEl(b, ownerId, arm){
     d.appendChild(arm);
   }
 
-  if (b.t === "ifelse" || (b.t === "ifexpr" && b.hasElse)){
-    const lbl = document.createElement("div");
-    lbl.className = "armlabel";
-    lbl.textContent = "senão faça";
-    lbl.title = "Toque para inserir blocos dentro do senão";
-    lbl.onclick = e => { e.stopPropagation(); selectZone(b.id, "else"); };
+    if (b.t === "ifelse" || (b.t === "ifexpr" && b.hasElse)){
+      const lbl = document.createElement("div");
+      lbl.className = "armlabel";
+      lbl.textContent = "senão faça";
+      lbl.title = "Toque para inserir blocos dentro do senão";
+      lbl.onclick = e => { e.stopPropagation(); selectZone(b.id, "else"); };
 
-    if (b.t === "ifexpr"){
-      const xElse = document.createElement("button");
-      xElse.className = "rm";
-      xElse.textContent = "×";
-      xElse.title = "Remover o senão";
-      xElse.onclick = e => {
-        e.stopPropagation();
-        if (running) return;
-        b.hasElse = false;
-        b.elseBody = [];
-        if (selZone.id === b.id && selZone.arm === "else"){
-          selZone = { id:b.id, arm:"body" };
-        }
-        renderProgram();
-      };
-      lbl.appendChild(xElse);
-    }
-    d.appendChild(lbl);
+      if (b.t === "ifexpr"){
+        const xElse = document.createElement("button");
+        xElse.className = "rm";
+        xElse.textContent = "×";
+        xElse.title = "Remover o senão";
+        xElse.onclick = e => {
+          e.stopPropagation();
+          if (running) return;
+          b.hasElse = false;
+          b.elseBody = [];
+          if (selZone.id === b.id && selZone.arm === "else"){
+            selZone = { id:b.id, arm:"body" };
+          }
+          renderProgram();
+        };
+        lbl.appendChild(xElse);
+      }
+      d.appendChild(lbl);
 
-    const arm2 = document.createElement("div");
-    arm2.className = "arm";
-    arm2.appendChild(zoneEl(b.id, "else", b.elseBody));
-    d.appendChild(arm2);
+      const arm2 = document.createElement("div");
+      arm2.className = "arm";
+      arm2.appendChild(zoneEl(b.id, "else", b.elseBody));
+      d.appendChild(arm2);
   }
 
+    if (b.t === "ifexpr" && !b.hasElse){
+      const add = document.createElement("button");
+      add.className = "addelse";
+      add.textContent = "+ senão";
+      add.onclick = e => {
+        e.stopPropagation();
+        if (running) return;
+        b.hasElse = true;
+        selZone = { id:b.id, arm:"else" }; 
+        renderProgram();
+      };
+      d.appendChild(add);
+    }
   return d;
 }
 function renderProgram(){
