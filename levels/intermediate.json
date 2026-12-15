@@ -213,23 +213,116 @@
       "blocks": ["move", "left", "right", "repeat", "repeatKey", "if", "ifelse"]
     },
     {
-      "grid": [
-        "###########",
-        "#S#.......#",
-        "#.###.###.#",
-        "#.#...#...#",
-        "#.#.###.###",
-        "#.#...#...#",
-        "#.###.###.#",
-        "#.....#.#.#",
-        "#######.#.#",
-        "#G........#",
-        "###########"
-      ],
-      "dir": 1,
-      "limit": 6,
-      "tip": "<b>Fase 15 — 🏆 Desafio final:</b> um labirinto grande e cheio de becos. Um bom algoritmo não precisa decorar o caminho.",
-      "blocks": ["move", "left", "right", "repeat", "if", "ifelse"]
-    }
+    "grid": [
+      "############",
+      "##########L#",
+      "##########.#",
+      "#########..#",
+      "#S..#####.##",
+      "###...##..##",
+      "#####....###",
+      "#######K.###",
+      "############"
+    ],
+    "dir": 0,
+    "limit": 12,
+    "tip": "<b>Fase 15 — Zigue-zague 🔑🔒:</b> o padrão que leva à chave não é o mesmo que leva ao cadeado.",
+    "blocks": ["move", "left","right", "repeat", "repeatKey", "repeatFor"]
+  },
+  {
+    "grid": [
+      "###############",
+      "#####.....#####",
+      "#####.###.#####",
+      "#####.###.#####",
+      "#####.###.#####",
+      "#S....###.....#",
+      "#############.#",
+      "#######L#####.#",
+      "#######.#####.#",
+      "#######......K#",
+      "###############"
+    ],
+    "dir": 0,
+    "limit": 15,
+    "tip": "<b>Fase 16 — Cruz:</b> descubra o padrão do contorno. Depois da chave, o cadeado está bem no meio.",
+    "blocks": ["move", "left","right", "repeat", "repeatKey", "repeatFor"]
+  },
+  {
+    "grid": [
+      "#############",
+      "#####...#...#",
+      "#####.#.#.#.#",
+      "###S..#...#K#",
+      "###########.#",
+      "###########.#",
+      "###########.#",
+      "#L..........#",
+      "#############"
+    ],
+    "dir": 0,
+    "limit": 19,
+    "tip": "<b>Fase 17 — Muralha:</b> um padrão longo que se repete. Depois da chave, planeje a volta por baixo.",
+    "blocks": ["move", "left","right", "repeat", "repeatKey", "repeatFor" ]
+  },
+  {
+    "grid": [
+      "#############",
+      "#L.S........#",
+      "###########.#",
+      "###.......#.#",
+      "###.#####.#.#",
+      "###.#..K#.#.#",
+      "###.#.###.#.#",
+      "###.#.....#.#",
+      "###.#######.#",
+      "###.........#",
+      "#############"
+    ],
+    "dir": 0,
+    "limit": 6,
+    "tip": "<b>Fase 18 — Espiral trancada:</b> poucos blocos para um caminho enorme. Pense em uma regra, não em um trajeto.",
+    "blocks": ["move", "left","right", "repeat", "repeatKey", "if", "ifelse"]
+  },
+  {
+    "grid": [
+      "#############",
+      "#S..........#",
+      "#.#.###.#L#.#",
+      "#.#.......#.#",
+      "#.###.#####.#",
+      "#...#...#...#",
+      "###.###.#.###",
+      "#.#.#...#..K#",
+      "#.#.#.#####.#",
+      "#...#.......#",
+      "#.#####.###.#",
+      "#.......#...#",
+      "#############"
+    ],
+    "dir": 0,
+    "limit": 7,
+    "tip": "<b>Fase 19 — Labirinto com voltas:</b> cuidado, algumas regras deixam o panda andando em círculos.",
+    "blocks": ["move", "left","right", "repeat", "repeatKey", "if", "ifelse"]
+  },
+  {
+    "grid": [
+      "###########",
+      "#S#..K....#",
+      "#.###.###.#",
+      "#.#...#...#",
+      "#.#.###.###",
+      "#.#...#...#",
+      "#.###.###.#",
+      "#.....#.#.#",
+      "#######.#.#",
+      "#L........#",
+      "###########"
+    ],
+    "dir": 1,
+    "limit": 7,
+    "tip": "<b>Fase 20 — 🏆 Desafio final:</b> sem <b>vire à direita</b>, com o caminho trancado e pouquíssimos blocos. Um bom algoritmo não precisa decorar o caminho.",
+    "blocks": ["move", "left", "repeat", "repeatKey", "if", "ifelse"]
+  }
   ]
 }

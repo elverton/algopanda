@@ -346,7 +346,7 @@ function addBlock(type){
     return;
   }
 
-  if (countBlocks(program) > lim){
+  if (countBlocks(program) >= lim){
     const c = $("#counter");
     c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
     return;
