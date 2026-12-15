@@ -147,8 +147,7 @@ function newBlock(type){
 function countBlocks(list){
   return list.reduce((a, b) => a + 1 +
     (b.body ? countBlocks(b.body) : 0) +
-    (b.elseBody ? countBlocks(b.elseBody) : 0) +
-    (b.expr ? countExpr(b.expr) : 0), 0);
+    (b.elseBody ? countBlocks(b.elseBody) : 0), 0);
 }
 function findBlock(list, id){
   for (const b of list){
@@ -229,10 +228,6 @@ function currentTarget(block){
 function firstEmptySlot(block){
   if (!block.expr) return { parent: block, key: "expr" };
   return findEmpty(block.expr);
-}
-function countExpr(n){
-  if (!n) return 0;
-  return 1 + countExpr(n.a) + countExpr(n.b);
 }
 function evalExpr(n){
   if (!n) return false;
@@ -1129,7 +1124,7 @@ window.addEventListener("resize", ()=>{ renderBoard(); setPandaView(); });
 const btnReset = document.createElement("button");
 btnReset.id = "btnReset";
 btnReset.className = "act";
-btnReset.textContent = "🗑️ Apagar progresso";
+btnReset.textContent = "🗑️ Esquecer progresso";
 btnReset.onclick = () => {
   if (running) return;
   if (!confirm("Apagar todo o progresso? Isso não pode ser desfeito.")) return;

@@ -104,7 +104,7 @@
       ],
       "dir": 0,
       "limit": 9,
-      "tip": "<b>Fase 7 — ⭐ Escada desigual:</b> o padrão é maior do que parece. Conte os passos antes de cada curva.",
+      "tip": "<b>Fase 7 — Escada desigual:</b> o padrão é maior do que parece. Conte os passos antes de cada curva.",
       "blocks": ["move", "left", "right", "repeat"]
     },
     {

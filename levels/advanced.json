@@ -13,40 +13,24 @@
         "###########"
       ],
       "dir": 0, "limit": 10,
-      "tip": "<b>Fase 1 — Primeiros passos:</b> explore os corredores e encontre a saída. Aprenda a combinar movimentação, repetição e decisões simples usando <b>se / senão</b>.",
+      "tip": "<b>Fase 1 — Primeiros passos:</b> explore os corredores e encontre a saída. Combine movimentação, repetição e decisões simples usando <b>se / senão</b>.",
       "blocks": ["move","left","right","repeat","if","ifelse"]
     },
     {
       "grid": [
-        "###########",
-        "#S........#",
-        "###.#####.#",
-        "#...#...#.#",
-        "#.###.#.#.#",
-        "#.....#..G#",
-        "#.#######.#",
-        "#.........#",
-        "###########"
-      ],
-      "dir": 0, "limit": 8,
-      "tip": "<b>Fase 2 — Corredores diferentes:</b> os caminhos possuem comprimentos diferentes. Utilize <b>enquanto</b> para continuar andando enquanto houver caminho à frente.",
-      "blocks": ["move","right","repeat","while","cond"]
-    },
-    {
-      "grid": [
-        "##########",
-        "#S.F.....#",
-        "#..F.#F..#",
-        "#....#..G#",
-        "#.F..#...#",
-        "#..F...F.#",
-        "#....#...#",
-        "#..F.....#",
-        "##########"
+        "#########",
+        "#SF...F.#",
+        "#..###F.#",
+        "#F..#..G#",
+        "#.#.#.#.#",
+        "#.F...F.#",
+        "#..###..#",
+        "#F..F..F#",
+        "#########"
       ],
       "dir": 0, "limit": 9,
-      "tip": "<b>Fase 3 — O fogo não é parede:</b> o fogo não bloqueia o caminho, mas é perigoso. Utilize o sensor de <b>fogo à frente</b> para identificar quando precisa agir.",
-      "blocks": ["move","left","right","repeat","ifexpr","cond"]
+      "tip": "<b>Fase 2 — novo bloco se (se não) com expressão lógica.</b> O fogo não bloqueia o caminho, mas é perigoso. Construa expressões lógicas com <b>E</b> e <b>NÃO</b> para conseguir chegar até o destino.",
+      "blocks": ["move","left","right","repeat","ifexpr","cond", "and", "not"]
     },
     {
       "grid": [
