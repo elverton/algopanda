@@ -62,6 +62,7 @@ let spinDir = null;
 let spinCount = 0;
 
 const DIRS = [[1,0],[0,1],[-1,0],[0,-1]];        // right, down, left, up
+const LOCKED_GOAL_HTML = '<span class="flag">🚩</span><span class="lock">🔒</span>';
 const CONDS = { front:"frente", left:"esquerda", right:"direita" };
 const ELSE_PARENTS = ["ifexpr"];
 const LOGIC_CONDS = [
@@ -746,7 +747,8 @@ function renderBoard(){
     const c = document.createElement("div");
     c.className = "cell " + (grid[y][x] === "#" ? "wall" : "path");
     if (grid[y][x] === "G"){ c.classList.add("goal"); c.textContent = "🚩"; }
-    if (grid[y][x] === "L"){ c.classList.add("key"); c.textContent = "🔒"; }
+    // if (grid[y][x] === "L"){ c.classList.add("key"); c.textContent = "🔒"; }
+    if (grid[y][x] === "L"){ c.classList.add("key", "lockgoal"); c.innerHTML = LOCKED_GOAL_HTML; }
     if (grid[y][x] === "K"){ c.classList.add("key"); c.textContent = "🔑"; }
     if (grid[y][x] === "F"){ c.classList.add("fire"); c.textContent = "🔥"; }
     if (grid[y][x] === "B"){ c.classList.add("hole"); c.textContent = "🕳️"; }
@@ -781,7 +783,11 @@ function updateGoal(){
   if (!goalLocked) return;          // fase sem chave
   goal = hasKey ? goalLocked : { x:-1, y:-1 };
   const cells = $("#board").children;
-  cells[goalLocked.y*cols + goalLocked.x].textContent = hasKey ? "🚩" : "🔒";
+  // cells[goalLocked.y*cols + goalLocked.x].textContent = hasKey ? "🚩" : "🔒";
+  const gEl = cells[goalLocked.y*cols + goalLocked.x];
+  gEl.classList.toggle("lockgoal", !hasKey);
+  gEl.innerHTML = hasKey ? "🚩" : LOCKED_GOAL_HTML;
+  
   cells[key.y*cols + key.x].textContent = hasKey ? "" : "🔑";
 }
 async function fallInHole(){

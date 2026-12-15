@@ -443,4 +443,15 @@
   font-size:.8rem; padding:.45rem .8rem;
 }
 
-body{ padding-bottom:60px; }   /* o botão não cobre o conteúdo */
+body{ padding-bottom:60px; }
+
+
+.cell.lockgoal{ position:relative; }
+/* .cell.lockgoal .flag{ opacity:.99; }  */
+.cell.lockgoal .lock{
+  position:absolute;
+  right:2px; bottom:2px;
+  font-size:.6em;            
+  line-height:1;
+  filter:drop-shadow(0 1px 1px #0005);
+}
