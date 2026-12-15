@@ -421,6 +421,9 @@
 }
 .addelse:hover{background:#ffffff2e;}
 
+.pblk:has(.addelse:active){
+  transform: none !important;
+}
 
 #btnReset{
   position:fixed; left:12px;
