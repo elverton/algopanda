@@ -31,6 +31,16 @@
     font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;
     min-height:100vh;
   }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* Firefox */
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
   /* ---------- header ---------- */
   header{
     background:linear-gradient(180deg,var(--bamboo) 0%,var(--bamboo-dark) 100%);
@@ -134,6 +144,12 @@
   .blk .tag{
     background:#ffffffd9; color:#333; border-radius:5px;
     padding:0 .35rem; font-size:.8rem; font-weight:700;
+  }
+  .blk.repeatFor .cond {
+    text-align: center; outline: 0; color: #fff;
+    font-weight: bold; background-color: #fff2;
+    border: solid 1px #fff; border-radius: 10px;
+    /* padding: 2px 0px; */
   }
   /* placed blocks */
   .pblk{cursor:default;}

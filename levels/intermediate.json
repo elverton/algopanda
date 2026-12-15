@@ -2,6 +2,17 @@
   "levels": [
     {
       "grid": [
+        "########",
+        "#S....G#",
+        "########"
+      ],
+      "dir": 0,
+      "limit": 3,
+      "tip": "<b>Fase 1 — novo bloco: repetir x vezes 🔄.</b> Informe quantas vezes os passos devem ser repetidos e chegue ao destino utilizando menos blocos.",
+      "blocks": ["move", "left", "right", "repeatFor"]
+    },
+    {
+      "grid": [
         "###########",
         "#S.......##",
         "########.##",
@@ -11,24 +22,74 @@
       ],
       "dir": 0,
       "limit": 6,
-      "tip": "<b>Novo bloco: repetir x vezes.</b> Conte quantos passos faltam até a curva e peça para o panda repetir exatamente isso.",
-      "blocks": ["move", "left", "right", "repeat", "repeatFor"]
+      "tip": "<b>Fase 2:</b> Faça a curva para chegar ao destino. DICA: nem toda instrução precisa ser repetida.",
+      "blocks": ["move", "left", "right", "repeatFor"]
     },
     {
       "grid": [
-        "##########",
-        "#S...#####",
-        "####.#####",
-        "####.#####",
-        "####....##",
-        "#######.##",
-        "#######.##",
-        "#######..G",
-        "##########"
+        "###########",
+        "#S.......G#",
+        "###########"
       ],
       "dir": 0,
+      "limit": 3,
+      "tip": "<b>Fase 3 — novo bloco: repetir até 🔄🚩.</b> As vezes estamos mais interessados em onde queremos chegar.",
+      "blocks": ["move", "left", "right", "repeat"]
+    },
+    {
+      "grid": [
+        "###########",
+        "########.G#",
+        "#######..##",
+        "######..###",
+        "#####..####",
+        "####..#####",
+        "###..######",
+        "##..#######",
+        "#S.########",
+        "###########"
+      ],
+      "dir": 0,
+      "limit": 6,
+      "tip": "<b>Fase 4:</b> Suba os degraus 📈.",
+      "blocks": ["move", "left", "right", "repeat"]
+    },
+        {
+      "grid": [
+        "###########",
+        "#S.########",
+        "##..#######",
+        "###..######",
+        "####..#####",
+        "#####..####",
+        "######..###",
+        "#######..##",
+        "########.G#",
+        "###########"
+      ],
+      "dir": 0,
+      "limit": 6,
+      "tip": "<b>Fase 5:</b> Desça os degraus 📉.",
+      "blocks": ["move", "left", "right", "repeat"]
+    },
+    {
+      "grid": [
+        "###########",
+        "#S#########",
+        "#.#########",
+        "#.#########",
+        "#....######",
+        "####.######",
+        "####.######",
+        "####....###",
+        "#######.###",
+        "#######.###",
+        "#######...G",
+        "###########"
+      ],
+      "dir": 1,
       "limit": 8,
-      "tip": "<b>Repetição dentro de repetição:</b> todos os trechos têm o mesmo tamanho, mas as curvas se alternam. Coloque um <b>repetir x vezes</b> dentro do <b>repetir até 🚩</b>.",
+      "tip": "<b>Fase 6 — Padrões dentro de padrões:</b> Combine os tipos de repetição para chegar ao destino.",
       "blocks": ["move", "left", "right", "repeat", "repeatFor"]
     },
     {
@@ -43,13 +104,11 @@
       ],
       "dir": 0,
       "limit": 9,
-      "tip": "<b>⭐ Escada desigual:</b> o padrão é maior do que parece. Conte os passos antes de cada curva.",
+      "tip": "<b>Fase 7 — ⭐ Escada desigual:</b> o padrão é maior do que parece. Conte os passos antes de cada curva.",
       "blocks": ["move", "left", "right", "repeat"]
     },
     {
       "grid": [
-        "######",
-        "######",
         "######",
         "#G...#",
         "####.#",
@@ -58,7 +117,7 @@
       ],
       "dir": 0,
       "limit": 6,
-      "tip": "<b>Novo bloco: se caminho à…</b> O panda só faz o que está dentro do <b>se</b> quando há caminho naquela direção.",
+      "tip": "<b>Fase 8 — novo bloco: se caminho à…</b> O panda só faz o que está dentro do <b>se</b> quando há caminho naquela direção.",
       "blocks": ["move", "left", "right", "repeat", "if"]
     },
     {
@@ -74,7 +133,7 @@
       ],
       "dir": 0,
       "limit": 5,
-      "tip": "<b>Espiral:</b> os corredores têm tamanhos diferentes, então contar não ajuda. Quando é que o panda precisa virar?",
+      "tip": "<b>Fase 9 — Espiral:</b> os corredores têm tamanhos diferentes, então contar não ajuda. Quando é que o panda precisa virar?",
       "blocks": ["move", "left", "right", "repeat", "if"]
     },
     {
@@ -89,7 +148,7 @@
       ],
       "dir": 0,
       "limit": 5,
-      "tip": "<b>Novo bloco: se… senão.</b> Escolha sempre entre <b>duas</b> ações. As aberturas pelo caminho são becos.",
+      "tip": "<b>Fase 10 — novo bloco:</b> <b>se… senão</b>. O <b>se</b> sozinho faz algo <i>ou nada</i>; já o <b>se… senão</b> escolhe sempre entre <b>duas</b> ações. A regra aqui: <b>se</b> houver caminho à frente, <i>avance</i>; <b>senão</b>, <i>vire à direita</i>. Cuidado com as aberturas dos lados, são becos! Só vire quando bater de frente na parede.",
       "blocks": ["move", "left", "right", "repeat", "if", "ifelse"]
     },
     {
@@ -103,7 +162,7 @@
       ],
       "dir": 0,
       "limit": 7,
-      "tip": "<b>Olhe antes de andar!</b> Nem toda abertura merece uma curva, e nem toda parede está longe.",
+      "tip": "<b>Fase 11 — Olhe antes de andar!</b> Nem toda abertura merece uma curva, e nem toda parede está longe.",
       "blocks": ["move", "left", "right", "repeat", "if", "ifelse"]
     },
     {
@@ -114,12 +173,12 @@
         "###...#.#",
         "#####.#.#",
         "#G..#.#.#",
-        "###.....#",
+        "###...#.#",
         "#########"
       ],
       "dir": 0,
       "limit": 6,
-      "tip": "<b>⭐ Labirinto:</b> quando houver mais de um caminho, qual lado o panda deve escolher primeiro?",
+      "tip": "<b>Fase 12 — Labirinto:</b> quando houver mais de um caminho, qual lado o panda deve escolher primeiro?",
       "blocks": ["move", "left", "right", "repeat", "if", "ifelse"]
     },
     {
@@ -134,24 +193,24 @@
         "#########"
       ],
       "dir": 2,
-      "limit": 6,
-      "tip": "<b>⭐ Sumiu um bloco!</b> Não existe mais <b>vire à direita</b>. Como virar para a direita usando só a esquerda?",
+      "limit": 8,
+      "tip": "<b>Fase 13 — Sumiu um bloco!</b> Não existe mais <b>vire à direita</b>. Como virar para a direita virando só para a esquerda?",
       "blocks": ["move", "left", "repeat", "if", "ifelse"]
     },
     {
       "grid": [
-        "###########",
-        "#S........#",
-        "###.#.#.###",
-        "###.#.#.###",
-        "#######.###",
-        "#######G###",
-        "###########"
+        "#############",
+        "#####.K.#####",
+        "####..#..####",
+        "###..###..###",
+        "##..#####..##",
+        "#S.#######.L#",
+        "#############"
       ],
       "dir": 0,
-      "limit": 4,
-      "tip": "<b>⭐ Portas falsas:</b> só uma das aberturas leva à bandeira. Com 4 blocos, não dá para testar uma por uma.",
-      "blocks": ["move", "left", "right", "repeat", "if", "ifelse", "repeatFor"]
+      "limit": 12,
+      "tip": "<b>Fase 14 — novo bloco: repita até a 🔑.</b> O caminho para um objetivo pode ser diferente do outro.",
+      "blocks": ["move", "left", "right", "repeat", "repeatKey", "if", "ifelse"]
     },
     {
       "grid": [
@@ -169,57 +228,8 @@
       ],
       "dir": 1,
       "limit": 6,
-      "tip": "<b>🏆 Desafio final:</b> um labirinto grande e cheio de becos. Um bom algoritmo não precisa decorar o caminho.",
+      "tip": "<b>Fase 15 — 🏆 Desafio final:</b> um labirinto grande e cheio de becos. Um bom algoritmo não precisa decorar o caminho.",
       "blocks": ["move", "left", "right", "repeat", "if", "ifelse"]
-    },
-    {
-      "grid": [
-        "#########",
-        "#S..F...#",
-        "###...#.#",
-        "#...F.#G#",
-        "#########"
-      ],
-      "dir": 0,
-      "limit": 7,
-      "tip": "<b>Aquecimento Avançado — Fogo no caminho:</b> o bloco <b>se</b> antigo só olha paredes. Use o novo bloco <b>se [condição]</b> para detectar o fogo!",
-      "blocks": ["move", "left", "right", "repeat", "ifexpr", "cond"]
-    },
-    {
-      "grid": [
-        "#########",
-        "#S.B.B.G#",
-        "#########"
-      ],
-      "dir": 0,
-      "limit": 5,
-      "tip": "<b>Aquecimento Avançado — Saltos:</b> chegou o bloco <b>pular ⤴</b>! Verifique se existe buraco à frente antes de saltar.",
-      "blocks": ["move", "jump", "repeat", "ifexpr", "cond"]
-    },
-    {
-      "grid": [
-        "#########",
-        "#S..F..G#",
-        "#########"
-      ],
-      "dir": 0,
-      "limit": 6,
-      "tip": "<b>🔥 Vento do Panda:</b> não dá para desviar nem pular! Se houver <b>fogo à frente</b>, gire <b>4 vezes</b> para o mesmo lado para apagar a chama.",
-      "blocks": ["move", "right", "repeat", "repeatFor", "ifexpr", "cond"]
-    },
-    {
-      "grid": [
-          "######",
-          "#S####",
-          "#.####",
-          "#...F#",
-          "###FG#",
-          "######"
-      ],
-      "dir":1,
-      "limit": 18,
-      "tip": "<b>Fase 8 — Oh não!</b> O fogo cercou a bandeira, o panda precisa apagá-lo. Chegue perto do fogo (sem pisar) e dê um giro em 360º para apagar o fogo. DICA: para girar use 4 blocos de vire a esquerda ou vire a direita consecutivos.",
-      "blocks": ["move", "left", "right"]
     }
   ]
 }

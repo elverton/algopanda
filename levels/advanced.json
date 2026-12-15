@@ -239,6 +239,17 @@
       "limit": 17,
       "tip": "<b>Fase 15 — 🏆 Grande Mestre:</b> corredores estreitos em chamas, buracos sem pulo, chave (<b>🔑</b>) e porta (<b>🔒</b>). Combine apagar fogo, desviar de buracos e seguir paredes!",
       "blocks": ["move", "left", "right", "repeat", "repeatKey", "repeatFor", "ifexpr", "cond", "and", "or", "not"]
+    },
+          {
+      "grid": [
+        "#########",
+        "#S..F..G#",
+        "#########"
+      ],
+      "dir": 0,
+      "limit": 6,
+      "tip": "<b>Fase 13 — 🔥 Apaga incêndios:</b> não dá para desviar nem pular! Se houver <b>fogo à frente</b>, gire <b>4 vezes</b> para o mesmo lado para apagar a chama.",
+      "blocks": ["move", "right", "repeat", "repeatFor", "ifexpr", "cond"]
     }
   ]
 }
