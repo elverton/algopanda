@@ -3,96 +3,96 @@
     {
       "grid": [
         "###########",
-        "#####.###G#",
-        "#####.###.#",
-        "#####.....#",
-        "#####.#####",
-        "#####.#####",
-        "#####.#####",
-        "#S......###",
+        "#S..#...#G#",
+        "#.#.#.#.#.#",
+        "#.#...#...#",
+        "#.#####.###",
+        "#...#.....#",
+        "###.#.###.#",
+        "#.....#...#",
         "###########"
       ],
-      "dir": 0,
-      "limit": 8,
-      "tip": "<b>Fase 1 — Aquecimento:</b> dois becos, um de cada lado. Qual regra de <i>se / senão</i> nunca se perde?",
-      "blocks": ["move", "left", "right", "repeat", "if", "ifelse"]
+      "dir": 0, "limit": 10,
+      "tip": "<b>Fase 1 — Primeiros passos:</b> explore os corredores e encontre a saída. Aprenda a combinar movimentação, repetição e decisões simples usando <b>se / senão</b>.",
+      "blocks": ["move","left","right","repeat","if","ifelse"]
     },
     {
       "grid": [
-        "#########",
-        "#S......#",
-        "###.#.#.#",
-        "#...G#..#",
-        "##.#.##.#",
-        "##......#",
-        "#########"
+        "###########",
+        "#S........#",
+        "###.#####.#",
+        "#...#...#.#",
+        "#.###.#.#.#",
+        "#.....#..G#",
+        "#.#######.#",
+        "#.........#",
+        "###########"
       ],
-      "dir": 0,
-      "limit": 5,
-      "tip": "<b>Fase 2 — Enquanto:</b> os corredores têm tamanhos diferentes. Ande <b>enquanto</b> houver caminho à frente e só então vire.",
-      "blocks": ["move", "right", "repeat", "while", "cond"]
+      "dir": 0, "limit": 8,
+      "tip": "<b>Fase 2 — Corredores diferentes:</b> os caminhos possuem comprimentos diferentes. Utilize <b>enquanto</b> para continuar andando enquanto houver caminho à frente.",
+      "blocks": ["move","right","repeat","while","cond"]
     },
     {
       "grid": [
         "##########",
-        "#S.....F.#",
+        "#S.F.....#",
+        "#..F.#F..#",
+        "#....#..G#",
+        "#.F..#...#",
+        "#..F...F.#",
+        "#....#...#",
         "#..F.....#",
-        "#....G...#",
-        "#.F......#",
-        "#.....F..#",
-        "#........#",
-        "#........#",
         "##########"
       ],
-      "dir": 0,
-      "limit": 5,
-      "tip": "<b>Fase 3 — 🔥 O fogo não é parede:</b> para o sensor de caminho, ainda há chão ali. Pergunte pelo <b>fogo à frente</b>.",
-      "blocks": ["move", "left", "right", "repeat", "ifexpr", "cond"]
+      "dir": 0, "limit": 9,
+      "tip": "<b>Fase 3 — O fogo não é parede:</b> o fogo não bloqueia o caminho, mas é perigoso. Utilize o sensor de <b>fogo à frente</b> para identificar quando precisa agir.",
+      "blocks": ["move","left","right","repeat","ifexpr","cond"]
+    },
+    {
+      "grid": [
+        "###########",
+        "#S...F....#",
+        "#.###.###.#",
+        "#...F...#.#",
+        "###.###.#.#",
+        "#.....F..G#",
+        "#.###.###.#",
+        "#..F......#",
+        "###########"
+      ],
+      "dir": 0, "limit": 10,
+      "tip": "<b>Fase 4 — Duas condições:</b> agora você precisa considerar fogo e parede. Combine as verificações usando <b>OU</b> e <b>NOT</b> para tomar decisões mais inteligentes.",
+      "blocks": ["move","left","right","repeat","ifexpr","cond","or","not"]
+    },
+    {
+      "grid": [
+        "###########",
+        "#S....#...#",
+        "#.###.#.#.#",
+        "#...#.#.#.#",
+        "###.#.#B#.#",
+        "#...#...#.#",
+        "#.#####.#.#",
+        "#.....#..G#",
+        "###########"
+      ],
+      "dir": 0, "limit": 11,
+      "tip": "<b>Fase 5 — Caminho sem pulo:</b> você não possui o bloco de pulo! Observe os buracos e encontre uma rota segura. Combine o sensor de caminho com condições para não cair.",
+      "blocks": ["move","left","right","repeat","ifexpr","cond","or","not"]
     },
     {
       "grid": [
         "#########",
-        "#S......#",
-        "#.......#",
-        "#...F...#",
-        "#.....G.#",
-        "#.......#",
-        "#..F....#",
+        "#FFFF.G.#",
+        "#FFFF.#.#",
+        "#FF...#.#",
+        "#FF.###.#",
+        "#S..FF..#",
         "#########"
       ],
-      "dir": 0,
-      "limit": 8,
-      "tip": "<b>Fase 4 — Fogo OU Parede:</b> agora há dois motivos para virar. Junte os dois em <b>uma única condição</b> com <b>OU</b>.",
-      "blocks": ["move", "left", "right", "repeat", "ifexpr", "cond", "or", "not"]
-    },
-    {
-      "grid": [
-        "#########",
-        "#S..B...#",
-        "###...#.#",
-        "#.B...#.#",
-        "#...B.#G#",
-        "#########"
-      ],
-      "dir": 0,
-      "limit": 8,
-      "tip": "<b>Fase 5 — Sem pular!</b> Você <b>não</b> tem o bloco de pulo. Use o sensor de buraco para desviar antes de cair.",
-      "blocks": ["move", "left", "right", "repeat", "ifexpr", "cond", "or"]
-    },
-    {
-      "grid": [
-        "#######",
-        "#FFFFG#",
-        "#FFFF.#",
-        "#FF...#",
-        "#FF.FF#",
-        "#S..FF#",
-        "#######"
-      ],
-      "dir": 0,
-      "limit": 7,
-      "tip": "<b>Fase 6 — Escada em chamas:</b> ache o degrau exato usando <b>repetir x vezes</b> dentro do laço principal.",
-      "blocks": ["move", "left", "right", "repeat", "repeatFor"]
+      "dir": 0, "limit": 9,
+      "tip": "<b>Fase 6 — Escada em chamas:</b> utilize <b>repetir X vezes</b> para executar movimentos em sequência. Descubra como combinar repetições para percorrer o caminho sem escrever cada movimento individualmente.",
+      "blocks": ["move","left","right","repeat","repeatFor"]
     },
     {
       "grid": [
@@ -106,71 +106,67 @@
         "#...#...#G#",
         "###########"
       ],
-      "dir": 0,
-      "limit": 9,
-      "tip": "<b>Fase 7 — Mão direita sem direita:</b> sumiu o bloco <b>vire à direita</b> e o <b>se</b> simples! Como virar à direita usando apenas 3 esquerdas?",
-      "blocks": ["move", "left", "repeat", "repeatFor", "ifexpr", "cond"]
+      "dir": 0, "limit": 12,
+      "tip": "<b>Fase 7 — Três esquerdas:</b> você não possui o bloco de virar à direita! Descubra como executar uma curva para a direita utilizando três giros para a esquerda.",
+      "blocks": ["move","left","repeat","repeatFor","ifexpr","cond"]
     },
     {
       "grid": [
         "###########",
-        "#S.B...F.B#",
+        "#S.B..B...#",
         "#########.#",
-        "#G.F.B..B.#",
+        "#G.....B..#",
         "###########"
       ],
-      "dir": 0,
-      "limit": 11,
-      "tip": "<b>Fase 8 — Salto seletivo:</b> pule <b>apenas</b> se existir buraco à frente <b>E</b> existir chão depois do buraco (ou fogo à frente!).",
-      "blocks": ["move", "right", "jump", "repeat", "ifexpr", "cond", "and", "or"]
+      "dir": 0, "limit": 16,
+      "tip": "<b>Fase 8 — Salto seletivo:</b> agora você possui o bloco de pulo. Os buracos estão no seu caminho — salte sobre cada um e depois desça até a saída. Verifique se há buraco à frente antes de pular.",
+      "blocks": ["move","left","right","jump","repeat","ifexpr","cond","and","or","not"]
     },
     {
       "grid": [
         "#########",
         "#S......#",
-        "#.#####.#",
+        "#.###.#.#",
         "#.#K..#.#",
         "#.#.###.#",
         "#...#..L#",
         "#########"
       ],
-      "dir": 0,
-      "limit": 9,
-      "tip": "<b>Fase 9 — 🔑 Duas etapas:</b> primeiro use <b>repetir até 🔑</b> para pegar a chave; depois, outro laço até a porta.",
-      "blocks": ["move", "left", "right", "repeat", "repeatKey", "ifexpr", "cond", "not"]
+      "dir": 0, "limit": 12,
+      "tip": "<b>Fase 9 — A primeira chave:</b> a saída está trancada! Utilize <b>repetir até encontrar a chave</b> e depois continue explorando até alcançar a porta.",
+      "blocks": ["move","left","right","repeat","repeatKey","ifexpr","cond","not"]
     },
     {
       "grid": [
-        "#########",
-        "#S.....F#",
-        "#.F.....#",
-        "#...K..L#",
-        "#.......#",
-        "#F......#",
-        "#.....F.#",
-        "#########"
+        "###########",
+        "#S....F...#",
+        "#.F.#.###.#",
+        "#...K...L.#",
+        "###.###.###",
+        "#F....F...#",
+        "#.###.###.#",
+        "#.....F...#",
+        "###########"
       ],
-      "dir": 0,
-      "limit": 10,
-      "tip": "<b>Fase 10 — Regras diferentes:</b> a regra que leva até a chave exige desviar do fogo; depois de pegar a chave, mude a estratégia até a porta.",
-      "blocks": ["move", "left", "right", "repeat", "repeatKey", "ifexpr", "cond", "or"]
+      "dir": 0, "limit": 13,
+      "tip": "<b>Fase 10 — Estratégias diferentes:</b> encontre a chave desviando dos incêndios e depois alcance a porta. Utilize condições para adaptar seu comportamento durante a exploração.",
+      "blocks": ["move","left","right","repeat","repeatKey","if","ifelse","ifexpr","cond","or"]
     },
     {
       "grid": [
-        "#########",
-        "#S#.....#",
-        "#.#.###.#",
-        "#...#F..#",
-        "#.###.#.#",
-        "#..F..#.#",
-        "#.###.#.#",
-        "#...#..G#",
-        "#########"
+        "###########",
+        "#S..#.....#",
+        "#.#.#.###.#",
+        "#...#.F.#.#",
+        "#.###.#.#.#",
+        "#.....#...#",
+        "#.###F###.#",
+        "#...#....G#",
+        "###########"
       ],
-      "dir": 0,
-      "limit": 14,
-      "tip": "<b>Fase 11 — ⭐ Seguidor à prova de fogo:</b> um lado só é seguro se existe caminho <b>E NÃO</b> existe fogo nele.",
-      "blocks": ["move", "left", "right", "repeat", "ifexpr", "cond", "and", "not"]
+      "dir": 0, "limit": 15,
+      "tip": "<b>Fase 11 — Navegação inteligente:</b> você precisa reconhecer quando um caminho está livre e quando existe fogo. Combine <b>E</b> e <b>NOT</b> para construir decisões mais precisas e reutilizáveis.",
+      "blocks": ["move","left","right","repeat","while","ifexpr","cond","and","not"]
     },
     {
       "grid": [
@@ -184,10 +180,9 @@
         "#..B....#G#",
         "###########"
       ],
-      "dir": 0,
-      "limit": 14,
-      "tip": "<b>Fase 12 — Campo minado de buracos:</b> sem bloco de pulo! Combine <b>caminho à frente</b> com <b>NÃO buraco à frente</b>.",
-      "blocks": ["move", "left", "right", "repeat", "ifexpr", "cond", "and", "not"]
+      "dir": 0, "limit": 16,
+      "tip": "<b>Fase 12 — Campo de buracos:</b> agora você possui o bloco de <b>pulo</b>! Existem diversos buracos espalhados pelo percurso. Identifique quando saltar e quando simplesmente desviar. Evite executar pulos desnecessários.",
+      "blocks": ["move","left","right","jump","repeat","while","ifexpr","cond","and","or","not"]
     },
     {
       "grid": [
@@ -195,61 +190,205 @@
         "#S...F....#",
         "#.#######.#",
         "#...B...#.#",
-        "#.#####.#.#",
+        "#.###.###.#",
         "#...#...G.#",
         "###########"
       ],
-      "dir": 0,
-      "limit": 12,
-      "tip": "<b>Fase 13 — Enquanto composto:</b> use <b>enquanto</b> com <b>E</b> e <b>NÃO</b> para avançar pelos corredores sem bater na parede, entrar no fogo ou cair no buraco.",
-      "blocks": ["move", "left", "right", "repeat", "while", "ifexpr", "cond", "and", "not"]
+      "dir": 0, "limit": 16,
+      "tip": "<b>Fase 13 — Enquanto composto:</b> atravesse corredores com fogo e buracos. Utilize <b>ENQUANTO</b> com condições compostas para avançar somente quando a situação for segura. Combine pulo e desvio.",
+      "blocks": ["move","left","right","jump","repeat","while","ifexpr","cond","and","or","not"]
     },
     {
       "grid": [
         "###########",
-        "#S....#..L#",
-        "#####.###.#",
+        "#S..#.....#",
+        "#.#.#.###.#",
         "#.#...#...#",
-        "#.#.###.#.#",
-        "#...#...#.#",
         "#.#####.#.#",
-        "#.#.....#.#",
-        "#.###.###.#",
-        "#.....#..K#",
+        "#.....#...#",
+        "#####.#.#.#",
+        "#K......#L#",
         "###########"
       ],
-      "dir": 0,
-      "limit": 12,
-      "tip": "<b>Fase 14 — Labirinto da Chave:</b> pegue a chave no fundo do labirinto e continue seguindo a parede até destrancar a porta.",
-      "blocks": ["move", "left", "right", "repeat", "jump", "repeatKey", "if", "ifelse"]
+      "dir": 0, "limit": 18,
+      "tip": "<b>Fase 14 — Labirinto da chave:</b> a chave está em uma região distante da saída. Explore o labirinto, reconheça os becos e organize sua navegação em etapas. Depois de encontrar a chave, continue até a porta.",
+      "blocks": ["move","left","right","repeat","while","repeatKey","if","ifelse","ifexpr","cond"]
     },
     {
       "grid": [
         "#############",
-        "#S.F..#...L.#",
+        "#S.B..#...L.#",
         "#####.#.#####",
         "#..B..#.....#",
         "#.#####.###.#",
-        "#...F...#...#",
+        "#...B...#...#",
         "###.#####.###",
-        "#K....B.....#",
+        "#K....B...#.#",
         "#############"
       ],
-      "dir": 0,
-      "limit": 17,
-      "tip": "<b>Fase 15 — 🏆 Grande Mestre:</b> corredores estreitos em chamas, buracos sem pulo, chave (<b>🔑</b>) e porta (<b>🔒</b>). Combine apagar fogo, desviar de buracos e seguir paredes!",
-      "blocks": ["move", "left", "right", "repeat", "repeatKey", "repeatFor", "ifexpr", "cond", "and", "or", "not"]
+      "dir": 0, "limit": 20,
+      "tip": "<b>Fase 15 — O grande desafio:</b> encontre a chave, salte os buracos e alcance a porta. Combine condições compostas, repetição e decisões encadeadas. Procure criar um algoritmo que funcione sem depender de movimentos fixos para cada obstáculo.",
+      "blocks": ["move","left","right","jump","repeat","while","repeatKey","repeatFor","if","ifelse","ifexpr","cond","and","or","not"]
     },
-          {
+    {
       "grid": [
-        "#########",
-        "#S..F..G#",
-        "#########"
+        "###########",
+        "#S...F....#",
+        "#.###.###.#",
+        "#...#...#.#",
+        "#.#.#.#.#.#",
+        "#.#...#...#",
+        "#.#####.#.#",
+        "#.......#G#",
+        "###########"
       ],
-      "dir": 0,
-      "limit": 6,
-      "tip": "<b>Fase 13 — 🔥 Apaga incêndios:</b> não dá para desviar nem pular! Se houver <b>fogo à frente</b>, gire <b>4 vezes</b> para o mesmo lado para apagar a chama.",
-      "blocks": ["move", "right", "repeat", "repeatFor", "ifexpr", "cond"]
+      "dir": 0, "limit": 9,
+      "tip": "<b>Fase 16 — Apagando incêndios:</b> o fogo bloqueia completamente o corredor! Utilize uma repetição de quatro giros para apagá-lo. Depois, continue até a saída. Você só possui giros à direita.",
+      "blocks": ["move","right","repeat","repeatFor","ifexpr","cond"]
+    },
+    {
+      "grid": [
+        "###########",
+        "#S..F.....#",
+        "#.###.###.#",
+        "#...#...F.#",
+        "###.#.###.#",
+        "#K..B...L.#",
+        "#.#.###.#.#",
+        "#...F.....#",
+        "###########"
+      ],
+      "dir": 0, "limit": 16,
+      "tip": "<b>Fase 17 — A chave entre as chamas:</b> explore os caminhos para encontrar a chave. Existem buracos e incêndios em rotas diferentes. Sua estratégia precisa reconhecer cada perigo sem confundi-los.",
+      "blocks": ["move","left","right","repeat","repeatKey","ifexpr","cond","and","or","not"]
+    },
+    {
+      "grid": [
+        "#############",
+        "#S....#.....#",
+        "###F#.#.###.#",
+        "#...#...#...#",
+        "#.###B###.#F#",
+        "#.....#...#.#",
+        "#####.#.###.#",
+        "#K....F...L.#",
+        "#############"
+      ],
+      "dir": 0, "limit": 18,
+      "tip": "<b>Fase 18 — Dois caminhos, uma chave:</b> os caminhos possuem obstáculos diferentes. Não basta verificar se existe chão: considere fogo, buracos e paredes. Encontre a chave antes de alcançar a porta.",
+      "blocks": ["move","left","right","repeat","while","repeatKey","ifexpr","cond","and","or","not"]
+    },
+    {
+      "grid": [
+        "###########",
+        "#S..F#....#",
+        "#.##.#.##.#",
+        "#....F....#",
+        "###.##.#K.#",
+        "#....B....#",
+        "#.##.###..#",
+        "#........L#",
+        "###########"
+      ],
+      "dir": 0, "limit": 18,
+      "tip": "<b>Fase 19 — O corredor enganoso:</b> nem sempre virar diante de um perigo é suficiente. Explore os desvios e construa condições que diferenciem fogo de buraco. A chave está em outro setor do labirinto.",
+      "blocks": ["move","left","right","repeat","while","repeatKey","ifelse","ifexpr","cond","and","not"]
+    },
+    {
+      "grid": [
+        "#############",
+        "#S..#....F..#",
+        "#.#.#.###.#.#",
+        "#.#...#...#.#",
+        "#.###.#.#.#.#",
+        "#.....#B#K..#",
+        "#.###.###.#.#",
+        "#....F....L.#",
+        "#############"
+      ],
+      "dir": 0, "limit": 19,
+      "tip": "<b>Fase 20 — Travessia de precisão:</b> o caminho alterna entre corredores estreitos, fogo e buracos. Use condições compostas para decidir quando avançar e quando mudar de direção. Evite criar regras específicas para cada posição.",
+      "blocks": ["move","left","right","repeat","repeatFor","repeatKey","ifelse","ifexpr","cond","and","or","not"]
+    },
+    {
+      "grid": [
+        "############",
+        "#S..F#.....#",
+        "#.##.#.###.#",
+        "#....#.#K..#",
+        "#.##.#.#.#.#",
+        "#....#...#.#",
+        "#.##.###.#.#",
+        "#....F...L.#",
+        "############"
+      ],
+      "dir": 0, "limit": 19,
+      "tip": "<b>Fase 21 — Fogo em pontos cegos:</b> alguns incêndios estão em corredores que você precisa atravessar ou contornar. Combine verificações de caminho e fogo. A chave também exige explorar uma rota alternativa.",
+      "blocks": ["move","left","right","repeat","while","repeatKey","if","ifelse","ifexpr","cond","and","or","not"]
+    },
+    {
+      "grid": [
+        "#############",
+        "#S...#......#",
+        "#.F.#.#.###.#",
+        "#...#...#...#",
+        "###.###.#B#.#",
+        "#K..F...#...#",
+        "#.#####.###.#",
+        "#.....F....L#",
+        "#############"
+      ],
+      "dir": 0, "limit": 20,
+      "tip": "<b>Fase 22 — A rota dos três perigos:</b> fogo, buracos e paredes aparecem em diferentes combinações. Desenvolva uma lógica de prioridade: primeiro identifique o perigo, depois escolha a ação adequada. Não deixe uma condição esconder outra.",
+      "blocks": ["move","left","right","repeat","while","repeatFor","repeatKey","ifelse","ifexpr","cond","and","or","not"]
+    },
+    {
+      "grid": [
+        "############",
+        "#S.B...F..##",
+        "#.#.###.##.#",
+        "#.#...#....#",
+        "#.###.#.##F#",
+        "#...F...#..#",
+        "###.###.#..#",
+        "#K......L..#",
+        "############"
+      ],
+      "dir": 0, "limit": 20,
+      "tip": "<b>Fase 23 — O labirinto dos desvios:</b> existem vários pontos em que o caminho parece livre, mas esconde um buraco ou fogo logo adiante. Use <b>NOT</b> para inverter verificações e construa uma regra de navegação reutilizável.",
+      "blocks": ["move","left","right","repeat","while","repeatKey","if","ifelse","ifexpr","cond","and","or","not"]
+    },
+    {
+      "grid": [
+        "#############",
+        "#S....F.....#",
+        "###.#.#####.#",
+        "#...#...B...#",
+        "#.#####.###.#",
+        "#K..F...#...#",
+        "#.###.#.#.F.#",
+        "#.....#....L#",
+        "#############"
+      ],
+      "dir": 0, "limit": 21,
+      "tip": "<b>Fase 24 — Chave sob pressão:</b> encontre a chave enquanto evita os perigos espalhados pelo percurso. Algumas decisões precisam considerar duas condições ao mesmo tempo. Um algoritmo que só olha para a frente não será suficiente.",
+      "blocks": ["move","left","right","repeat","while","repeatFor","repeatKey","ifelse","ifexpr","cond","and","or","not"]
+    },
+    {
+      "grid": [
+        "###############",
+        "#S.F....#.....#",
+        "###.###.#.###.#",
+        "#...#...#...#.#",
+        "#.#.#.###.#.#.#",
+        "#.#...#B..#...#",
+        "#.#####.#.###.#",
+        "#K.B.F..#F..L.#",
+        "###############"
+      ],
+      "dir": 0, "limit": 25,
+      "tip": "<b>Fase 25 — Grande Mestre: o último desafio:</b> encontre a chave, atravesse o labirinto e alcance a porta. Você enfrentará três incêndios, dois buracos, corredores bloqueados e caminhos alternativos. A chave está em um setor e a porta em outro — explore ambos. Sua solução deve combinar laços, condições compostas e decisões encadeadas de forma adaptativa, sem hardcode de posições. Pense em um algoritmo genérico de exploração com tratamento de perigos!",
+      "blocks": ["move","left","right","jump","repeat","while","repeatFor","repeatKey","if","ifelse","ifexpr","cond","and","or","not"]
     }
   ]
 }
