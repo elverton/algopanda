@@ -150,7 +150,7 @@
       ],
       "dir": 0, "limit": 15,
       "tip": "<b>Fase 11 — Navegação inteligente:</b> você precisa reconhecer quando um caminho está livre e quando existe fogo. Combine <b>E</b> e <b>NOT</b> para construir decisões mais precisas e reutilizáveis.",
-      "blocks": ["move","left","right","repeat","while","ifexpr","cond","and","not"]
+      "blocks": ["move","left","right","repeat", "ifexpr","cond","and","not"]
     },
     {
       "grid": [
@@ -166,7 +166,7 @@
       ],
       "dir": 0, "limit": 16,
       "tip": "<b>Fase 12 — Campo de buracos:</b> agora você possui o bloco de <b>pulo</b>! Existem diversos buracos espalhados pelo percurso. Identifique quando saltar e quando simplesmente desviar. Evite executar pulos desnecessários.",
-      "blocks": ["move","left","right","jump","repeat","while","ifexpr","cond","and","or","not"]
+      "blocks": ["move","left","right","jump","repeat", "ifexpr","cond","and","or","not"]
     },
     {
       "grid": [
@@ -180,7 +180,7 @@
       ],
       "dir": 0, "limit": 16,
       "tip": "<b>Fase 13 — Enquanto composto:</b> atravesse corredores com fogo e buracos. Utilize <b>ENQUANTO</b> com condições compostas para avançar somente quando a situação for segura. Combine pulo e desvio.",
-      "blocks": ["move","left","right","jump","repeat","while","ifexpr","cond","and","or","not"]
+      "blocks": ["move","left","right","jump","repeat", "ifexpr","cond","and","or","not"]
     },
     {
       "grid": [
@@ -196,7 +196,7 @@
       ],
       "dir": 0, "limit": 18,
       "tip": "<b>Fase 14 — Labirinto da chave:</b> a chave está em uma região distante da saída. Explore o labirinto, reconheça os becos e organize sua navegação em etapas. Depois de encontrar a chave, continue até a porta.",
-      "blocks": ["move","left","right","repeat","while","repeatKey", "ifexpr","cond"]
+      "blocks": ["move","left","right","repeat", "repeatKey", "ifexpr","cond"]
     },
     {
       "grid": [
@@ -212,7 +212,7 @@
       ],
       "dir": 0, "limit": 20,
       "tip": "<b>Fase 15 — O grande desafio:</b> encontre a chave, salte os buracos e alcance a porta. Combine condições compostas, repetição e decisões encadeadas. Procure criar um algoritmo que funcione sem depender de movimentos fixos para cada obstáculo.",
-      "blocks": ["move","left","right","jump","repeat","while","repeatKey","repeatFor", "ifexpr","cond","and","or","not"]
+      "blocks": ["move","left","right","jump","repeat", "repeatKey","repeatFor", "ifexpr","cond","and","or","not"]
     },
     {
       "grid": [
@@ -260,7 +260,7 @@
       ],
       "dir": 0, "limit": 18,
       "tip": "<b>Fase 18 — Dois caminhos, uma chave:</b> os caminhos possuem obstáculos diferentes. Não basta verificar se existe chão: considere fogo, buracos e paredes. Encontre a chave antes de alcançar a porta.",
-      "blocks": ["move","left","right","repeat","while","repeatKey","ifexpr","cond","and","or","not"]
+      "blocks": ["move","left","right","repeat", "repeatKey","ifexpr","cond","and","or","not"]
     },
     {
       "grid": [
@@ -276,7 +276,7 @@
       ],
       "dir": 0, "limit": 18,
       "tip": "<b>Fase 19 — O corredor enganoso:</b> nem sempre virar diante de um perigo é suficiente. Explore os desvios e construa condições que diferenciem fogo de buraco. A chave está em outro setor do labirinto.",
-      "blocks": ["move","left","right","repeat","while","repeatKey","ifexpr","cond","and","not"]
+      "blocks": ["move","left","right","repeat", "repeatKey","ifexpr","cond","and","not"]
     },
     {
       "grid": [
@@ -308,7 +308,7 @@
       ],
       "dir": 0, "limit": 19,
       "tip": "<b>Fase 21 — Fogo em pontos cegos:</b> alguns incêndios estão em corredores que você precisa atravessar ou contornar. Combine verificações de caminho e fogo. A chave também exige explorar uma rota alternativa.",
-      "blocks": ["move","left","right","repeat","while","repeatKey", "ifexpr","cond","and","or","not"]
+      "blocks": ["move","left","right","repeat", "repeatKey", "ifexpr","cond","and","or","not"]
     },
     {
       "grid": [
@@ -324,7 +324,7 @@
       ],
       "dir": 0, "limit": 20,
       "tip": "<b>Fase 22 — A rota dos três perigos:</b> fogo, buracos e paredes aparecem em diferentes combinações. Desenvolva uma lógica de prioridade: primeiro identifique o perigo, depois escolha a ação adequada. Não deixe uma condição esconder outra.",
-      "blocks": ["move","left","right","repeat","while","repeatFor","repeatKey","ifexpr","cond","and","or","not"]
+      "blocks": ["move","left","right","repeat", "repeatFor","repeatKey","ifexpr","cond","and","or","not"]
     },
     {
       "grid": [
@@ -340,7 +340,7 @@
       ],
       "dir": 0, "limit": 20,
       "tip": "<b>Fase 23 — O labirinto dos desvios:</b> existem vários pontos em que o caminho parece livre, mas esconde um buraco ou fogo logo adiante. Use <b>NOT</b> para inverter verificações e construa uma regra de navegação reutilizável.",
-      "blocks": ["move","left","right","repeat","while","repeatKey", "ifexpr","cond","and","or","not"]
+      "blocks": ["move","left","right","repeat", "repeatKey", "ifexpr","cond","and","or","not"]
     },
     {
       "grid": [
@@ -356,7 +356,7 @@
       ],
       "dir": 0, "limit": 21,
       "tip": "<b>Fase 24 — Chave sob pressão:</b> encontre a chave enquanto evita os perigos espalhados pelo percurso. Algumas decisões precisam considerar duas condições ao mesmo tempo. Um algoritmo que só olha para a frente não será suficiente.",
-      "blocks": ["move","left","right","repeat","while","repeatFor","repeatKey", "ifexpr","cond","and","or","not"]
+      "blocks": ["move","left","right","repeat", "repeatFor","repeatKey", "ifexpr","cond","and","or","not"]
     },
     {
       "grid": [
@@ -372,7 +372,7 @@
       ],
       "dir": 0, "limit": 25,
       "tip": "<b>Fase 25 — Grande Mestre: o último desafio:</b> encontre a chave, atravesse o labirinto e alcance a porta. Você enfrentará três incêndios, dois buracos, corredores bloqueados e caminhos alternativos. A chave está em um setor e a porta em outro — explore ambos. Sua solução deve combinar laços, condições compostas e decisões encadeadas de forma adaptativa, sem hardcode de posições. Pense em um algoritmo genérico de exploração com tratamento de perigos!",
-      "blocks": ["move","left","right","jump","repeat","while","repeatFor","repeatKey","if","ifelse","ifexpr","cond","and","or","not"]
+      "blocks": ["move","left","right","jump","repeat", "repeatFor","repeatKey","if","ifelse","ifexpr","cond","and","or","not"]
     }
   ]
 }

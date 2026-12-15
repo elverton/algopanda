@@ -396,6 +396,14 @@
     *{transition:none !important; animation:none !important;}
   }
 
+
+.addelse{
+  display:block; margin:4px 0 0 auto; padding:2px 8px;
+  border:2px dashed #ffffff8a; border-radius:7px;
+  background:transparent; color:#fff;
+  font-size:.72rem; font-weight:700; font-family:inherit; cursor:pointer;
+}
+.addelse:hover{background:#ffffff2e;}
   
 .pblk:has(.rm:active) {
   transform: none !important;
@@ -403,6 +411,20 @@
 .pblk:has(.xslot:active) {
   transform: none !important;
 }
+  
+.pblk:has(.addelse:active){
+  transform: none !important;
+}
+
+.pblk:has(.cond:active){
+  transform: none !important;
+}
+
+.pblk:has(.slot.sel:active){
+  transform: none !important;
+}
+
+
 
 .palgroup + .palgroup{
   margin-top:12px; padding-top:8px;
@@ -412,14 +434,6 @@
   margin:0 0 .5rem; font-size:.72rem; text-transform:uppercase;
   letter-spacing:1px; color:#5a7a60;
 }
-
-.addelse{
-  display:block; margin:4px 0 0 auto; padding:2px 8px;
-  border:2px dashed #ffffff8a; border-radius:7px;
-  background:transparent; color:#fff;
-  font-size:.72rem; font-weight:700; font-family:inherit; cursor:pointer;
-}
-.addelse:hover{background:#ffffff2e;}
 
 
 #btnReset{
