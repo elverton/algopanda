@@ -16,6 +16,16 @@ let LEVEL_SETS = {
 };
 let currentDifficulty = "beginner";
 let LEVELS = LEVEL_SETS[currentDifficulty];
+const FINAL_MESSAGES = {
+  beginner: "Você completou o modo iniciante e aprendeu a dar comandos em sequência: avançar e virar. Agora você já sabe montar um caminho do começo ao fim!",
+  intermediate: "Você completou o modo intermediário e aprendeu a usar repetições e condições simples. Seus algoritmos já repetem ações e tomam decisões.",
+  advanced: "Você completou o modo avançado e dominou expressões lógicas com E, OU e NÃO. Agora seus algoritmos avaliam combinações de condições antes de agir!",
+};
+const DIFFICULTY_NAMES = {
+  beginner: "modo iniciante",
+  intermediate: "modo intermediário",
+  advanced: "modo avançado",
+};
 
 function setDifficulty(name){
   if (running || !LEVEL_SETS[name] || name === currentDifficulty) return;
@@ -1048,8 +1058,8 @@ async function execute(){
     completed.add(levelIndex);
     renderDots();
     if (levelIndex === LEVELS.length-1){
-      showModal("🏆","Parabéns, você zerou o jogo!",
-        `Você completou as ${LEVELS.length} fases e aprendeu a usar sequências, repetições e condições — a base de todo algoritmo!`,
+      showModal("🏆", `Parabéns, você zerou o ${DIFFICULTY_NAMES[currentDifficulty]}!`,
+        FINAL_MESSAGES[currentDifficulty],
         "Jogar de novo", ()=>{ hideModal(); completed.clear(); loadLevel(0); });
     } else {
       showModal("🎉","Parabéns!",

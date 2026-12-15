@@ -286,27 +286,6 @@
   },
   {
     "grid": [
-      "#############",
-      "#S..........#",
-      "#.#.###.#L#.#",
-      "#.#.......#.#",
-      "#.###.#####.#",
-      "#...#...#...#",
-      "###.###.#.###",
-      "#.#.#...#..K#",
-      "#.#.#.#####.#",
-      "#...#.......#",
-      "#.#####.###.#",
-      "#.......#...#",
-      "#############"
-    ],
-    "dir": 0,
-    "limit": 7,
-    "tip": "<b>Fase 19 — Labirinto com voltas:</b> cuidado, algumas regras deixam o panda andando em círculos.",
-    "blocks": ["move", "left","right", "repeat", "repeatKey", "if", "ifelse"]
-  },
-  {
-    "grid": [
       "###########",
       "#S#..K....#",
       "#.###.###.#",
@@ -321,7 +300,7 @@
     ],
     "dir": 1,
     "limit": 7,
-    "tip": "<b>Fase 20 — 🏆 Desafio final:</b> sem <b>vire à direita</b>, com o caminho trancado e pouquíssimos blocos. Um bom algoritmo não precisa decorar o caminho.",
+    "tip": "<b>Fase 19 — 🏆 Desafio final:</b> sem <b>vire à direita</b>, com o caminho trancado e pouquíssimos blocos. Um bom algoritmo não precisa decorar o caminho.",
     "blocks": ["move", "left", "repeat", "repeatKey", "if", "ifelse"]
   }
   ]
