@@ -455,3 +455,12 @@ body{ padding-bottom:60px; }
   line-height:1;
   filter:drop-shadow(0 1px 1px #0005);
 }
+
+.pblk[draggable="true"]{ cursor: grab; }
+.pblk.dragging{ opacity: .4; }
+.pblk.drop-before{ box-shadow: 0 -4px 0 0 #f59e0b; }
+.pblk.drop-after{ box-shadow: 0 4px 0 0 #f59e0b; }
+.zone.drop-end, #progRoot.drop-end{
+  outline: 3px dashed #f59e0b;
+  outline-offset: -3px;
+}

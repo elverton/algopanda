@@ -284,12 +284,14 @@ function blockLabel(type, condSel){
   }
 }
 
-function paletteBlock(t){
+
+function paletteBlock(t) {
   const d = document.createElement("div");
-  if (EXPR_TOKENS.includes(t)){
+
+  if (EXPR_TOKENS.includes(t)) {
     d.className = "blk tok e-" + t;
     d.innerHTML = EXPR_LABEL[t];
-    d.title = "Toque e depois toque num ▢ para colocar";
+    d.title = "Toque para adicionar";
     d.onclick = () => addExpr(t);
   } else {
     d.className = "blk " + t;
@@ -300,6 +302,7 @@ function paletteBlock(t){
   }
   return d;
 }
+
 
 function renderPalette(){
   const pal = LEVELS[levelIndex].blocks;
@@ -463,6 +466,7 @@ function logicConditionSelect(b, field){
   if (running) s.disabled = true;
   return s;
 }
+
 function renderExpr(node, parent, key, block){
   const next = selBlock === block ? currentTarget(block) : null;
 
@@ -529,18 +533,31 @@ function addBar(ownerId, arm, empty){
   bar.onclick = e => { e.stopPropagation(); selectZone(ownerId, arm); };
   return bar;
 }
+
 function zoneEl(ownerId, arm, list){
   const z = document.createElement("div");
   z.className = "zone";
-  if (selZone.id === ownerId && selZone.arm === arm) z.classList.add("sel");
-  z.onclick = e => { e.stopPropagation(); selectZone(ownerId, arm); };
+
+  z.dataset.owner = ownerId;
+  z.dataset.arm = arm;
+
+  if (selZone.id === ownerId && selZone.arm === arm) {
+    z.classList.add("sel");
+  }
+  z.onclick = e => {
+    e.stopPropagation();
+    selectZone(ownerId, arm);
+  };
+
   renderChildren(list, ownerId, arm, z);
   z.appendChild(addBar(ownerId, arm, list.length === 0));
   return z;
 }
+
 function renderChildren(list, ownerId, arm, container){
   for(const b of list) container.appendChild(blockEl(b, ownerId, arm));
 }
+
 function blockEl(b, ownerId, arm){
   const d = document.createElement("div");
   d.className = "blk pblk " + b.t;
@@ -556,6 +573,26 @@ function blockEl(b, ownerId, arm){
     if (b.body) selectZone(b.id, "body");
     else selectZone(ownerId, arm);
   };
+
+  d.draggable = b.t !== "else" && !running;
+
+  d.addEventListener("mousedown", e => {
+    d.draggable = b.t !== "else" && !running &&
+                  !e.target.closest("input, select, button");
+  });
+  d.addEventListener("dragstart", e => {
+    e.stopPropagation();                       
+    if (running){ e.preventDefault(); return; }
+    dragId = b.id;
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", String(b.id));   // Firefox exige
+    e.dataTransfer.setDragImage(d, 12, 12);
+    requestAnimationFrame(() => d.classList.add("dragging"));
+  });
+  d.addEventListener("dragend", e => {
+    e.stopPropagation();
+    endDrag();
+  });
 
   const head = document.createElement("div");
   head.className = "hd";
@@ -690,6 +727,100 @@ function renderProgram(){
   c.textContent = `Blocos: ${n} / ${lim}`;
   c.classList.toggle("full", n >= lim);
 }
+
+/* ---------- reordenar por arrastar ---------- */
+let dragId = null;
+let dropInfo = null;   // { list, index } calculado no dragover
+
+function containsList(b, list){
+  return [b.body, b.elseBody].some(l =>
+    l && (l === list || l.some(c => containsList(c, list))));
+}
+function zoneList(z){
+  const b = findBlock(program, +z.dataset.owner);
+  if (!b) return null;
+  return z.dataset.arm === "else" ? b.elseBody : b.body;
+}
+function clearDropMarks(){
+  document.querySelectorAll(".drop-before, .drop-after, .drop-end")
+    .forEach(el => el.classList.remove("drop-before", "drop-after", "drop-end"));
+}
+function endDrag(){
+  dragId = null;
+  dropInfo = null;
+  clearDropMarks();
+  document.querySelectorAll(".pblk.dragging")
+    .forEach(el => el.classList.remove("dragging"));
+}
+
+function moveBlock(id, destList, index){
+  const loc = locate(id);
+  if (!loc) return;
+  const moving = loc.list[loc.index];
+  if (containsList(moving, destList)) return;          
+
+  // um "se" leva junto o "senão" que vem logo depois
+  const pairs = ELSE_PARENTS.includes(moving.t) && loc.list[loc.index + 1]?.t === "else";
+  const chunk = loc.list.slice(loc.index, loc.index + (pairs ? 2 : 1));
+
+  // nunca inserir entre um "se" e o seu "senão"
+  if (destList[index]?.t === "else") index++;
+
+  let at = index;
+  if (destList === loc.list && index > loc.index){
+    at = Math.max(loc.index, index - chunk.length);
+  }
+  loc.list.splice(loc.index, chunk.length);
+  destList.splice(at, 0, ...chunk);
+}
+
+const progRoot = $("#progRoot");
+
+progRoot.addEventListener("dragover", e => {
+  if (dragId === null || running) return;
+  const mv = findBlock(program, dragId);
+  const tgt = e.target.closest(".pblk, .zone, #progRoot");
+  dropInfo = null;
+  clearDropMarks();
+  if (!mv || !tgt) return;
+
+  let list, index, mark;
+  if (tgt.classList.contains("pblk")){
+    const id = +tgt.dataset.bid;
+    if (id === mv.id || findBlock(mv.body ?? [], id) || findBlock(mv.elseBody ?? [], id)) return;
+    const loc = locate(id);
+    const tb = loc.list[loc.index];
+    const ref = (tb.body ? tgt.querySelector(":scope > .hd") : tgt).getBoundingClientRect();
+    const before = e.clientY < ref.top + ref.height / 2;
+    list = loc.list;
+    index = loc.index + (before ? 0 : 1);
+    mark = before ? "drop-before" : "drop-after";
+  } else {
+    list = tgt.id === "progRoot" ? program : zoneList(tgt);
+    if (!list || containsList(mv, list)) return;
+    index = list.length;
+    mark = "drop-end";
+  }
+
+  e.preventDefault();
+  e.dataTransfer.dropEffect = "move";
+  tgt.classList.add(mark);
+  dropInfo = { list, index };
+});
+
+progRoot.addEventListener("dragleave", e => {
+  if (!progRoot.contains(e.relatedTarget)) clearDropMarks();
+});
+
+progRoot.addEventListener("drop", e => {
+  if (dragId === null) return;
+  e.preventDefault();
+  const info = dropInfo, id = dragId;
+  endDrag();
+  if (!info || running) return;
+  moveBlock(id, info.list, info.index);
+  renderProgram();
+});
 
 /* =====================================================================
    RENDER — tabuleiro

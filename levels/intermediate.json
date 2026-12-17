@@ -9,7 +9,12 @@
       "dir": 0,
       "limit": 3,
       "tip": "<b>Fase 1 — novo bloco: repetir x vezes 🔄.</b> Informe quantas vezes os passos devem ser repetidos e chegue ao destino utilizando menos blocos.",
-      "blocks": ["move", "left", "right", "repeatFor"]
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeatFor"
+      ]
     },
     {
       "grid": [
@@ -23,7 +28,12 @@
       "dir": 0,
       "limit": 6,
       "tip": "<b>Fase 2:</b> Faça a curva para chegar ao destino. DICA: nem toda instrução precisa ser repetida.",
-      "blocks": ["move", "left", "right", "repeatFor"]
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeatFor"
+      ]
     },
     {
       "grid": [
@@ -34,7 +44,30 @@
       "dir": 0,
       "limit": 3,
       "tip": "<b>Fase 3 — novo bloco: repetir até 🔄🚩.</b> As vezes estamos mais interessados em onde queremos chegar.",
-      "blocks": ["move", "left", "right", "repeat"]
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat"
+      ]
+    },
+    {
+      "grid": [
+        "######",
+        "###.G#",
+        "##..##",
+        "#S.###",
+        "######"
+      ],
+      "dir": 0,
+      "limit": 6,
+      "tip": "<b>Fase 4 — Degraus curtos:</b> antes da escadaria grande, treine com poucos degraus. Descubra qual par de passos se repete.",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat"
+      ]
     },
     {
       "grid": [
@@ -51,26 +84,57 @@
       ],
       "dir": 0,
       "limit": 6,
-      "tip": "<b>Fase 4:</b> Suba os degraus 📈.",
-      "blocks": ["move", "left", "right", "repeat"]
+      "tip": "<b>Fase 5:</b> Suba os degraus 📈.",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat"
+      ]
     },
-        {
+    {
       "grid": [
         "###########",
         "#S.########",
         "##..#######",
         "###..######",
-        "####..#####",
+        "####.K#####",
         "#####..####",
         "######..###",
         "#######..##",
-        "########.G#",
+        "########.L#",
         "###########"
       ],
       "dir": 0,
       "limit": 6,
-      "tip": "<b>Fase 5:</b> Desça os degraus 📉.",
-      "blocks": ["move", "left", "right", "repeat"]
+      "tip": "<b>Fase 6:</b> Desça os degraus 📉. Agora o destino é um cadeado 🔐: pegue a chave 🔑 que está no meio da escada!",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat"
+      ]
+    },
+    {
+      "grid": [
+        "#########",
+        "#S..#####",
+        "###.#####",
+        "###...###",
+        "#####.###",
+        "#####..G#",
+        "#########"
+      ],
+      "dir": 0,
+      "limit": 8,
+      "tip": "<b>Fase 7 — Degraus largos:</b> cada degrau tem dois passos de largura e dois de altura. Use uma repetição <i>dentro</i> da outra!",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat",
+        "repeatFor"
+      ]
     },
     {
       "grid": [
@@ -89,8 +153,14 @@
       ],
       "dir": 1,
       "limit": 8,
-      "tip": "<b>Fase 6 — Padrões dentro de padrões:</b> Combine os tipos de repetição para chegar ao destino.",
-      "blocks": ["move", "left", "right", "repeat", "repeatFor"]
+      "tip": "<b>Fase 8 — Padrões dentro de padrões:</b> Combine os tipos de repetição para chegar ao destino.",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat",
+        "repeatFor"
+      ]
     },
     {
       "grid": [
@@ -104,8 +174,33 @@
       ],
       "dir": 0,
       "limit": 9,
-      "tip": "<b>Fase 7 — Escada desigual:</b> o padrão é maior do que parece. Conte os passos antes de cada curva.",
-      "blocks": ["move", "left", "right", "repeat"]
+      "tip": "<b>Fase 9 — Escada desigual:</b> o padrão é maior do que parece. Conte os passos antes de cada curva.",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat"
+      ]
+    },
+    {
+      "grid": [
+        "#######",
+        "####G##",
+        "####.##",
+        "####.##",
+        "#S...##",
+        "#######"
+      ],
+      "dir": 0,
+      "limit": 5,
+      "tip": "<b>Fase 10 — Aquecimento do <i>se</i>:</b> em vez de contar os passos, deixe o panda decidir. <b>Se</b> houver caminho à esquerda, vire; depois avance.",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat",
+        "if"
+      ]
     },
     {
       "grid": [
@@ -117,8 +212,14 @@
       ],
       "dir": 0,
       "limit": 6,
-      "tip": "<b>Fase 8 — novo bloco: se caminho à…</b> O panda só faz o que está dentro do <b>se</b> quando há caminho naquela direção.",
-      "blocks": ["move", "left", "right", "repeat", "if"]
+      "tip": "<b>Fase 11 — novo bloco: se caminho à…</b> O panda só faz o que está dentro do <b>se</b> quando há caminho naquela direção.",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat",
+        "if"
+      ]
     },
     {
       "grid": [
@@ -133,8 +234,34 @@
       ],
       "dir": 0,
       "limit": 5,
-      "tip": "<b>Fase 9 — Espiral:</b> os corredores têm tamanhos diferentes, então contar não ajuda. Quando é que o panda precisa virar?",
-      "blocks": ["move", "left", "right", "repeat", "if"]
+      "tip": "<b>Fase 12 — Espiral:</b> os corredores têm tamanhos diferentes, então contar não ajuda. Quando é que o panda precisa virar?",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat",
+        "if"
+      ]
+    },
+    {
+      "grid": [
+        "#######",
+        "#S....#",
+        "#####.#",
+        "#G....#",
+        "#######"
+      ],
+      "dir": 0,
+      "limit": 5,
+      "tip": "<b>Fase 13 — Aquecimento do <i>se… senão</i>:</b> <b>se</b> houver caminho à frente, avance; <b>senão</b>, vire à direita. Aqui não há becos, só curvas!",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat",
+        "if",
+        "ifelse"
+      ]
     },
     {
       "grid": [
@@ -148,8 +275,15 @@
       ],
       "dir": 0,
       "limit": 5,
-      "tip": "<b>Fase 10 — novo bloco:</b> <b>se… senão</b>. O <b>se</b> sozinho faz algo <i>ou nada</i>; já o <b>se… senão</b> escolhe sempre entre <b>duas</b> ações. A regra aqui: <b>se</b> houver caminho à frente, <i>avance</i>; <b>senão</b>, <i>vire à direita</i>. Cuidado com as aberturas dos lados, são becos! Só vire quando bater de frente na parede.",
-      "blocks": ["move", "left", "right", "repeat", "if", "ifelse"]
+      "tip": "<b>Fase 14 — novo bloco:</b> <b>se… senão</b>. O <b>se</b> sozinho faz algo <i>ou nada</i>; já o <b>se… senão</b> escolhe sempre entre <b>duas</b> ações. A regra aqui: <b>se</b> houver caminho à frente, <i>avance</i>; <b>senão</b>, <i>vire à direita</i>. Cuidado com as aberturas dos lados, são becos! Só vire quando bater de frente na parede.",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat",
+        "if",
+        "ifelse"
+      ]
     },
     {
       "grid": [
@@ -162,8 +296,15 @@
       ],
       "dir": 0,
       "limit": 7,
-      "tip": "<b>Fase 11 — Olhe antes de andar!</b> Nem toda abertura merece uma curva, e nem toda parede está longe.",
-      "blocks": ["move", "left", "right", "repeat", "if", "ifelse"]
+      "tip": "<b>Fase 15 — Olhe antes de andar!</b> Nem toda abertura merece uma curva, e nem toda parede está longe.",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat",
+        "if",
+        "ifelse"
+      ]
     },
     {
       "grid": [
@@ -178,8 +319,15 @@
       ],
       "dir": 0,
       "limit": 6,
-      "tip": "<b>Fase 12 — Labirinto:</b> quando houver mais de um caminho, qual lado o panda deve escolher primeiro?",
-      "blocks": ["move", "left", "right", "repeat", "if", "ifelse"]
+      "tip": "<b>Fase 16 — Labirinto:</b> quando houver mais de um caminho, qual lado o panda deve escolher primeiro?",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat",
+        "if",
+        "ifelse"
+      ]
     },
     {
       "grid": [
@@ -194,8 +342,34 @@
       ],
       "dir": 2,
       "limit": 8,
-      "tip": "<b>Fase 13 — Sumiu um bloco!</b> Não existe mais <b>vire à direita</b>. Como virar para a direita virando só para a esquerda?",
-      "blocks": ["move", "left", "repeat", "if", "ifelse"]
+      "tip": "<b>Fase 17 — Sumiu um bloco!</b> Não existe mais <b>vire à direita</b>. Como virar para a direita virando só para a esquerda?",
+      "blocks": [
+        "move",
+        "left",
+        "repeat",
+        "if",
+        "ifelse"
+      ]
+    },
+    {
+      "grid": [
+        "#########",
+        "#S....K##",
+        "######.##",
+        "######.##",
+        "######L##",
+        "#########"
+      ],
+      "dir": 0,
+      "limit": 6,
+      "tip": "<b>Fase 18 — Aquecimento da 🔑:</b> repita <i>até pegar a chave</i>, vire e depois repita <i>até chegar ao cadeado</i>. Dois objetivos, duas repetições.",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat",
+        "repeatKey"
+      ]
     },
     {
       "grid": [
@@ -209,99 +383,143 @@
       ],
       "dir": 0,
       "limit": 12,
-      "tip": "<b>Fase 14 — novo bloco: repita até a 🔑.</b> O caminho para um objetivo pode ser diferente do outro.",
-      "blocks": ["move", "left", "right", "repeat", "repeatKey", "if", "ifelse"]
+      "tip": "<b>Fase 19 — novo bloco: repita até a 🔑.</b> O caminho para um objetivo pode ser diferente do outro.",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat",
+        "repeatKey",
+        "if",
+        "ifelse"
+      ]
     },
     {
-    "grid": [
-      "############",
-      "##########L#",
-      "##########.#",
-      "#########..#",
-      "#S..#####.##",
-      "###...##..##",
-      "#####....###",
-      "#######K.###",
-      "############"
-    ],
-    "dir": 0,
-    "limit": 12,
-    "tip": "<b>Fase 15 — Zigue-zague 🔑🔒:</b> o padrão que leva à chave não é o mesmo que leva ao cadeado.",
-    "blocks": ["move", "left","right", "repeat", "repeatKey", "repeatFor"]
-  },
-  {
-    "grid": [
-      "###############",
-      "#####.....#####",
-      "#####.###.#####",
-      "#####.###.#####",
-      "#####.###.#####",
-      "#S....###.....#",
-      "#############.#",
-      "#######L#####.#",
-      "#######.#####.#",
-      "#######......K#",
-      "###############"
-    ],
-    "dir": 0,
-    "limit": 15,
-    "tip": "<b>Fase 16 — Cruz:</b> descubra o padrão do contorno. Depois da chave, o cadeado está bem no meio.",
-    "blocks": ["move", "left","right", "repeat", "repeatKey", "repeatFor"]
-  },
-  {
-    "grid": [
-      "#############",
-      "#####...#...#",
-      "#####.#.#.#.#",
-      "###S..#...#K#",
-      "###########.#",
-      "###########.#",
-      "###########.#",
-      "#L..........#",
-      "#############"
-    ],
-    "dir": 0,
-    "limit": 19,
-    "tip": "<b>Fase 17 — Muralha:</b> um padrão longo que se repete. Depois da chave, planeje a volta por baixo.",
-    "blocks": ["move", "left","right", "repeat", "repeatKey", "repeatFor" ]
-  },
-  {
-    "grid": [
-      "#############",
-      "#L.S........#",
-      "###########.#",
-      "###.......#.#",
-      "###.#####.#.#",
-      "###.#..K#.#.#",
-      "###.#.###.#.#",
-      "###.#.....#.#",
-      "###.#######.#",
-      "###.........#",
-      "#############"
-    ],
-    "dir": 0,
-    "limit": 6,
-    "tip": "<b>Fase 18 — Espiral trancada:</b> poucos blocos para um caminho enorme. Pense em uma regra, não em um trajeto.",
-    "blocks": ["move", "left","right", "repeat", "repeatKey", "if", "ifelse"]
-  },
-  {
-    "grid": [
-      "###########",
-      "#S#..K....#",
-      "#.###.###.#",
-      "#.#...#...#",
-      "#.#.###.###",
-      "#.#...#...#",
-      "#.###.###.#",
-      "#.....#.#.#",
-      "#######.#.#",
-      "#L........#",
-      "###########"
-    ],
-    "dir": 1,
-    "limit": 7,
-    "tip": "<b>Fase 19 — 🏆 Desafio final:</b> sem <b>vire à direita</b>, com o caminho trancado e pouquíssimos blocos. Um bom algoritmo não precisa decorar o caminho.",
-    "blocks": ["move", "left", "repeat", "repeatKey", "if", "ifelse"]
-  }
+      "grid": [
+        "############",
+        "##########L#",
+        "##########.#",
+        "#########..#",
+        "#S..#####.##",
+        "###...##..##",
+        "#####....###",
+        "#######K.###",
+        "############"
+      ],
+      "dir": 0,
+      "limit": 12,
+      "tip": "<b>Fase 20 — Zigue-zague 🔑🔒:</b> o padrão que leva à chave não é o mesmo que leva ao cadeado.",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat",
+        "repeatKey",
+        "repeatFor"
+      ]
+    },
+    {
+      "grid": [
+        "###############",
+        "#####.....#####",
+        "#####.###.#####",
+        "#####.###.#####",
+        "#####.###.#####",
+        "#S....###.....#",
+        "#############.#",
+        "#######L#####.#",
+        "#######.#####.#",
+        "#######......K#",
+        "###############"
+      ],
+      "dir": 0,
+      "limit": 15,
+      "tip": "<b>Fase 21 — Cruz:</b> descubra o padrão do contorno. Depois da chave, o cadeado está bem no meio.",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat",
+        "repeatKey",
+        "repeatFor"
+      ]
+    },
+    {
+      "grid": [
+        "#############",
+        "#####...#...#",
+        "#####.#.#.#.#",
+        "###S..#...#K#",
+        "###########.#",
+        "###########.#",
+        "###########.#",
+        "#L..........#",
+        "#############"
+      ],
+      "dir": 0,
+      "limit": 19,
+      "tip": "<b>Fase 22 — Muralha:</b> um padrão longo que se repete. Depois da chave, planeje a volta por baixo.",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat",
+        "repeatKey",
+        "repeatFor"
+      ]
+    },
+    {
+      "grid": [
+        "#############",
+        "#L.S........#",
+        "###########.#",
+        "###.......#.#",
+        "###.#####.#.#",
+        "###.#..K#.#.#",
+        "###.#.###.#.#",
+        "###.#.....#.#",
+        "###.#######.#",
+        "###.........#",
+        "#############"
+      ],
+      "dir": 0,
+      "limit": 6,
+      "tip": "<b>Fase 23 — Espiral trancada:</b> poucos blocos para um caminho enorme. Pense em uma regra, não em um trajeto.",
+      "blocks": [
+        "move",
+        "left",
+        "right",
+        "repeat",
+        "repeatKey",
+        "if",
+        "ifelse"
+      ]
+    },
+    {
+      "grid": [
+        "###########",
+        "#S#..K....#",
+        "#.###.###.#",
+        "#.#...#...#",
+        "#.#.###.###",
+        "#.#...#...#",
+        "#.###.###.#",
+        "#.....#.#.#",
+        "#######.#.#",
+        "#L........#",
+        "###########"
+      ],
+      "dir": 1,
+      "limit": 7,
+      "tip": "<b>Fase 24 — 🏆 Desafio final:</b> sem <b>vire à direita</b>, com o caminho trancado e pouquíssimos blocos. Um bom algoritmo não precisa decorar o caminho.",
+      "blocks": [
+        "move",
+        "left",
+        "repeat",
+        "repeatKey",
+        "if",
+        "ifelse"
+      ]
+    }
   ]
 }
