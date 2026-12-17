@@ -1,0 +1,289 @@
+{
+  "levels": [
+    {
+      "grid": [
+        "######",
+        "#S..G#",
+        "######"
+      ],
+      "dir": 0,
+      "limit": 5,
+      "tip": "<b>Fase 1:</b> arraste o olhar até a bandeira 🚩. Toque no bloco <b>avançar</b> para adicioná-lo ao seu algoritmo e leve o panda até lá!",
+      "blocks": [
+        "move"
+      ]
+    },
+    {
+      "grid": [
+        "#####",
+        "###G#",
+        "###.#",
+        "#S..#",
+        "#####"
+      ],
+      "dir": 0,
+      "limit": 7,
+      "tip": "<b>Fase 2 — novo bloco:</b> <b>vire à esquerda ↺</b>. Virar não move o panda, só muda a direção da setinha laranja.",
+      "blocks": [
+        "move",
+        "left"
+      ]
+    },
+    {
+      "grid": [
+        "#####",
+        "#S..#",
+        "###.#",
+        "###G#",
+        "#####"
+      ],
+      "dir": 0,
+      "limit": 7,
+      "tip": "<b>Fase 3 — novo bloco:</b> <b>vire à direita ↻</b>.",
+      "blocks": [
+        "move",
+        "right"
+      ]
+    },
+    {
+      "grid": [
+        "#######",
+        "###..G#",
+        "###.###",
+        "#S..###",
+        "#######"
+      ],
+      "dir": 0,
+      "limit": 9,
+      "tip": "<b>Fase 4:</b> combine avançar, esquerda e direita para vencer o zigue-zague!",
+      "blocks": [
+        "move",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "grid": [
+        "#########",
+        "#S......#",
+        "#.#####.#",
+        "#.#####G#",
+        "#.#####.#",
+        "#.......#",
+        "#########"
+      ],
+      "dir": 1,
+      "limit": 10,
+      "tip": "<b>Fase 5 — o anel:</b> dá para chegar à bandeira por <b>dois lados</b> — um curto e um longo. Ache a rota mais curta e gaste menos blocos. Por qual caminho você vai? 🔀",
+      "blocks": [
+        "move",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "grid": [
+        "#########",
+        "###...###",
+        "#S..F..G#",
+        "#########"
+      ],
+      "dir": 0,
+      "limit": 14,
+      "tip": "<b>Fase 6 — 🔥 CUIDADO!</b> Há fogo no caminho. Desvie para não se queimar!",
+      "blocks": [
+        "move",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "grid": [
+        "#######",
+        "#S#####",
+        "#.#####",
+        "#..F.G#",
+        "##..#.#",
+        "###...#",
+        "#######"
+      ],
+      "dir": 1,
+      "limit": 18,
+      "tip": "<b>Fase 7:</b> chegue na bandeira em segurança.",
+      "blocks": [
+        "move",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "grid": [
+        "#########",
+        "#....G###",
+        "###.#####",
+        "###...###",
+        "#.###.#.#",
+        "#.#.....#",
+        "#.#.#####",
+        "#S....###",
+        "#########"
+      ],
+      "dir": 0,
+      "limit": 22,
+      "tip": "<b>Fase 8 — ⭐ DESAFIO!</b> Este labirinto tem <b>caminhos falsos</b> que não levam a lugar nenhum. Planeje a rota completa até a bandeira <i>antes</i> de montar o algoritmo — entrar num beco sem saída gasta blocos demais!",
+      "blocks": [
+        "move",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "grid": [
+        "#########",
+        "#S.....L#",
+        "####K####",
+        "#########"
+      ],
+      "dir": 0,
+      "limit": 14,
+      "tip": "<b>Fase 9 — o cadeado 🔐:</b> A bandeira está trancada atrás de um cadeado, pegue a chave para conseguir desbloquear o cadeado.",
+      "blocks": [
+        "move",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "grid": [
+        "#########",
+        "#....S###",
+        "###.#####",
+        "###...###",
+        "#.###.#K#",
+        "#.#.....#",
+        "#.#.#####",
+        "#L....###",
+        "#########"
+      ],
+      "dir": 2,
+      "limit": 32,
+      "tip": "<b>Fase 10 — Labirinto ✌!</b> O panda está de volta ao labirinto, dessa vez precisará percorrer o caminho inverso. Não se esqueça de buscar a <b>chave</b> para pode sair!",
+      "blocks": [
+        "move",
+        "left",
+        "right"
+      ]
+    },
+    {
+      "grid": [
+        "########",
+        "#####.G#",
+        "####..##",
+        "###..###",
+        "##..####",
+        "#S.#####",
+        "########"
+      ],
+      "dir": 0,
+      "tip": "<b>Fase 11 — Escada 📈:</b> suba os degraus! Alterne entre <b>avançar</b> e as curvas. Dá trabalho, mas você já tem tudo o que precisa.",
+      "blocks": [
+        "move",
+        "left",
+        "right"
+      ],
+      "limit": 20
+    },
+    {
+      "grid": [
+        "##########",
+        "#S..######",
+        "###.######",
+        "###....###",
+        "######.###",
+        "######..G#",
+        "##########"
+      ],
+      "dir": 0,
+      "tip": "<b>Fase 12 — Escada desigual:</b> cada trecho tem um tamanho diferente. Conte os passos antes de cada curva.",
+      "blocks": [
+        "move",
+        "left",
+        "right"
+      ],
+      "limit": 18
+    },
+    {
+      "grid": [
+        "#########",
+        "#S......#",
+        "#######.#",
+        "#...G##.#",
+        "#.#####.#",
+        "#.#####.#",
+        "#.......#",
+        "#########"
+      ],
+      "dir": 0,
+      "tip": "<b>Fase 13 — Espiral 🌀:</b> corredores longos e várias curvas. Planeje a rota inteira antes de montar o algoritmo.",
+      "blocks": [
+        "move",
+        "left",
+        "right"
+      ],
+      "limit": 30
+    },
+    {
+      "grid": [
+        "#########",
+        "#K.S....#",
+        "#######.#",
+        "#L......#",
+        "#########"
+      ],
+      "dir": 2,
+      "tip": "<b>Fase 14 — Chave 🔑 e cadeado 🔐:</b> o panda começa virado para o lado da chave. Pegue-a primeiro e depois dê meia-volta até o cadeado!",
+      "blocks": [
+        "move",
+        "left",
+        "right"
+      ],
+      "limit": 23
+    },
+    {
+      "grid": [
+        "###########",
+        "#S.F...F.G#",
+        "#....F...F#",
+        "###########"
+      ],
+      "dir": 0,
+      "tip": "<b>Fase 15 — Pula-fogo 🔥:</b> as chamas ficam em lados alternados. Troque de corredor para desviar de todas.",
+      "blocks": [
+        "move",
+        "left",
+        "right"
+      ],
+      "limit": 23
+    },
+    {
+      "grid": [
+        "#########",
+        "#S..#...#",
+        "###.#.#.#",
+        "###...#.#",
+        "#####.#.#",
+        "#L..#.#.#",
+        "###...#K#",
+        "#########"
+      ],
+      "dir": 0,
+      "tip": "<b>Fase 16 — ⭐ Labirinto com chave:</b> a chave está no fundo de um beco longo. Busque-a e volte para abrir o cadeado. Prepare-se: vai ser comprido! 😅",
+      "blocks": [
+        "move",
+        "left",
+        "right"
+      ],
+      "limit": 47
+    }
+  ]
+}
