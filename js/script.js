@@ -1197,7 +1197,7 @@ async function execute(){
     if (levelIndex === LEVELS.length-1){
       showModal("🏆", `Parabéns, você zerou o ${DIFFICULTY_NAMES[currentDifficulty]}!`,
         FINAL_MESSAGES[currentDifficulty],
-        "Jogar de novo", ()=>{ hideModal(); completed.clear(); loadLevel(0); });
+        "Jogar de novo", ()=>{ hideModal(); loadLevel(0);});
     } else {
       showModal("🎉","Parabéns!",
         `Você completou a fase ${levelIndex+1} usando ${countBlocks(program)} bloco(s)!`,

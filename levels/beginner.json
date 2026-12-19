@@ -83,6 +83,44 @@
     },
     {
       "grid": [
+        "########",
+        "#####.G#",
+        "####..##",
+        "###..###",
+        "##..####",
+        "#S.#####",
+        "########"
+      ],
+      "dir": 0,
+      "tip": "<b>Fase 6 — Escada 📈:</b> suba os degraus!",
+      "blocks": [
+        "move",
+        "left",
+        "right"
+      ],
+      "limit": 20
+    },
+    {
+      "grid": [
+        "##########",
+        "#S..######",
+        "###.######",
+        "###....###",
+        "######.###",
+        "######..G#",
+        "##########"
+      ],
+      "dir": 0,
+      "tip": "<b>Fase 7 — Escada desigual:</b> cada trecho tem um tamanho diferente. Conte os passos antes de cada curva.",
+      "blocks": [
+        "move",
+        "left",
+        "right"
+      ],
+      "limit": 18
+    },
+    {
+      "grid": [
         "#########",
         "###...###",
         "#S..F..G#",
@@ -90,7 +128,7 @@
       ],
       "dir": 0,
       "limit": 14,
-      "tip": "<b>Fase 6 — 🔥 CUIDADO!</b> Há fogo no caminho. Desvie para não se queimar!",
+      "tip": "<b>Fase 8 — 🔥 CUIDADO!</b> Há fogo no caminho. Desvie para não se queimar!",
       "blocks": [
         "move",
         "left",
@@ -109,7 +147,7 @@
       ],
       "dir": 1,
       "limit": 18,
-      "tip": "<b>Fase 7:</b> chegue na bandeira em segurança.",
+      "tip": "<b>Fase 9:</b> chegue na bandeira em segurança.",
       "blocks": [
         "move",
         "left",
@@ -130,7 +168,7 @@
       ],
       "dir": 0,
       "limit": 22,
-      "tip": "<b>Fase 8 — ⭐ DESAFIO!</b> Este labirinto tem <b>caminhos falsos</b> que não levam a lugar nenhum. Planeje a rota completa até a bandeira <i>antes</i> de montar o algoritmo — entrar num beco sem saída gasta blocos demais!",
+      "tip": "<b>Fase 10 — ⭐ DESAFIO!</b> Este labirinto tem <b>caminhos falsos</b> que não levam a lugar nenhum. Planeje a rota completa até a bandeira <i>antes</i> de montar o algoritmo — entrar num beco sem saída gasta blocos demais!",
       "blocks": [
         "move",
         "left",
@@ -146,7 +184,7 @@
       ],
       "dir": 0,
       "limit": 14,
-      "tip": "<b>Fase 9 — o cadeado 🔐:</b> A bandeira está trancada atrás de um cadeado, pegue a chave para conseguir desbloquear o cadeado.",
+      "tip": "<b>Fase 11 — o cadeado 🔐:</b> A bandeira está trancada atrás de um cadeado, pegue a chave para conseguir desbloquear o cadeado.",
       "blocks": [
         "move",
         "left",
@@ -167,50 +205,12 @@
       ],
       "dir": 2,
       "limit": 32,
-      "tip": "<b>Fase 10 — Labirinto ✌!</b> O panda está de volta ao labirinto, dessa vez precisará percorrer o caminho inverso. Não se esqueça de buscar a <b>chave</b> para pode sair!",
+      "tip": "<b>Fase 12 — Labirinto ✌!</b> O panda está de volta ao labirinto, dessa vez precisará percorrer o caminho inverso. Não se esqueça de buscar a <b>chave</b> para pode sair!",
       "blocks": [
         "move",
         "left",
         "right"
       ]
-    },
-    {
-      "grid": [
-        "########",
-        "#####.G#",
-        "####..##",
-        "###..###",
-        "##..####",
-        "#S.#####",
-        "########"
-      ],
-      "dir": 0,
-      "tip": "<b>Fase 11 — Escada 📈:</b> suba os degraus! Alterne entre <b>avançar</b> e as curvas. Dá trabalho, mas você já tem tudo o que precisa.",
-      "blocks": [
-        "move",
-        "left",
-        "right"
-      ],
-      "limit": 20
-    },
-    {
-      "grid": [
-        "##########",
-        "#S..######",
-        "###.######",
-        "###....###",
-        "######.###",
-        "######..G#",
-        "##########"
-      ],
-      "dir": 0,
-      "tip": "<b>Fase 12 — Escada desigual:</b> cada trecho tem um tamanho diferente. Conte os passos antes de cada curva.",
-      "blocks": [
-        "move",
-        "left",
-        "right"
-      ],
-      "limit": 18
     },
     {
       "grid": [
@@ -264,26 +264,6 @@
         "right"
       ],
       "limit": 23
-    },
-    {
-      "grid": [
-        "#########",
-        "#S..#...#",
-        "###.#.#.#",
-        "###...#.#",
-        "#####.#.#",
-        "#L..#.#.#",
-        "###...#K#",
-        "#########"
-      ],
-      "dir": 0,
-      "tip": "<b>Fase 16 — ⭐ Labirinto com chave:</b> a chave está no fundo de um beco longo. Busque-a e volte para abrir o cadeado. Prepare-se: vai ser comprido! 😅",
-      "blocks": [
-        "move",
-        "left",
-        "right"
-      ],
-      "limit": 47
     }
   ]
 }
